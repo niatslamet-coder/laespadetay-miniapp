@@ -261,3 +261,8 @@ code.addr { font-family: ui-monospace, monospace; font-size: 12px; word-break: b
 #code-claims-list .claim-row{flex:0 0 290px;scroll-snap-align:start;flex-wrap:wrap;align-items:flex-start;row-gap:6px}
 #code-claims-list .claim-main{flex:1 1 150px}
 #code-claims-list .claim-user{white-space:normal;line-height:1.35}
+
+/* Tab status giveaway: Live / Drawn / Selesai */
+.gwtabs{display:flex;gap:8px;margin-bottom:12px}
+.gwtab{flex:1;padding:9px 4px;border-radius:12px;border:1px solid var(--hatch-widget-border);background:var(--hatch-widget-surface);color:var(--hatch-widget-muted);font:inherit;font-size:14px;cursor:pointer}
+.gwtab.active{background:var(--hatch-widget-accent);color:var(--hatch-widget-on-accent);border-color:var(--hatch-widget-accent);font-weight:700}

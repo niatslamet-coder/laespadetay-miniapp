@@ -9,6 +9,8 @@
   var $ = function (id) { return document.getElementById(id); };
   var config = null, marketData = null, guidesData = null, feeCheck = null;
   var marketTab = "top";
+  var OWNER_ID = 8434427034; // ID Telegram owner — hanya untuk menyembunyikan tombol di UI; bot yang memvalidasi
+  var giveawaysData = [], giveawayFilter = "live";
 
   function fmtUSD(n) {
     if (n == null || isNaN(n)) return "—";
@@ -521,23 +523,96 @@
   });
 
   /* ---------- subview: giveaway / undang / teraktif ---------- */
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  function sendGwData(payload) {
+    if (tg && tg.sendData) { tg.sendData(JSON.stringify(payload)); return true; }
+    alert("Buka Mini App dari chat bot Telegram untuk memakai fitur ini.");
+    return false;
+  }
+  function gwIsOwner() { return !!(tgUser && tgUser.id === OWNER_ID); }
+  function gwStatusLabel(s) {
+    return s === "live" ? "🟢 LIVE" : s === "drawn" ? "🎲 SUDAH DIUNDI" : s === "selesai" ? "✅ SELESAI" : esc(s);
+  }
+  function renderGiveaways() {
+    var box = $("sub-body");
+    if (!box) return;
+    var counts = { live: 0, drawn: 0, selesai: 0 };
+    giveawaysData.forEach(function (g) { if (counts[g.status] != null) counts[g.status]++; });
+    var tabs = ["live", "drawn", "selesai"].map(function (s) {
+      var label = s === "live" ? "Live" : s === "drawn" ? "Drawn" : "Selesai";
+      return "<button class='gwtab" + (giveawayFilter === s ? " active" : "") + "' data-gwtab='" + s + "'>" + label + " (" + counts[s] + ")</button>";
+    }).join("");
+    var html = "<div class='gwtabs'>" + tabs + "</div>";
+    if (gwIsOwner()) {
+      html += "<button class='btn' id='btn-gw-add' style='margin-bottom:12px'>＋ Tambah Giveaway</button>" +
+        "<div id='gw-form' class='card hidden'>" +
+        "<input class='wallet' id='gw-prize' placeholder='Hadiah, contoh: 100 USDT' autocomplete='off'>" +
+        "<input class='wallet' id='gw-winners' type='number' min='1' max='50' value='1' placeholder='Jumlah pemenang' style='margin-top:8px'>" +
+        "<input class='wallet' id='gw-hours' type='number' min='1' max='720' value='24' placeholder='Durasi (jam)' style='margin-top:8px'>" +
+        "<button class='btn' id='gw-submit' style='margin-top:10px'>Buat Giveaway</button>" +
+        "<button class='btn btn-ghost' id='gw-cancel' style='margin-top:8px'>Batal</button></div>";
+    }
+    var list = giveawaysData.filter(function (g) { return g.status === giveawayFilter; });
+    if (!list.length) {
+      html += "<div class='card'>Belum ada giveaway " + (giveawayFilter === "live" ? "live" : giveawayFilter) + ".<br><span class='muted small'>Giveaway baru diumumkan di channel.</span></div>";
+    }
+    html += list.map(function (g) {
+      var joined = !!(tgUser && (g.participants || []).some(function (p) { return String(p.user_id) === String(tgUser.id); }));
+      var ended = g.ends_at && Date.now() > g.ends_at * 1000;
+      var card = "<div class='card'><b>🎁 " + esc(g.prize) + "</b> <span class='muted small'>" + gwStatusLabel(g.status) + "</span>" +
+        "<p class='small' style='margin-top:6px'>👥 Peserta: " + (g.participants || []).length +
+        " • 🏆 Pemenang: " + (g.winners_count || 1) + " orang" +
+        (g.ends_at ? " • ⏰ Berakhir: " + fmtWIB(new Date(g.ends_at * 1000).toISOString()) : "") + "</p>";
+      if (g.status === "drawn" && g.winners && g.winners.length) {
+        card += "<p class='small' style='margin-top:6px'>🎲 Pemenang: " + g.winners.map(function (w) { return "@" + esc(w.username || w.first_name || "?"); }).join(", ") + "</p>";
+      }
+      if (g.status === "live") {
+        if (ended) card += "<p class='muted small' style='margin-top:6px'>Berakhir — menunggu undian owner.</p>";
+        else if (joined) card += "<p class='muted small' style='margin-top:6px'>✅ Kamu sudah ikut.</p>";
+        else card += "<button class='btn btn-sm' data-gw-action='join' data-gw-id='" + esc(g.id) + "' style='margin-top:8px'>Ikut Giveaway</button>";
+      }
+      if (gwIsOwner() && g.status === "live") {
+        card += " <button class='btn btn-ghost btn-sm' data-gw-action='draw' data-gw-id='" + esc(g.id) + "' style='margin-top:8px'>🎲 Undi</button>";
+      }
+      if (gwIsOwner() && g.status === "drawn") {
+        card += " <button class='btn btn-ghost btn-sm' data-gw-action='finish' data-gw-id='" + esc(g.id) + "' style='margin-top:8px'>✅ Tandai Selesai</button>";
+      }
+      return card + "</div>";
+    }).join("");
+    box.innerHTML = html;
+    box.querySelectorAll("[data-gwtab]").forEach(function (b) {
+      b.addEventListener("click", function () { giveawayFilter = b.getAttribute("data-gwtab"); renderGiveaways(); });
+    });
+    box.querySelectorAll("[data-gw-action]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var action = b.getAttribute("data-gw-action"), id = b.getAttribute("data-gw-id");
+        if (action === "draw" && !confirm("Undi pemenang acak untuk giveaway ini?")) return;
+        if (action === "finish" && !confirm("Tandai giveaway ini selesai?")) return;
+        sendGwData({ action: action, id: id });
+      });
+    });
+    var addBtn = $("btn-gw-add");
+    if (addBtn) addBtn.addEventListener("click", function () { $("gw-form").classList.remove("hidden"); addBtn.classList.add("hidden"); });
+    var cancelBtn = $("gw-cancel");
+    if (cancelBtn) cancelBtn.addEventListener("click", function () { $("gw-form").classList.add("hidden"); $("btn-gw-add").classList.remove("hidden"); });
+    var submitBtn = $("gw-submit");
+    if (submitBtn) submitBtn.addEventListener("click", function () {
+      var prize = $("gw-prize").value.trim();
+      var winners = parseInt($("gw-winners").value, 10) || 1;
+      var hours = parseInt($("gw-hours").value, 10) || 24;
+      if (!prize) { alert("Isi hadiahnya dulu."); return; }
+      sendGwData({ action: "add_giveaway", prize: prize, winners: winners, hours: hours });
+    });
+  }
   function openGiveaway() {
     showSub("🎁 Giveaway", "Giveaway aktif dari bot ini");
     $("sub-body").innerHTML = "<p class='muted'>Memuat…</p>";
-    api("/api/giveaways").then(function (d) {
-      var list = (d && d.giveaways) || [];
-      if (!list.length) {
-        $("sub-body").innerHTML = "<div class='card'>Belum ada giveaway aktif.<br><span class='muted small'>Giveaway baru diumumkan di channel.</span></div>";
-        return;
-      }
-      $("sub-body").innerHTML = list.map(function (g) {
-        return "<div class='card'><b>" + g.title + "</b>" +
-          (g.example ? " <span class='muted small'>(CONTOH)</span>" : "") +
-          "<p class='muted' style='margin-top:6px'>" + (g.description || "") + "</p>" +
-          "<p class='small' style='margin-top:6px'>🎁 Hadiah: " + (g.prize || "-") +
-          " • 👥 Peserta: " + (g.participants || 0) +
-          " • Status: " + (g.status || "aktif") + "</p></div>";
-      }).join("");
+    // Pages (statis, tanpa server API): baca giveaways.json publik, seperti guides.json.
+    fetch("giveaways.json?v=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
+      giveawaysData = Array.isArray(d) ? d : (d && d.giveaways) || [];
+      renderGiveaways();
     }).catch(function () {
       $("sub-body").innerHTML = "<p class='muted'>Gagal memuat giveaway.</p>";
     });
