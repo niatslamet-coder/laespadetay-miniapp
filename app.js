@@ -341,31 +341,15 @@
     });
   }
   function doClaim(wallet) {
-    var btn = $("btn-claim");
-    btn.disabled = true; btn.textContent = "Memproses\u2026";
-    postJSON("/api/fee/claim", authBody({ wallet: wallet, captcha: { q: captchaQ, a: captchaA } })).then(function (res) {
-      btn.disabled = false; btn.textContent = "Klaim Fee Gratis";
-      captchaPassed = false;
-      if (res && res.ok) {
-        if (res.already) {
-          postJSON("/api/fee/status", authBody()).then(function (s) {
-            var mine = (s.claims || [])[0];
-            if (mine) showClaimDone(mine);
-          });
-          alert("Kamu sudah masuk antrean (slot " + res.slot + ").");
-        } else {
-          showClaimDone({ slot: res.slot, wallet: wallet });
-          alert(res.message || ("Kamu dapat slot " + res.slot + "!"));
-        }
-        loadConfig(); // refresh sisa slot
-      } else {
-        alert("Gagal klaim: " + (res && res.message ? res.message : "coba lagi."));
-      }
-    }).catch(function () {
-      btn.disabled = false; btn.textContent = "Klaim Fee Gratis";
-      captchaPassed = false;
-      alert("Gagal menghubungi server \u2014 coba lagi.");
-    });
+    // Klaim jalan lewat CHAT BOT (deep link), bukan API server — server VM
+    // tidak bisa dijangkau publik dari HP, sedangkan bot polling Telegram
+    // langsung. Bot yang verifikasi captcha + join + bayar otomatis.
+    var param = "claim_" + wallet + "_" + captchaQ.replace("+", "x") + "_" + captchaA;
+    var url = "https://t.me/" + (config.bot_username || "Laespabot") + "?start=" + param;
+    window.open(url, "_blank");
+    captchaPassed = false;
+    alert("Lanjutkan di chat @" + (config.bot_username || "Laespabot") +
+      " — bot akan verifikasi tugasmu lalu bayar otomatis 0.00012 BNB.");
   }
   $("btn-claim").addEventListener("click", function () {
     var wallet = ($("wallet-input").value || "").trim();
@@ -519,7 +503,7 @@
           { username: "laespadetay", label: "Join channel", kind: "channel" },
           { username: "laespade", label: "Join grup", kind: "group" }
         ],
-        fee: { enabled: true, total_slots: 20, used_slots: 0, amount_bnb: "0.00012", chain: "BSC" }
+        fee: { enabled: true, total_slots: 10, used_slots: 0, amount_bnb: "0.00012", chain: "BSC" }
       });
     });
   }
