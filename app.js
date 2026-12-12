@@ -409,7 +409,25 @@
       $("fee-slots").textContent = (total - used) + "/" + total;
       $("fee-slot-bar").style.width = total ? Math.round(used / total * 100) + "%" : "0%";
       renderFeeClaims(s.claims || []);
+      renderCodeClaims(s.code_claims || []);
     }).catch(function () {});
+  }
+  function renderCodeClaims(claims) {
+    var box = $("code-claims-list");
+    if (!box) return;
+    if (!claims.length) { box.innerHTML = '<p class="muted small" style="text-align:center">Belum ada kode yang ditukar.</p>'; return; }
+    var html = "";
+    claims.slice().reverse().forEach(function (c) {
+      var u = String(c.username || "?").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      var h = c.tx_hash || "";
+      var short = h ? h.slice(0, 6) + "…" + h.slice(-5) : "";
+      html += '<div class="claim-row"><span class="claim-slot">' + String(c.code || "?").replace(/</g, "&lt;") + '</span>' +
+        '<div class="claim-main"><span class="claim-user">@' + u + ' • ' + (c.amount_bnb || "") + ' BNB</span>' +
+        (h ? '<button class="claim-hash" data-tx="' + h + '" title="Ketuk untuk salin tx hash">' + short + ' 📋</button>' : "") +
+        '</div>' +
+        (h ? '<a class="claim-tx" href="https://bscscan.com/tx/' + h + '" target="_blank" rel="noopener">BscScan ↗</a>' : "") + '</div>';
+    });
+    box.innerHTML = html;
   }
   function renderFeeClaims(claims) {
     var box = $("fee-claims-list");
