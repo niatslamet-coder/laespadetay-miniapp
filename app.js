@@ -546,13 +546,13 @@
     }).join("");
     var html = "<div class='gwtabs'>" + tabs + "</div>";
     if (gwIsOwner()) {
-      html += "<button class='btn' id='btn-gw-add' style='margin-bottom:12px'>＋ Tambah Giveaway</button>" +
+      html += "<button class='btn' id='btn-gw-add' style='margin-bottom:16px'>＋ Tambah Giveaway</button>" +
         "<div id='gw-form' class='card hidden'>" +
         "<input class='wallet' id='gw-prize' placeholder='Hadiah, contoh: 100 USDT' autocomplete='off'>" +
-        "<input class='wallet' id='gw-winners' type='number' min='1' max='50' value='1' placeholder='Jumlah pemenang' style='margin-top:8px'>" +
-        "<input class='wallet' id='gw-hours' type='number' min='1' max='720' value='24' placeholder='Durasi (jam)' style='margin-top:8px'>" +
-        "<button class='btn' id='gw-submit' style='margin-top:10px'>Buat Giveaway</button>" +
-        "<button class='btn btn-ghost' id='gw-cancel' style='margin-top:8px'>Batal</button></div>";
+        "<input class='wallet' id='gw-winners' type='number' min='1' max='50' value='1' placeholder='Jumlah pemenang' style='margin-top:12px'>" +
+        "<input class='wallet' id='gw-hours' type='number' min='1' max='720' value='24' placeholder='Durasi (jam)' style='margin-top:12px'>" +
+        "<button class='btn' id='gw-submit' style='margin-top:14px'>Buat Giveaway</button>" +
+        "<button class='btn btn-ghost' id='gw-cancel' style='margin-top:10px'>Batal</button></div>";
     }
     var list = giveawaysData.filter(function (g) { return g.status === giveawayFilter; });
     if (!list.length) {
@@ -561,24 +561,28 @@
     html += list.map(function (g) {
       var joined = !!(tgUser && (g.participants || []).some(function (p) { return String(p.user_id) === String(tgUser.id); }));
       var ended = g.ends_at && Date.now() > g.ends_at * 1000;
-      var card = "<div class='card'><b>🎁 " + esc(g.prize) + "</b> <span class='muted small'>" + gwStatusLabel(g.status) + "</span>" +
-        "<p class='small' style='margin-top:6px'>👥 Peserta: " + (g.participants || []).length +
+      var card = "<div class='card gw-card'><b>🎁 " + esc(g.prize) + "</b> <span class='muted small'>" + gwStatusLabel(g.status) + "</span>" +
+        "<p class='small gw-meta'>👥 Peserta: " + (g.participants || []).length +
         " • 🏆 Pemenang: " + (g.winners_count || 1) + " orang" +
         (g.ends_at ? " • ⏰ Berakhir: " + fmtWIB(new Date(g.ends_at * 1000).toISOString()) : "") + "</p>";
       if (g.status === "drawn" && g.winners && g.winners.length) {
-        card += "<p class='small' style='margin-top:6px'>🎲 Pemenang: " + g.winners.map(function (w) { return "@" + esc(w.username || w.first_name || "?"); }).join(", ") + "</p>";
+        card += "<p class='small' style='margin-top:10px'>🎲 Pemenang: " + g.winners.map(function (w) { return "@" + esc(w.username || w.first_name || "?"); }).join(", ") + "</p>";
       }
       if (g.status === "live") {
-        if (ended) card += "<p class='muted small' style='margin-top:6px'>Berakhir — menunggu undian owner.</p>";
-        else if (joined) card += "<p class='muted small' style='margin-top:6px'>✅ Kamu sudah ikut.</p>";
-        else card += "<button class='btn btn-sm' data-gw-action='join' data-gw-id='" + esc(g.id) + "' style='margin-top:8px'>Ikut Giveaway</button>";
+        if (ended) card += "<p class='muted small' style='margin-top:10px'>Berakhir — menunggu undian owner.</p>";
+        else if (joined) card += "<p class='muted small' style='margin-top:10px'>✅ Kamu sudah ikut.</p>";
+      }
+      var gwActs = [];
+      if (g.status === "live" && !ended && !joined) {
+        gwActs.push("<button class='btn btn-sm' data-gw-action='join' data-gw-id='" + esc(g.id) + "'>Ikut Giveaway</button>");
       }
       if (gwIsOwner() && g.status === "live") {
-        card += " <button class='btn btn-ghost btn-sm' data-gw-action='draw' data-gw-id='" + esc(g.id) + "' style='margin-top:8px'>🎲 Undi</button>";
+        gwActs.push("<button class='btn btn-ghost btn-sm' data-gw-action='draw' data-gw-id='" + esc(g.id) + "'>🎲 Undi</button>");
       }
       if (gwIsOwner() && g.status === "drawn") {
-        card += " <button class='btn btn-ghost btn-sm' data-gw-action='finish' data-gw-id='" + esc(g.id) + "' style='margin-top:8px'>✅ Tandai Selesai</button>";
+        gwActs.push("<button class='btn btn-ghost btn-sm' data-gw-action='finish' data-gw-id='" + esc(g.id) + "'>✅ Tandai Selesai</button>");
       }
+      if (gwActs.length) card += "<div class='gw-actions'>" + gwActs.join("") + "</div>";
       return card + "</div>";
     }).join("");
     box.innerHTML = html;
