@@ -365,6 +365,16 @@
     }
     doClaim(wallet);
   });
+  function loadFeeCount() {
+    // Sisa slot dibaca dari fee-status.json PUBLIK di Pages (bukan /api/*),
+    // karena server VM tidak bisa dijangkau dari HP. File ini diperbarui bot
+    // setiap ada klaim berhasil, jadi angkanya ikut berkurang.
+    fetch("fee-status.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (s) {
+      var total = s.total_slots || 10, used = s.used_slots || 0;
+      $("fee-slots").textContent = (total - used) + "/" + total;
+      $("fee-slot-bar").style.width = total ? Math.round(used / total * 100) + "%" : "0%";
+    }).catch(function () {});
+  }
   function loadFeeStatus() {
     if (!tgUser && !initData) return;
     postJSON("/api/fee/status", authBody()).then(function (s) {
@@ -518,6 +528,7 @@
           .catch(function () { renderGuides(""); });
       });
     loadFeeStatus();
+    loadFeeCount();
     checkTasks(true);
   });
   var params = new URLSearchParams(window.location.search);
