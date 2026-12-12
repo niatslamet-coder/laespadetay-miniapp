@@ -232,3 +232,16 @@ code.addr { font-family: ui-monospace, monospace; font-size: 12px; word-break: b
 #bottomnav button .ic img.chibi { border-radius: 8px; }
 .btn img.chibi-inline { width: 20px; height: 20px; vertical-align: -4px; border-radius: 6px; margin-right: 2px; animation: chibiBob 2.4s ease-in-out infinite; }
 @keyframes chibiBob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-3px) rotate(2deg); } }
+
+/* chibi lari bolak-balik di kartu Fear & Greed (Klee lari + Qiqi terbang) */
+.fng-track { position: relative; height: 38px; margin-top: 10px; overflow: hidden; border-radius: 12px; background: rgba(56, 182, 211, .08); border: 1px dashed rgba(14, 165, 196, .25); }
+.fng-runner { position: absolute; bottom: 1px; width: 36px; height: 36px; object-fit: cover; border-radius: 50%; }
+.fng-runner.r1 { animation: runForth 7s linear infinite; }
+.fng-runner.r2 { animation: runForth 9s linear infinite reverse; }
+@keyframes runForth {
+  0% { left: 0; transform: scaleX(1); }
+  49.9% { left: calc(100% - 36px); transform: scaleX(1); }
+  50% { left: calc(100% - 36px); transform: scaleX(-1); }
+  99.9% { left: 0; transform: scaleX(-1); }
+  100% { left: 0; transform: scaleX(1); }
+}
