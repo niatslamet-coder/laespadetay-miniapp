@@ -313,16 +313,39 @@
     } else proof.innerHTML = "";
   }
   $("btn-recheck").addEventListener("click", function () { checkTasks(false); });
-  $("btn-claim").addEventListener("click", function () {
-    var wallet = ($("wallet-input").value || "").trim();
-    if (!/^0x[0-9a-fA-F]{40}$/.test(wallet)) {
-      alert("Alamat wallet tidak valid.\nPakai alamat BSC (0x + 40 karakter hex).");
-      return;
-    }
+  /* ---------- verifikasi manusia (captcha hitung) ---------- */
+  var captchaPassed = false, captchaQ = "", captchaA = 0, pendingWallet = "";
+  function newCaptcha() {
+    var a = 2 + Math.floor(Math.random() * 8), b = 2 + Math.floor(Math.random() * 8);
+    captchaQ = a + "+" + b; captchaA = a + b; captchaPassed = false;
+    $("verify-q").textContent = "Berapa " + a + " + " + b + "?";
+    $("verify-msg").textContent = "";
+    var opts = [captchaA, captchaA + 1, captchaA - 1, captchaA + 2].filter(function (v, idx, s) { return v > 0 && s.indexOf(v) === idx; });
+    while (opts.length < 4) opts.push(captchaA + 3 + opts.length);
+    opts.sort(function () { return Math.random() - 0.5; });
+    var box = $("verify-choices"); box.innerHTML = "";
+    opts.forEach(function (v) {
+      var btn = document.createElement("button");
+      btn.className = "verify-choice"; btn.type = "button"; btn.textContent = v;
+      btn.addEventListener("click", function () {
+        if (v === captchaA) {
+          captchaPassed = true;
+          $("fee-verify").classList.add("hidden");
+          doClaim(pendingWallet);
+        } else {
+          $("verify-msg").textContent = "Salah, coba soal baru.";
+          newCaptcha();
+        }
+      });
+      box.appendChild(btn);
+    });
+  }
+  function doClaim(wallet) {
     var btn = $("btn-claim");
-    btn.disabled = true; btn.textContent = "Memproses…";
-    postJSON("/api/fee/claim", authBody({ wallet: wallet })).then(function (res) {
+    btn.disabled = true; btn.textContent = "Memproses\u2026";
+    postJSON("/api/fee/claim", authBody({ wallet: wallet, captcha: { q: captchaQ, a: captchaA } })).then(function (res) {
       btn.disabled = false; btn.textContent = "Klaim Fee Gratis";
+      captchaPassed = false;
       if (res && res.ok) {
         if (res.already) {
           postJSON("/api/fee/status", authBody()).then(function (s) {
@@ -340,8 +363,23 @@
       }
     }).catch(function () {
       btn.disabled = false; btn.textContent = "Klaim Fee Gratis";
-      alert("Gagal menghubungi server — coba lagi.");
+      captchaPassed = false;
+      alert("Gagal menghubungi server \u2014 coba lagi.");
     });
+  }
+  $("btn-claim").addEventListener("click", function () {
+    var wallet = ($("wallet-input").value || "").trim();
+    if (!/^0x[0-9a-fA-F]{40}$/.test(wallet)) {
+      alert("Alamat wallet tidak valid.\nPakai alamat BSC (0x + 40 karakter hex).");
+      return;
+    }
+    pendingWallet = wallet;
+    if (!captchaPassed) {
+      $("fee-verify").classList.remove("hidden");
+      newCaptcha();
+      return;
+    }
+    doClaim(wallet);
   });
   function loadFeeStatus() {
     if (!tgUser && !initData) return;

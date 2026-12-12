@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Airdrop Info</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <div id="app">
@@ -114,6 +114,12 @@
 
     <div id="fee-form">
       <input class="wallet" id="wallet-input" placeholder="0x… alamat wallet BSC kamu" autocomplete="off" spellcheck="false">
+      <div id="fee-verify" class="verify-box hidden">
+        <p class="verify-title">🤖 Verifikasi manusia</p>
+        <p id="verify-q" class="verify-q">Berapa 7 + 5?</p>
+        <div id="verify-choices" class="verify-choices"></div>
+        <p class="muted small" id="verify-msg" style="text-align:center;margin:6px 0 0"></p>
+      </div>
       <button class="btn" id="btn-claim">Klaim Fee Gratis</button>
       <p class="muted small" style="text-align:center;margin-top:8px">1 akun • 1 wallet • FCFS • wajib join keempat chat di atas</p>
     </div>
@@ -184,6 +190,6 @@
   <button data-tab="bantuan"><span class="pill"><span class="ic">🎧</span>Bantuan</span></button>
 </div></nav>
 
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
