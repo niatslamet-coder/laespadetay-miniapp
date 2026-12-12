@@ -1,7 +1,7 @@
 {
   "total_slots": 10,
   "used_slots": 10,
-  "updated_at": "2026-12-12T15:14:47.667262+00:00",
+  "updated_at": "2026-12-12T15:15:28.272584+00:00",
   "claims": [
     {
       "slot": 1,
@@ -106,6 +106,13 @@
       "amount_bnb": "0.00012",
       "tx_hash": "e470496d78c47a38073ffb7834ff12f34d3d55baea40ddf13212f9a19332d368",
       "paid_at": "2026-12-12T15:14:46.684779+00:00"
+    },
+    {
+      "code": "KC7YX2T7",
+      "username": "nicetry_us",
+      "amount_bnb": "0.00012",
+      "tx_hash": "7e32314cd8d2d5daa0ea5f0ced33249c2f3a97128d821d4ee6e404e36050f008",
+      "paid_at": "2026-12-12T15:15:27.265624+00:00"
     }
   ]
 }
