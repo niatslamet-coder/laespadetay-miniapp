@@ -222,3 +222,13 @@ input.wallet:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(14, 1
 code.addr { font-family: ui-monospace, monospace; font-size: 12px; word-break: break-all; color: var(--gold); }
 .leader-row { display: flex; justify-content: space-between; padding: 10px 4px; border-bottom: 1px solid rgba(15, 42, 61, .07); font-size: 14px; }
 .leader-row:last-child { border-bottom: none; }
+
+/* ikon chibi animasi (GIF Genshin Impact, hotlink Tenor/HoYoLAB — terverifikasi 200).
+   GIF-nya sendiri sudah bergerak; CSS menambah goyangan lembut supaya hidup. */
+.ic img.chibi { width: 100%; height: 100%; object-fit: cover; border-radius: 11px; display: block; animation: chibiBob 2.4s ease-in-out infinite; }
+.grid button .ic { width: 38px; height: 38px; margin: 0 auto 6px; padding: 0; overflow: hidden; border-radius: 12px; }
+.grid button .ic img.chibi { border-radius: 10px; }
+#bottomnav button .ic { width: 26px; height: 26px; margin: 0 auto 2px; }
+#bottomnav button .ic img.chibi { border-radius: 8px; }
+.btn img.chibi-inline { width: 20px; height: 20px; vertical-align: -4px; border-radius: 6px; margin-right: 2px; animation: chibiBob 2.4s ease-in-out infinite; }
+@keyframes chibiBob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-3px) rotate(2deg); } }

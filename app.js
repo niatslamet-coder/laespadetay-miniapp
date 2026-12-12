@@ -245,7 +245,7 @@
       b.className = "item"; b.id = "fee-task-" + i;
       var opened = false;
       try { opened = !!localStorage.getItem("laespa_joined_" + c.username); } catch (e) {}
-      b.innerHTML = '<span class="ic">' + (c.kind === "channel" ? "✈️" : "💬") + "</span><span><span class='tt'>" +
+      b.innerHTML = '<span class="ic"><img class="chibi" src="' + (c.kind === "channel" ? "https://upload-os-bbs.hoyolab.com/upload/2023/08/22/316769866/0b5742ffa147b75a989104054b041a47_4365620540071796006.gif" : "https://media.tenor.com/YyOf8gaBiGUAAAAd/ety-qiqi.gif") + '" alt=""></span><span><span class="tt">' +
         c.label + "</span><div class='ds'>@" + c.username + "</div></span>" +
         '<span class="check' + (opened ? " done" : "") + '" data-role="mark">' + (opened ? "✓" : "›") + "</span>";
       if (opened) b.style.opacity = "0.75";
