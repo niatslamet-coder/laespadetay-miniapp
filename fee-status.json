@@ -1,7 +1,7 @@
 {
   "total_slots": 10,
   "used_slots": 10,
-  "updated_at": "2026-12-12T15:14:35.999019+00:00",
+  "updated_at": "2026-12-12T15:14:47.667262+00:00",
   "claims": [
     {
       "slot": 1,
@@ -99,6 +99,13 @@
       "amount_bnb": "0.00012",
       "tx_hash": "6136cab04200248c9b83da3008b02bfcbccb6c357eb2e1f6bd9e68d3d686aaec",
       "paid_at": "2026-12-12T15:14:35.015782+00:00"
+    },
+    {
+      "code": "PK6QTFAY",
+      "username": "farzoyyy",
+      "amount_bnb": "0.00012",
+      "tx_hash": "e470496d78c47a38073ffb7834ff12f34d3d55baea40ddf13212f9a19332d368",
+      "paid_at": "2026-12-12T15:14:46.684779+00:00"
     }
   ]
 }
