@@ -384,11 +384,33 @@
     var html = "";
     claims.slice().reverse().forEach(function (c) {
       var u = String(c.username || "?").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      var h = c.tx_hash || "";
+      var short = h ? h.slice(0, 6) + "…" + h.slice(-5) : "";
       html += '<div class="claim-row"><span class="claim-slot">#' + c.slot + '</span>' +
-        '<span class="claim-user">@' + u + '</span>' +
-        (c.tx_hash ? '<a class="claim-tx" href="https://bscscan.com/tx/' + c.tx_hash + '" target="_blank" rel="noopener">Bukti ↗</a>' : "") + '</div>';
+        '<div class="claim-main"><span class="claim-user">@' + u + '</span>' +
+        (h ? '<button class="claim-hash" data-tx="' + h + '" title="Ketuk untuk salin tx hash">' + short + ' 📋</button>' : "") +
+        '</div>' +
+        (h ? '<a class="claim-tx" href="https://bscscan.com/tx/' + h + '" target="_blank" rel="noopener">BscScan ↗</a>' : "") + '</div>';
     });
     box.innerHTML = html;
+  }
+  // Ketuk tx hash di daftar klaim = salin hash lengkap (fallback textarea,
+  // karena clipboard API tidak selalu ada di WebView Telegram).
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest(".claim-hash") : null;
+    if (!b) return;
+    var tx = b.getAttribute("data-tx") || "";
+    var done = function () { var t = b.textContent; b.textContent = "Disalin ✓"; setTimeout(function () { b.textContent = t; }, 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(tx).then(done, function () { fallbackCopy(tx); done(); });
+    } else { fallbackCopy(tx); done(); }
+  });
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
   }
   function loadFeeStatus() {
     if (!tgUser && !initData) return;
