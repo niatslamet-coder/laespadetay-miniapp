@@ -243,10 +243,19 @@
     ]).forEach(function (c, i) {
       var b = document.createElement("button");
       b.className = "item"; b.id = "fee-task-" + i;
+      var opened = false;
+      try { opened = !!localStorage.getItem("laespa_joined_" + c.username); } catch (e) {}
       b.innerHTML = '<span class="ic">' + (c.kind === "channel" ? "✈️" : "💬") + "</span><span><span class='tt'>" +
         c.label + "</span><div class='ds'>@" + c.username + "</div></span>" +
-        '<span class="check" data-role="mark">›</span>';
-      b.addEventListener("click", function () { window.open("https://t.me/" + c.username, "_blank"); });
+        '<span class="check' + (opened ? " done" : "") + '" data-role="mark">' + (opened ? "✓" : "›") + "</span>";
+      if (opened) b.style.opacity = "0.75";
+      b.addEventListener("click", function () {
+        window.open("https://t.me/" + c.username, "_blank");
+        try { localStorage.setItem("laespa_joined_" + c.username, "1"); } catch (e) {}
+        var mark = b.querySelector("[data-role=mark]");
+        if (mark) { mark.textContent = "✓"; mark.classList.add("done"); }
+        b.style.opacity = "0.75";
+      });
       box.appendChild(b);
     });
   }
@@ -258,8 +267,11 @@
       var mark = el.querySelector("[data-role=mark]");
       if (mark) {
         mark.textContent = c.joined ? "✓" : (c.checkable ? "›" : "?");
-        mark.style.color = c.joined ? "var(--green)" : "var(--gold)";
+        mark.classList.toggle("done", !!c.joined);
+        mark.style.color = "";
       }
+      // Cek server adalah sumber kebenaran: kalau server bilang belum join, hapus centang lokal.
+      if (!c.joined && c.checkable) { try { localStorage.removeItem("laespa_joined_" + c.username); } catch (e) {} }
       el.style.opacity = c.joined ? "0.75" : "1";
     });
     return check.all_joined;
