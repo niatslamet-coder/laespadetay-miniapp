@@ -366,14 +366,29 @@
     doClaim(wallet);
   });
   function loadFeeCount() {
-    // Sisa slot dibaca dari fee-status.json PUBLIK di Pages (bukan /api/*),
-    // karena server VM tidak bisa dijangkau dari HP. File ini diperbarui bot
-    // setiap ada klaim berhasil, jadi angkanya ikut berkurang.
+    // Sisa slot + daftar klaim dibaca dari fee-status.json PUBLIK di Pages
+    // (bukan /api/*), karena server VM tidak bisa dijangkau dari HP. File
+    // ini diperbarui bot setiap ada klaim berhasil, jadi angkanya ikut
+    // berkurang dan daftarnya ikut bertambah.
     fetch("fee-status.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (s) {
       var total = s.total_slots || 10, used = s.used_slots || 0;
       $("fee-slots").textContent = (total - used) + "/" + total;
       $("fee-slot-bar").style.width = total ? Math.round(used / total * 100) + "%" : "0%";
+      renderFeeClaims(s.claims || []);
     }).catch(function () {});
+  }
+  function renderFeeClaims(claims) {
+    var box = $("fee-claims-list");
+    if (!box) return;
+    if (!claims.length) { box.innerHTML = '<p class="muted small" style="text-align:center">Belum ada yang klaim.</p>'; return; }
+    var html = "";
+    claims.slice().reverse().forEach(function (c) {
+      var u = String(c.username || "?").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      html += '<div class="claim-row"><span class="claim-slot">#' + c.slot + '</span>' +
+        '<span class="claim-user">@' + u + '</span>' +
+        (c.tx_hash ? '<a class="claim-tx" href="https://bscscan.com/tx/' + c.tx_hash + '" target="_blank" rel="noopener">Bukti ↗</a>' : "") + '</div>';
+    });
+    box.innerHTML = html;
   }
   function loadFeeStatus() {
     if (!tgUser && !initData) return;
@@ -529,6 +544,7 @@
       });
     loadFeeStatus();
     loadFeeCount();
+    setInterval(loadFeeCount, 30000); // daftar klaim live, refresh 30 detik
     checkTasks(true);
   });
   var params = new URLSearchParams(window.location.search);

@@ -245,3 +245,9 @@ code.addr { font-family: ui-monospace, monospace; font-size: 12px; word-break: b
   99.9% { left: 0; transform: scaleX(-1); }
   100% { left: 0; transform: scaleX(1); }
 }
+
+/* daftar klaim live (Fee) */
+.claim-row { display: flex; align-items: center; gap: 8px; padding: 9px 12px; background: var(--card); border: 1px solid var(--border-soft); border-radius: 12px; margin-bottom: 6px; }
+.claim-slot { font-weight: 800; color: var(--gold); min-width: 30px; }
+.claim-user { flex: 1; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.claim-tx { font-size: 13px; color: var(--gold); text-decoration: none; font-weight: 700; white-space: nowrap; }

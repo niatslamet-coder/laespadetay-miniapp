@@ -1,5 +1,67 @@
 {
   "total_slots": 10,
   "used_slots": 10,
-  "updated_at": "2026-12-12T14:46:51.854527+00:00"
+  "updated_at": "2026-12-12T14:47:58.096016+00:00",
+  "claims": [
+    {
+      "slot": 1,
+      "username": "Rmmkmmz",
+      "tx_hash": "edfcf70e93965f2d9e37a920c6101c170a9568745f741389c534627248300c0c",
+      "paid_at": "2026-12-12T14:43:44.148628+00:00"
+    },
+    {
+      "slot": 2,
+      "username": "dkxyz",
+      "tx_hash": "37d6da13c77659edfbd16af73aa9562731f426353d9c3d67e8fd50b3cda1e530",
+      "paid_at": "2026-12-12T14:43:56.815347+00:00"
+    },
+    {
+      "slot": 3,
+      "username": "mbahgan2",
+      "tx_hash": "9503be027a041aacd5a24b8a13fe1b2721849e15a82c1da8f3b109238a9eb3aa",
+      "paid_at": "2026-12-12T14:44:15.595124+00:00"
+    },
+    {
+      "slot": 4,
+      "username": "NelllNella",
+      "tx_hash": "9dc7df71f53ec65de30eaf3e992601c98f01721ee6947f5ec37ec94f43d4aad4",
+      "paid_at": "2026-12-12T14:44:38.229302+00:00"
+    },
+    {
+      "slot": 5,
+      "username": "pemburugadispulen",
+      "tx_hash": "005359f0adcee2e4ab52246eb523527f2d7c523784aa047ae2141e0b7fa80f2e",
+      "paid_at": "2026-12-12T14:45:04.601968+00:00"
+    },
+    {
+      "slot": 6,
+      "username": "JoseeXCEPTION",
+      "tx_hash": "7666b593c26eac6f48cd39a791f1adf2293262acd9568f19f7c636f09571ab43",
+      "paid_at": "2026-12-12T14:45:13.397235+00:00"
+    },
+    {
+      "slot": 7,
+      "username": "Kntlsireum",
+      "tx_hash": "bd05ebadb71145f6ce6769dfeac9feaf44c234c7cc005ed991183afbcb5fb6b2",
+      "paid_at": "2026-12-12T14:45:34.330780+00:00"
+    },
+    {
+      "slot": 8,
+      "username": "Cuueek",
+      "tx_hash": "23c271cf853e7bb44d9e320f82db3511cb162b80d0c6d477ffb815e2e4cf52b8",
+      "paid_at": "2026-12-12T14:45:44.306750+00:00"
+    },
+    {
+      "slot": 9,
+      "username": "xavieraax",
+      "tx_hash": "fb5e6ce3ef48f36db1e57c544ddc1ef32da75b80abbf66803d4dd21b6dab07ff",
+      "paid_at": "2026-12-12T14:46:15.372387+00:00"
+    },
+    {
+      "slot": 10,
+      "username": "Asswua",
+      "tx_hash": "0fa7b6ec6825bdf857df7cb26610f2178d102c1987f53abed68af3df38621e30",
+      "paid_at": "2026-12-12T14:46:50.893695+00:00"
+    }
+  ]
 }
