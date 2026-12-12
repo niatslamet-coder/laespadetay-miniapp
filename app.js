@@ -477,7 +477,12 @@
   loadConfig().then(function () {
     loadMarket();
     api("/api/guides").then(function (g) { guidesData = g; renderGuides(""); })
-      .catch(function () { renderGuides(""); });
+      .catch(function () {
+        // GitHub Pages (statis, tanpa server API): pakai guides.json langsung.
+        fetch("guides.json").then(function (r) { return r.json(); })
+          .then(function (g) { guidesData = g; renderGuides(""); })
+          .catch(function () { renderGuides(""); });
+      });
     loadFeeStatus();
     checkTasks(true);
   });
