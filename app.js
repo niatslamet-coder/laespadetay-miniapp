@@ -1,0 +1,490 @@
+/* Mini App laespadetay — logika tab, market live, fee, panduan. */
+(function () {
+  "use strict";
+  var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+  var initData = tg ? tg.initData : "";
+  var tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+  if (tg) { try { tg.ready(); tg.expand(); } catch (e) {} }
+
+  var $ = function (id) { return document.getElementById(id); };
+  var config = null, marketData = null, guidesData = null, feeCheck = null;
+  var marketTab = "top";
+
+  function fmtUSD(n) {
+    if (n == null || isNaN(n)) return "—";
+    if (n >= 1e12) return "$" + (n / 1e12).toFixed(2) + " T";
+    if (n >= 1e9) return "$" + (n / 1e9).toFixed(1) + " B";
+    if (n >= 1e6) return "$" + (n / 1e6).toFixed(1) + " M";
+    if (n >= 1) return "$" + n.toLocaleString("en-US", { maximumFractionDigits: 2 });
+    return "$" + n.toFixed(4);
+  }
+  function fmtPct(n) {
+    if (n == null || isNaN(n)) return "—";
+    return (n >= 0 ? "+" : "") + n.toFixed(2) + "%";
+  }
+  function fmtWIB(iso) {
+    try {
+      return new Intl.DateTimeFormat("id-ID", {
+        timeZone: "Asia/Jakarta", day: "2-digit", month: "2-digit",
+        hour: "2-digit", minute: "2-digit"
+      }).format(new Date(iso)) + " WIB";
+    } catch (e) { return iso || ""; }
+  }
+  function api(path, opts) {
+    return fetch(path, opts).then(function (r) { return r.json(); });
+  }
+  function postJSON(path, body) {
+    return api(path, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body || {})
+    });
+  }
+  function authBody(extra) {
+    var b = Object.assign({ initData: initData }, extra || {});
+    if (!initData && tgUser) b.user = tgUser; // mode demo / dev
+    return b;
+  }
+
+  /* ---------- navigasi ---------- */
+  function showView(name) {
+    document.querySelectorAll(".view").forEach(function (v) { v.classList.remove("active"); });
+    var el = $("view-" + name);
+    if (el) el.classList.add("active");
+    document.querySelectorAll("#bottomnav button").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-tab") === name);
+    });
+    window.scrollTo(0, 0);
+  }
+  function showSub(title, sub) {
+    $("sub-title").textContent = title;
+    $("sub-sub").textContent = sub || "";
+    showView("sub");
+  }
+  document.querySelectorAll("#bottomnav button").forEach(function (b) {
+    b.addEventListener("click", function () { showView(b.getAttribute("data-tab")); });
+  });
+  $("sub-back").addEventListener("click", function () { showView("channel"); });
+  document.querySelectorAll("[data-go]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var go = b.getAttribute("data-go");
+      if (!config) return;
+      if (go === "channel") window.open("https://t.me/" + config.channel_username, "_blank");
+      else if (go === "group") window.open("https://t.me/" + config.group_username, "_blank");
+      else if (go === "market" || go === "panduan") showView(go);
+      else if (go === "giveaway") openGiveaway();
+      else if (go === "undang") openUndang();
+      else if (go === "teraktif") openTeraktif();
+    });
+  });
+
+  /* ---------- config ---------- */
+  function applyConfig(cfg) {
+    config = cfg;
+    document.title = cfg.bot_name;
+    $("home-name").textContent = cfg.bot_name;
+    $("home-channel").textContent = "@" + cfg.channel_username;
+    $("row-channel-sub").textContent = "@" + cfg.channel_username;
+    $("row-group-name").textContent = cfg.group_name;
+    $("row-admin-sub").textContent = "@" + cfg.admin_username;
+    $("help-admin-name").textContent = "Admin @" + cfg.admin_username;
+    $("help-admin-sub").textContent = "@" + cfg.admin_username;
+    $("help-admin-only").textContent = "@" + cfg.admin_username;
+    $("c-telegram-sub").textContent = "@" + cfg.admin_username;
+    $("c-channel-sub").textContent = "@" + cfg.channel_username;
+    $("c-group-sub").textContent = cfg.group_name;
+    $("home-footer").textContent = cfg.bot_name + " • Admin @" + cfg.admin_username + " • DYOR — info ini bukan saran finansial.";
+    $("help-footer").textContent = cfg.bot_name + " • Admin @" + cfg.admin_username + " • DYOR — info ini bukan saran finansial.";
+    $("btn-join-channel").onclick = function () { window.open("https://t.me/" + cfg.channel_username, "_blank"); };
+    $("row-channel").onclick = function () { window.open("https://t.me/" + cfg.channel_username, "_blank"); };
+    $("row-group").onclick = function () { window.open("https://t.me/" + cfg.group_username, "_blank"); };
+    $("row-admin").onclick = function () { window.open("https://t.me/" + cfg.admin_username, "_blank"); };
+    $("btn-chat-admin").onclick = function () { window.open("https://t.me/" + cfg.admin_username, "_blank"); };
+    $("c-telegram").onclick = function () { window.open("https://t.me/" + cfg.admin_username, "_blank"); };
+    $("c-channel").onclick = function () { window.open("https://t.me/" + cfg.channel_username, "_blank"); };
+    $("c-group").onclick = function () { window.open("https://t.me/" + cfg.group_username, "_blank"); };
+    renderFeeConfig(cfg);
+    renderFeeTasks(cfg.required_chats || []);
+  }
+
+  /* ---------- market ---------- */
+  function renderMarket(data, stale) {
+    marketData = data;
+    if (!data || !data.ok) return;
+    var byId = {};
+    (data.coins || []).forEach(function (c) { byId[c.id] = c; });
+    function setPrice(id, priceEl, chgEl) {
+      var c = byId[id];
+      if (!c) return;
+      $(priceEl).textContent = fmtUSD(c.price);
+      var chg = $(chgEl);
+      chg.textContent = "▲ " + fmtPct(c.change24h);
+      chg.className = (c.change24h || 0) >= 0 ? "up" : "down";
+    }
+    setPrice("bitcoin", "hp-btc", "hp-btc-chg");
+    setPrice("ethereum", "hp-eth", "hp-eth-chg");
+    setPrice("binancecoin", "hp-bnb", "hp-bnb-chg");
+    var g = data.global || {};
+    $("m-cap").textContent = fmtUSD(g.total_market_cap);
+    $("m-cap-sub").textContent = g.total_market_cap ? "▼ " + "" : "";
+    $("m-vol").textContent = fmtUSD(g.total_volume_24h);
+    $("m-vol-sub").textContent = g.active_markets ? g.active_markets.toLocaleString("id-ID") + " market" : "";
+    $("m-btc-dom").textContent = g.btc_dominance != null ? g.btc_dominance.toFixed(1) + "%" : "—";
+    $("m-eth-dom").textContent = g.eth_dominance != null ? "ETH " + g.eth_dominance.toFixed(1) + "%" : "";
+    var fng = data.fear_greed || {};
+    [["home-fng", "home-fng-label", "home-fng-marker"], ["m-fng", "m-fng-label", "m-fng-marker"]].forEach(function (ids) {
+      if (fng.value != null) {
+        $(ids[0]).textContent = fng.value + " / 100";
+        $(ids[1]).textContent = fng.label || "";
+        $(ids[2]).style.left = fng.value + "%";
+      }
+    });
+    $("market-updated").textContent = "● LIVE " + fmtWIB(data.updated_at) + (stale ? " (data terakhir tersimpan)" : "");
+    $("market-note").textContent = stale
+      ? "⚠️ API market gagal dihubungi — menampilkan data terakhir yang tersimpan."
+      : "Sumber: CoinGecko (gratis) + alternative.me (Fear & Greed).";
+    renderCoins();
+  }
+  function renderCoins() {
+    if (!marketData || !marketData.coins) return;
+    var q = ($("coin-search").value || "").trim().toLowerCase();
+    var coins = marketData.coins.slice();
+    if (q) {
+      coins = coins.filter(function (c) {
+        return c.name.toLowerCase().indexOf(q) !== -1 || c.symbol.toLowerCase().indexOf(q) !== -1;
+      });
+    } else if (marketTab === "top") {
+      coins = coins.slice(0, 20);
+    } else if (marketTab === "gainers") {
+      coins = coins.filter(function (c) { return (c.change24h || 0) > 0; })
+        .sort(function (a, b) { return b.change24h - a.change24h; }).slice(0, 20);
+    } else if (marketTab === "losers") {
+      coins = coins.filter(function (c) { return (c.change24h || 0) < 0; })
+        .sort(function (a, b) { return a.change24h - b.change24h; }).slice(0, 20);
+    }
+    var html = coins.map(function (c, i) {
+      var chg = c.change24h || 0;
+      return "<tr><td>" + (i + 1) + "</td><td>" +
+        (c.image ? '<img src="' + c.image + '" alt="">' : "") +
+        "<b>" + c.symbol + "</b><br><span class='sym'>" + c.name +
+        (c.market_cap ? " • " + fmtUSD(c.market_cap) : "") + "</span></td>" +
+        "<td class='num'><b>" + fmtUSD(c.price) + "</b></td>" +
+        "<td class='num " + (chg >= 0 ? "up" : "down") + "'>" + fmtPct(chg) + "</td></tr>";
+    }).join("");
+    $("coins-body").innerHTML = html || '<tr><td colspan="4" class="muted">Tidak ada koin yang cocok.</td></tr>';
+  }
+  document.querySelectorAll("[data-mtab]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      marketTab = b.getAttribute("data-mtab");
+      document.querySelectorAll("[data-mtab]").forEach(function (x) { x.classList.toggle("active", x === b); });
+      renderCoins();
+    });
+  });
+  $("coin-search").addEventListener("input", renderCoins);
+  function loadMarket() {
+    api("/api/market").then(function (d) {
+      if (d && d.ok) {
+        try { localStorage.setItem("lastMarket", JSON.stringify(d)); } catch (e) {}
+        renderMarket(d, !!d.stale);
+      } else { loadMarketFallback(); }
+    }).catch(loadMarketFallback);
+  }
+  function loadMarketFallback() {
+    // Coba langsung ke API publik (kalau proxy server bermasalah).
+    Promise.all([
+      fetch("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&sparkline=false&price_change_percentage=24h").then(function (r) { return r.json(); }).catch(function () { return null; }),
+      fetch("https://api.coingecko.com/api/v3/global").then(function (r) { return r.json(); }).catch(function () { return null; }),
+      fetch("https://api.alternative.me/fng/?limit=1").then(function (r) { return r.json(); }).catch(function () { return null; })
+    ]).then(function (res) {
+      var coins = res[0], glob = (res[1] || {}).data || {}, fng = (res[2] || {}).data || [];
+      if (coins) {
+        renderMarket({
+          ok: true, updated_at: new Date().toISOString(),
+          coins: coins.map(function (c) {
+            return { id: c.id, symbol: c.symbol.toUpperCase(), name: c.name, image: c.image,
+              price: c.current_price, change24h: c.price_change_percentage_24h, market_cap: c.market_cap };
+          }),
+          global: { total_market_cap: (glob.total_market_cap || {}).usd,
+            total_volume_24h: (glob.total_volume || {}).usd,
+            btc_dominance: (glob.market_cap_percentage || {}).btc,
+            eth_dominance: (glob.market_cap_percentage || {}).eth,
+            active_markets: glob.markets },
+          fear_greed: fng[0] ? { value: parseInt(fng[0].value, 10), label: fng[0].value_classification } : {}
+        }, false);
+      } else { loadMarketCached(); }
+    }).catch(loadMarketCached);
+  }
+  function loadMarketCached() {
+    try {
+      var d = JSON.parse(localStorage.getItem("lastMarket") || "null");
+      if (d) { renderMarket(d, true); return; }
+    } catch (e) {}
+    $("market-updated").textContent = "Data market belum bisa dimuat — coba lagi nanti.";
+    $("coins-body").innerHTML = '<tr><td colspan="4" class="muted">API market tidak bisa dihubungi saat ini.</td></tr>';
+  }
+
+  /* ---------- fee ---------- */
+  function renderFeeConfig(cfg) {
+    var f = cfg.fee || {};
+    var total = f.total_slots || 20, used = f.used_slots || 0;
+    $("fee-slots").textContent = (total - used) + "/" + total;
+    $("fee-slot-bar").style.width = total ? Math.round(used / total * 100) + "%" : "0%";
+    $("fee-amount").textContent = (f.amount_bnb || "0.00012") + " BNB";
+    $("fee-chain").textContent = (f.chain || "BSC") + " • 1 akun • 1 wallet • FCFS";
+    if (!f.enabled) $("btn-claim").disabled = true;
+  }
+  function renderFeeTasks(chats) {
+    var box = $("fee-tasks");
+    box.innerHTML = "";
+    (chats.length ? chats : [
+      { username: "meongAIRDROP", label: "Join channel", kind: "channel" },
+      { username: "meongdiskus", label: "Join grup", kind: "group" },
+      { username: "laespadetay", label: "Join channel", kind: "channel" },
+      { username: "laespade", label: "Join grup", kind: "group" }
+    ]).forEach(function (c, i) {
+      var b = document.createElement("button");
+      b.className = "item"; b.id = "fee-task-" + i;
+      b.innerHTML = '<span class="ic">' + (c.kind === "channel" ? "✈️" : "💬") + "</span><span><span class='tt'>" +
+        c.label + "</span><div class='ds'>@" + c.username + "</div></span>" +
+        '<span class="check" data-role="mark">›</span>';
+      b.addEventListener("click", function () { window.open("https://t.me/" + c.username, "_blank"); });
+      box.appendChild(b);
+    });
+  }
+  function markTasks(check) {
+    if (!check || !check.chats) return;
+    check.chats.forEach(function (c, i) {
+      var el = $("fee-task-" + i);
+      if (!el) return;
+      var mark = el.querySelector("[data-role=mark]");
+      if (mark) {
+        mark.textContent = c.joined ? "✓" : (c.checkable ? "›" : "?");
+        mark.style.color = c.joined ? "var(--green)" : "var(--gold)";
+      }
+      el.style.opacity = c.joined ? "0.75" : "1";
+    });
+    return check.all_joined;
+  }
+  function checkTasks(silent) {
+    return postJSON("/api/fee/check", authBody()).then(function (res) {
+      feeCheck = res;
+      if (res && res.ok) {
+        var all = markTasks(res);
+        if (!silent) {
+          if (all) alert("✅ Semua tugas selesai — kamu bisa klaim!");
+          else {
+            var missing = res.chats.filter(function (c) { return !c.joined; })
+              .map(function (c) { return "@" + c.username; }).join(", ");
+            alert("Belum semua selesai. Yang belum: " + missing +
+              (res.chats.some(function (c) { return !c.checkable; }) ?
+                "\n\nCatatan: bot belum bisa mengecek sebagian chat (bot harus jadi admin/anggota di chat itu). Join dulu, lalu coba lagi." : ""));
+          }
+        }
+        return res;
+      }
+      if (!silent) alert("Gagal cek tugas: " + (res && res.message ? res.message : "coba lagi."));
+      return null;
+    }).catch(function () {
+      if (!silent) alert("Gagal menghubungi server — coba lagi.");
+      return null;
+    });
+  }
+  function showClaimDone(claim) {
+    $("fee-form").classList.add("hidden");
+    $("fee-done").classList.remove("hidden");
+    var txt = "Slot " + claim.slot + " • " + (config.fee.amount_bnb || "0.00012") + " BNB ke <code class='addr'>" + claim.wallet + "</code>";
+    $("fee-done-text").innerHTML = txt;
+    var proof = $("fee-proof");
+    if (claim.tx_hash) {
+      proof.innerHTML = '<a href="https://bscscan.com/tx/' + claim.tx_hash + '" target="_blank">Lihat bukti di BscScan ›</a>';
+    } else if (claim.wallet) {
+      proof.innerHTML = '<a href="https://bscscan.com/address/' + claim.wallet + '" target="_blank">Cek alamat di BscScan ›</a><br><span class="muted small">Bukti transfer muncul di sini setelah owner membayar.</span>';
+    } else proof.innerHTML = "";
+  }
+  $("btn-recheck").addEventListener("click", function () { checkTasks(false); });
+  $("btn-claim").addEventListener("click", function () {
+    var wallet = ($("wallet-input").value || "").trim();
+    if (!/^0x[0-9a-fA-F]{40}$/.test(wallet)) {
+      alert("Alamat wallet tidak valid.\nPakai alamat BSC (0x + 40 karakter hex).");
+      return;
+    }
+    var btn = $("btn-claim");
+    btn.disabled = true; btn.textContent = "Memproses…";
+    postJSON("/api/fee/claim", authBody({ wallet: wallet })).then(function (res) {
+      btn.disabled = false; btn.textContent = "Klaim Fee Gratis";
+      if (res && res.ok) {
+        if (res.already) {
+          postJSON("/api/fee/status", authBody()).then(function (s) {
+            var mine = (s.claims || [])[0];
+            if (mine) showClaimDone(mine);
+          });
+          alert("Kamu sudah masuk antrean (slot " + res.slot + ").");
+        } else {
+          showClaimDone({ slot: res.slot, wallet: wallet });
+          alert(res.message || ("Kamu dapat slot " + res.slot + "!"));
+        }
+        loadConfig(); // refresh sisa slot
+      } else {
+        alert("Gagal klaim: " + (res && res.message ? res.message : "coba lagi."));
+      }
+    }).catch(function () {
+      btn.disabled = false; btn.textContent = "Klaim Fee Gratis";
+      alert("Gagal menghubungi server — coba lagi.");
+    });
+  });
+  function loadFeeStatus() {
+    if (!tgUser && !initData) return;
+    postJSON("/api/fee/status", authBody()).then(function (s) {
+      var mine = (s.claims || []).filter(function (c) { return c.status === "pending" || c.status === "paid"; })[0];
+      if (mine) {
+        showClaimDone(mine);
+        if (mine.wallet) $("wallet-input").value = mine.wallet;
+      }
+    }).catch(function () {});
+  }
+
+  /* ---------- panduan ---------- */
+  function renderGuides(filter) {
+    var box = $("guide-list");
+    if (!guidesData) { box.innerHTML = "<p class='muted'>Memuat panduan…</p>"; return; }
+    var q = (filter || "").trim().toLowerCase();
+    var html = "";
+    guidesData.sections.forEach(function (sec) {
+      var items = sec.guides.filter(function (g) {
+        return !q || g.title.toLowerCase().indexOf(q) !== -1;
+      });
+      if (!items.length) return;
+      html += '<div class="section-label">' + sec.title + "<span>" + items.length + " topik</span></div>";
+      items.forEach(function (g) {
+        html += '<button class="item" data-guide="' + g.id + '"><span class="ic">' + g.icon +
+          '</span><span><span class="tt">' + g.title + "</span></span>" +
+          '<span class="arrow">›</span></button>';
+      });
+    });
+    box.innerHTML = html || "<p class='muted'>Tidak ada panduan yang cocok.</p>";
+    box.querySelectorAll("[data-guide]").forEach(function (b) {
+      b.addEventListener("click", function () { openGuide(b.getAttribute("data-guide")); });
+    });
+  }
+  function openGuide(id) {
+    var g = null;
+    guidesData.sections.forEach(function (sec) {
+      sec.guides.forEach(function (x) { if (x.id === id) g = x; });
+    });
+    if (!g) return;
+    $("guide-list").classList.add("hidden");
+    $("guide-search").classList.add("hidden");
+    $("guide-detail").classList.remove("hidden");
+    $("guide-title").textContent = g.icon + " " + g.title;
+    $("guide-body").textContent = g.body;
+    window.scrollTo(0, 0);
+  }
+  $("guide-back").addEventListener("click", function () {
+    $("guide-detail").classList.add("hidden");
+    $("guide-list").classList.remove("hidden");
+    $("guide-search").classList.remove("hidden");
+  });
+  $("guide-search").addEventListener("input", function () {
+    renderGuides($("guide-search").value);
+  });
+
+  /* ---------- subview: giveaway / undang / teraktif ---------- */
+  function openGiveaway() {
+    showSub("🎁 Giveaway", "Giveaway aktif dari bot ini");
+    $("sub-body").innerHTML = "<p class='muted'>Memuat…</p>";
+    api("/api/giveaways").then(function (d) {
+      var list = (d && d.giveaways) || [];
+      if (!list.length) {
+        $("sub-body").innerHTML = "<div class='card'>Belum ada giveaway aktif.<br><span class='muted small'>Giveaway baru diumumkan di channel.</span></div>";
+        return;
+      }
+      $("sub-body").innerHTML = list.map(function (g) {
+        return "<div class='card'><b>" + g.title + "</b>" +
+          (g.example ? " <span class='muted small'>(CONTOH)</span>" : "") +
+          "<p class='muted' style='margin-top:6px'>" + (g.description || "") + "</p>" +
+          "<p class='small' style='margin-top:6px'>🎁 Hadiah: " + (g.prize || "-") +
+          " • 👥 Peserta: " + (g.participants || 0) +
+          " • Status: " + (g.status || "aktif") + "</p></div>";
+      }).join("");
+    }).catch(function () {
+      $("sub-body").innerHTML = "<p class='muted'>Gagal memuat giveaway.</p>";
+    });
+  }
+  function openUndang() {
+    showSub("👥 Undang Teman", "Ajak teman gabung, kumpulkan poin");
+    var me = tgUser ? tgUser.id : null;
+    var link = config && config.bot_username && me
+      ? "https://t.me/" + config.bot_username + "?start=" + me
+      : "Buka lewat bot Telegram untuk melihat link referral kamu.";
+    $("sub-body").innerHTML =
+      "<div class='card'><h3>LINK REFERRAL KAMU</h3><code class='addr'>" + link + "</code>" +
+      "<p class='muted' style='margin-top:10px'>Bagikan link ini. Tiap teman yang gabung lewat link kamu = <b>+10 poin</b> dan masuk leaderboard Teraktif.</p>" +
+      "<button class='btn' id='btn-copy-ref' style='margin-top:10px'>📋 Salin Link</button></div>" +
+      "<div class='card' id='ref-stat'><span class='muted'>Memuat statistik referral…</span></div>";
+    var copyBtn = $("btn-copy-ref");
+    if (copyBtn) copyBtn.addEventListener("click", function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(link).then(function () { alert("Link disalin!"); });
+      else alert(link);
+    });
+    if (me) {
+      api("/api/me?user_id=" + me).then(function (d) {
+        var el = $("ref-stat");
+        if (el && d && d.ok) {
+          el.innerHTML = "👥 Referral kamu: <b>" + (d.referrals || 0) + "</b> • 🏆 Poin: <b>" + (d.points || 0) + "</b>";
+        }
+      }).catch(function () {});
+    }
+  }
+  function openTeraktif() {
+    showSub("🏆 Teraktif", "Leaderboard poin referral");
+    $("sub-body").innerHTML = "<p class='muted'>Memuat…</p>";
+    api("/api/leaderboard").then(function (d) {
+      var board = (d && d.leaderboard) || [];
+      if (!board.length) {
+        $("sub-body").innerHTML = "<div class='card'>Belum ada poin tercatat.<br><span class='muted small'>Undang teman lewat tab Undang untuk naik ke leaderboard.</span></div>";
+        return;
+      }
+      $("sub-body").innerHTML = "<div class='card'>" + board.map(function (u, i) {
+        var medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : (i + 1) + ".";
+        var who = u.user_id === (tgUser && tgUser.id) ? "<b>Kamu</b>" : "User " + String(u.user_id).slice(0, 4) + "…";
+        return "<div class='leader-row'><span>" + medal + " " + who + "</span><span><b>" + u.points + "</b> poin • " + u.referrals + " ref</span></div>";
+      }).join("") + "</div>";
+    }).catch(function () {
+      $("sub-body").innerHTML = "<p class='muted'>Gagal memuat leaderboard.</p>";
+    });
+  }
+
+  /* ---------- init ---------- */
+  function loadConfig() {
+    return api("/api/config").then(function (cfg) {
+      if (cfg && cfg.ok) applyConfig(cfg);
+    }).catch(function () {
+      // Fallback kalau server API belum jalan: pakai nilai default.
+      applyConfig({
+        ok: true, bot_name: "laespadetay", bot_username: "Laespabot",
+        admin_username: "laespadeta", channel_username: "laespadetay",
+        group_username: "laespade", group_name: "Grup Diskusi",
+        required_chats: [
+          { username: "meongAIRDROP", label: "Join channel", kind: "channel" },
+          { username: "meongdiskus", label: "Join grup", kind: "group" },
+          { username: "laespadetay", label: "Join channel", kind: "channel" },
+          { username: "laespade", label: "Join grup", kind: "group" }
+        ],
+        fee: { enabled: true, total_slots: 20, used_slots: 0, amount_bnb: "0.00012", chain: "BSC" }
+      });
+    });
+  }
+  if (!tgUser) $("demo-banner").classList.remove("hidden");
+  loadConfig().then(function () {
+    loadMarket();
+    api("/api/guides").then(function (g) { guidesData = g; renderGuides(""); })
+      .catch(function () { renderGuides(""); });
+    loadFeeStatus();
+    checkTasks(true);
+  });
+  var params = new URLSearchParams(window.location.search);
+  var tab = params.get("tab");
+  if (tab && ["channel", "market", "fee", "panduan", "bantuan"].indexOf(tab) !== -1) {
+    showView(tab);
+  }
+  setInterval(loadMarket, 60000);
+})();
