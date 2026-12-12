@@ -314,7 +314,7 @@
   }
   $("btn-recheck").addEventListener("click", function () { checkTasks(false); });
   /* ---------- verifikasi manusia (captcha hitung) ---------- */
-  var captchaPassed = false, captchaQ = "", captchaA = 0, pendingWallet = "";
+  var captchaPassed = false, captchaQ = "", captchaA = 0, pendingWallet = "", pendingAction = null;
   function newCaptcha() {
     var a = 2 + Math.floor(Math.random() * 8), b = 2 + Math.floor(Math.random() * 8);
     captchaQ = a + "+" + b; captchaA = a + b; captchaPassed = false;
@@ -331,7 +331,9 @@
         if (v === captchaA) {
           captchaPassed = true;
           $("fee-verify").classList.add("hidden");
-          doClaim(pendingWallet);
+          if (pendingAction && pendingAction.type === "code") doCodeClaim(pendingAction.code, pendingWallet);
+          else doClaim(pendingWallet);
+          pendingAction = null;
         } else {
           $("verify-msg").textContent = "Salah, coba soal baru.";
           newCaptcha();
@@ -358,12 +360,44 @@
       return;
     }
     pendingWallet = wallet;
+    pendingAction = { type: "fee" };
     if (!captchaPassed) {
       $("fee-verify").classList.remove("hidden");
       newCaptcha();
       return;
     }
     doClaim(wallet);
+  });
+  /* ---------- tukar kode (verifikasi manusia yang sama) ---------- */
+  function doCodeClaim(code, wallet) {
+    // Sama seperti klaim fee: lewat CHAT BOT (deep link), bukan API server.
+    var param = "code_" + code + "_" + wallet + "_" + captchaQ.replace("+", "x") + "_" + captchaA;
+    var url = "https://t.me/" + (config.bot_username || "Laespabot") + "?start=" + param;
+    window.open(url, "_blank");
+    captchaPassed = false;
+    alert("Lanjutkan di chat @" + (config.bot_username || "Laespabot") +
+      " — bot akan verifikasi kode + captcha lalu bayar otomatis.");
+  }
+  $("btn-code-claim").addEventListener("click", function () {
+    var code = ($("code-input").value || "").trim().toUpperCase();
+    var wallet = ($("code-wallet-input").value || "").trim();
+    if (!/^[A-Z2-9]{8}$/.test(code)) {
+      alert("Kode tidak valid.\nKode 8 karakter huruf/angka, contoh: KLEE7X2Q.");
+      return;
+    }
+    if (!/^0x[0-9a-fA-F]{40}$/.test(wallet)) {
+      alert("Alamat wallet tidak valid.\nPakai alamat BSC (0x + 40 karakter hex).");
+      return;
+    }
+    pendingWallet = wallet;
+    pendingAction = { type: "code", code: code };
+    if (!captchaPassed) {
+      $("fee-verify").classList.remove("hidden");
+      newCaptcha();
+      $("fee-verify").scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    doCodeClaim(code, wallet);
   });
   function loadFeeCount() {
     // Sisa slot + daftar klaim dibaca dari fee-status.json PUBLIK di Pages
