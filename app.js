@@ -414,6 +414,20 @@
       renderCodeClaims(s.code_claims || []);
     }).catch(function () {});
   }
+
+  function loadUserStats() {
+    // Pengguna bulanan + total, dibaca dari stats.json PUBLIK di Pages
+    // (bot memperbaruinya tiap ada user baru / hari baru).
+    fetch("stats.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (s) {
+      var m = $("home-users-monthly"), t = $("home-users-total"), l = $("home-users-month");
+      if (m) m.textContent = (s.monthly_users != null ? s.monthly_users : "—");
+      if (t) t.textContent = (s.total_users != null ? s.total_users : "—");
+      if (l && s.month) {
+        var parts = s.month.split("-"), bln = ["", "Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+        l.textContent = (bln[parseInt(parts[1], 10)] || parts[1]) + " " + parts[0];
+      }
+    }).catch(function () {});
+  }
   function renderCodeClaims(claims) {
     var box = $("code-claims-list");
     if (!box) return;
@@ -698,6 +712,8 @@
     loadFeeStatus();
     loadFeeCount();
     setInterval(loadFeeCount, 30000); // daftar klaim live, refresh 30 detik
+    loadUserStats();
+    setInterval(loadUserStats, 300000); // pengguna bulanan, refresh 5 menit
     checkTasks(true);
   });
   var params = new URLSearchParams(window.location.search);
