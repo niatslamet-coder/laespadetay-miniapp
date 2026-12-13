@@ -700,6 +700,14 @@
     });
   }
   if (!tgUser) $("demo-banner").classList.remove("hidden");
+  // Background video Genshin: sumber utama data URI yang nempel di
+  // bg-video.js (tidak tergantung jaringan/Drive); kalau file itu gagal
+  // dimuat, jatuh ke link Drive.
+  var bgv = $("bg-video");
+  if (bgv) {
+    bgv.src = window.GENSHIN_BG_SRC || "https://drive.google.com/uc?export=download&id=1VCCPCe0reh7k3SBcsS1MKz08Ziikxs1c";
+    bgv.addEventListener("error", function () { bgv.style.display = "none"; });
+  }
   loadConfig().then(function () {
     loadMarket();
     api("/api/guides").then(function (g) { guidesData = g; renderGuides(""); })
