@@ -383,6 +383,7 @@
   $("btn-code-claim").addEventListener("click", function () {
     var code = ($("code-input").value || "").trim().toUpperCase();
     var wallet = ($("code-wallet-input").value || "").trim();
+    var msg = $("code-msg"); if (msg) msg.textContent = "";
     if (!/^[A-Z2-9]{8}$/.test(code)) {
       alert("Kode tidak valid.\nKode 8 karakter huruf/angka, contoh: KLEE7X2Q.");
       return;
@@ -391,6 +392,23 @@
       alert("Alamat wallet tidak valid.\nPakai alamat BSC (0x + 40 karakter hex).");
       return;
     }
+    // Kode yang sudah ditukar: tulis "Kode sudah digunakan" di bawah
+    // tombol, TANPA captcha (user 13 Des ~09:35 WIB, ada yang komplen
+    // karena captcha muncul dulu padahal kodenya sudah habis). Cek ke
+    // fee-status.json yang baru diambil — daftar LIVE di halaman ini
+    // bisa telat sampai 15 menit (throttle push), jadi jangan pakai
+    // daftar lama. Kalau fetch gagal, lanjut ke captcha seperti biasa;
+    // bot tetap verifikasi ulang status kode sebelum bayar.
+    fetch("fee-status.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (s) {
+      var used = (s.code_claims || []).some(function (c) { return String(c.code || "").toUpperCase() === code; });
+      if (used) {
+        if (msg) msg.textContent = "Kode sudah digunakan.";
+        return;
+      }
+      startCodeClaim(code, wallet);
+    }).catch(function () { startCodeClaim(code, wallet); });
+  });
+  function startCodeClaim(code, wallet) {
     pendingWallet = wallet;
     pendingAction = { type: "code", code: code };
     if (!captchaPassed) {
@@ -400,7 +418,7 @@
       return;
     }
     doCodeClaim(code, wallet);
-  });
+  }
   function loadFeeCount() {
     // Sisa slot + daftar klaim dibaca dari fee-status.json PUBLIK di Pages
     // (bukan /api/*), karena server VM tidak bisa dijangkau dari HP. File
