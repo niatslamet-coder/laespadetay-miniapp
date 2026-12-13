@@ -48,7 +48,7 @@ button:active { transform: scale(.985); }
 
 /* video background Genshin (Mondstadt 60 detik, loop, tanpa suara) */
 #bg-video { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none; }
-#bg-overlay { position: fixed; inset: 0; z-index: 1; pointer-events: none; background: rgba(223, 240, 250, .55); }
+#bg-overlay { position: fixed; inset: 0; z-index: 1; pointer-events: none; background: rgba(223, 240, 250, .28); }
 .view { display: none; animation: viewIn .28s cubic-bezier(.22, .9, .3, 1); }
 .view.active { display: block; }
 @keyframes viewIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
