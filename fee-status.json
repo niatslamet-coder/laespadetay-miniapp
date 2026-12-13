@@ -1,7 +1,7 @@
 {
   "total_slots": 10,
   "used_slots": 10,
-  "updated_at": "2026-12-13T01:51:16.589409+00:00",
+  "updated_at": "2026-12-13T01:52:16.689803+00:00",
   "claims": [
     {
       "slot": 1,
@@ -169,6 +169,20 @@
       "amount_bnb": "0.00012",
       "tx_hash": "6634d43e997d0c6b88d7c63c42be967c5934015ff59d031499299f0745ca5ed7",
       "paid_at": "2026-12-13T01:51:07.583749+00:00"
+    },
+    {
+      "code": "WSHZ7JTK",
+      "username": "Abbay12",
+      "amount_bnb": "0.00012",
+      "tx_hash": "946011a1e0acf4cd5bd8bf4bb2e515f9921a103b89477c75e21b01c4c2741659",
+      "paid_at": "2026-12-13T01:51:31.506418+00:00"
+    },
+    {
+      "code": "HUPBRTGD",
+      "username": "mrsraaaaa",
+      "amount_bnb": "0.00012",
+      "tx_hash": "85e6e4c1254347da387ed2b78c5727ba85d3ce830046840c8558b8d9c2e3d409",
+      "paid_at": "2026-12-13T01:52:14.672363+00:00"
     }
   ]
 }
