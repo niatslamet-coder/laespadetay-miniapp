@@ -545,6 +545,57 @@
     alert("Buka Mini App dari chat bot Telegram untuk memakai fitur ini.");
     return false;
   }
+
+  /* ---------- dompet (deposit / withdraw) ---------- */
+  var DEPOSIT_ADDRESS = "0x7c1b830fB15D968566Bb32726783491A8B29444A";
+  var walletToken = { deposit: "USDT", withdraw: "USDT" };
+  function walletShow(which) {
+    $("wallet-deposit").classList.toggle("hidden", which !== "deposit");
+    $("wallet-withdraw").classList.toggle("hidden", which !== "withdraw");
+  }
+  function walletSetToken(which, token) {
+    walletToken[which] = token;
+    var panel = which === "deposit" ? $("wallet-deposit") : $("wallet-withdraw");
+    panel.querySelectorAll(".toktab").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-wtoken") === token);
+    });
+    var label = token === "USDT" ? "USDT (BEP20)" : "BNB";
+    if (which === "deposit") $("w-dep-token").textContent = label;
+    else $("w-wd-token").textContent = label;
+  }
+  function walletInit() {
+    var d = $("btn-w-deposit"), w = $("btn-w-withdraw");
+    if (!d || !w) return;
+    d.addEventListener("click", function () { walletShow("deposit"); });
+    w.addEventListener("click", function () { walletShow("withdraw"); });
+    $("w-cancel-deposit").addEventListener("click", function () { walletShow(null); });
+    $("w-cancel-withdraw").addEventListener("click", function () { walletShow(null); });
+    document.querySelectorAll("#wallet-deposit .toktab").forEach(function (b) {
+      b.addEventListener("click", function () { walletSetToken("deposit", b.getAttribute("data-wtoken")); });
+    });
+    document.querySelectorAll("#wallet-withdraw .toktab").forEach(function (b) {
+      b.addEventListener("click", function () { walletSetToken("withdraw", b.getAttribute("data-wtoken")); });
+    });
+    $("w-copy-addr").addEventListener("click", function () {
+      var btn = $("w-copy-addr");
+      var done = function () { btn.textContent = "Disalin ✓"; setTimeout(function () { btn.textContent = "📋 Salin Alamat"; }, 1500); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(DEPOSIT_ADDRESS).then(done, function () { fallbackCopy(DEPOSIT_ADDRESS); done(); });
+      } else { fallbackCopy(DEPOSIT_ADDRESS); done(); }
+    });
+    $("w-submit-deposit").addEventListener("click", function () {
+      var tx = $("w-txhash").value.trim();
+      if (!/^0x[0-9a-fA-F]{64}$/.test(tx)) { alert("Tx hash tidak valid (harus 0x + 64 karakter)."); return; }
+      sendGwData({ action: "deposit", token: walletToken.deposit, tx_hash: tx });
+    });
+    $("w-submit-withdraw").addEventListener("click", function () {
+      var amount = $("w-amount").value.trim();
+      var wallet = $("w-wallet").value.trim();
+      if (!amount || parseFloat(amount) <= 0) { alert("Isi jumlah withdraw dulu."); return; }
+      if (!/^0x[0-9a-fA-F]{40}$/.test(wallet)) { alert("Alamat wallet tidak valid (harus 0x + 40 karakter)."); return; }
+      sendGwData({ action: "withdraw", token: walletToken.withdraw, amount: amount, wallet: wallet });
+    });
+  }
   function gwIsOwner() { return !!(tgUser && tgUser.id === OWNER_ID); }
   function gwStatusLabel(s) {
     return s === "live" ? "🟢 LIVE" : s === "drawn" ? "🎲 SUDAH DIUNDI" : s === "selesai" ? "✅ SELESAI" : esc(s);
@@ -708,6 +759,7 @@
     bgv.src = window.GENSHIN_BG_SRC || "https://drive.google.com/uc?export=download&id=1VCCPCe0reh7k3SBcsS1MKz08Ziikxs1c";
     bgv.addEventListener("error", function () { bgv.style.display = "none"; });
   }
+  walletInit();
   loadConfig().then(function () {
     loadMarket();
     api("/api/guides").then(function (g) { guidesData = g; renderGuides(""); })

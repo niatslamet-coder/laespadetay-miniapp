@@ -271,6 +271,11 @@ code.addr { font-family: ui-monospace, monospace; font-size: 12px; word-break: b
 .gwtab{flex:1;padding:13px 6px;border-radius:12px;border:1px solid var(--hatch-widget-border);background:var(--hatch-widget-surface);color:var(--hatch-widget-muted);font:inherit;font-size:14px;cursor:pointer}
 .gwtab.active{background:var(--hatch-widget-accent);color:var(--hatch-widget-on-accent);border-color:var(--hatch-widget-accent);font-weight:700}
 
+/* Pilihan token dompet: USDT (BEP20) / BNB */
+.toktabs{display:flex;gap:10px}
+.toktab{flex:1;padding:11px 6px;border-radius:12px;border:1px solid var(--hatch-widget-border);background:var(--hatch-widget-surface);color:var(--hatch-widget-muted);font:inherit;font-size:14px;cursor:pointer}
+.toktab.active{background:var(--hatch-widget-accent);color:var(--hatch-widget-on-accent);border-color:var(--hatch-widget-accent);font-weight:700}
+
 /* kartu giveaway: jarak lebih lega, tombol aksi berjarak */
 .gw-card{padding:20px 18px;margin-bottom:18px}
 .gw-card .gw-meta{margin-top:12px;line-height:1.6}
