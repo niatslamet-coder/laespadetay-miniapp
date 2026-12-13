@@ -546,6 +546,39 @@
     return false;
   }
 
+  /* Kirim data dompet ke bot dengan umpan balik di layar. sendData di Mini
+     App hanya jalan kalau aplikasinya dibuka dari chat bot; kalau dibuka
+     dari link/browser, sendData melempar error diam-diam — tombol jadi
+     terasa "tidak ngapa-ngapain". Jadi: tampilkan status di layar,
+     tangkap errornya, dan selalu sediakan perintah chat sebagai jalan
+     cadangan yang pasti jalan. */
+  function walletCopyText(text, btn) {
+    var done = function () { if (btn) { btn.textContent = "Disalin ✓"; setTimeout(function () { btn.textContent = "📋 Salin Perintah"; }, 1500); } };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  }
+  function sendWalletData(payload, cmdText, statusEl, fallbackEl, cmdEl) {
+    if (cmdEl) cmdEl.textContent = cmdText;
+    function showFallback(msg) {
+      if (statusEl) { statusEl.textContent = msg; statusEl.classList.remove("hidden"); }
+      if (fallbackEl) fallbackEl.classList.remove("hidden");
+    }
+    if (!tg || !tg.sendData) {
+      showFallback("Mini App tidak dibuka dari chat bot, jadi tombol kirim tidak bisa jalan — pakai perintah di bawah, tempel di chat @Laespabot.");
+      return false;
+    }
+    try {
+      if (statusEl) { statusEl.textContent = "Mengirim ke bot…"; statusEl.classList.remove("hidden"); }
+      tg.sendData(JSON.stringify(payload));
+      if (statusEl) { statusEl.textContent = "Terkirim ke bot! Tutup Mini App ini dan cek balasan di chat @Laespabot."; }
+      return true;
+    } catch (e) {
+      showFallback("Gagal kirim dari Mini App (" + (e && e.message ? e.message : "sendData tidak tersedia") + ") — pakai perintah di bawah, tempel di chat @Laespabot.");
+      return false;
+    }
+  }
+
   /* ---------- dompet (deposit / withdraw) ---------- */
   var DEPOSIT_ADDRESS = "0x7c1b830fB15D968566Bb32726783491A8B29444A";
   var walletToken = { deposit: "USDT", withdraw: "USDT" };
@@ -586,14 +619,50 @@
     $("w-submit-deposit").addEventListener("click", function () {
       var tx = $("w-txhash").value.trim();
       if (!/^0x[0-9a-fA-F]{64}$/.test(tx)) { alert("Tx hash tidak valid (harus 0x + 64 karakter)."); return; }
-      sendGwData({ action: "deposit", token: walletToken.deposit, tx_hash: tx });
+      var btn = $("w-submit-deposit");
+      btn.disabled = true;
+      var ok = sendWalletData({ action: "deposit", token: walletToken.deposit, tx_hash: tx },
+        "/deposit " + tx + " " + walletToken.deposit,
+        $("w-dep-status"), $("w-dep-fallback"), $("w-dep-cmd"));
+      if (!ok) btn.disabled = false;
+    });
+    $("w-dep-copy").addEventListener("click", function () {
+      walletCopyText($("w-dep-cmd").textContent, $("w-dep-copy"));
+    });
+    $("w-dep-manual").addEventListener("click", function () {
+      var tx = $("w-txhash").value.trim();
+      if (!/^0x[0-9a-fA-F]{64}$/.test(tx)) { alert("Isi tx hash dulu (0x + 64 karakter)."); return; }
+      $("w-dep-cmd").textContent = "/deposit " + tx + " " + walletToken.deposit;
+      $("w-dep-fallback").classList.remove("hidden");
+      var st = $("w-dep-status");
+      st.textContent = "Salin perintah di bawah lalu tempel di chat @Laespabot.";
+      st.classList.remove("hidden");
     });
     $("w-submit-withdraw").addEventListener("click", function () {
       var amount = $("w-amount").value.trim();
       var wallet = $("w-wallet").value.trim();
       if (!amount || parseFloat(amount) <= 0) { alert("Isi jumlah withdraw dulu."); return; }
       if (!/^0x[0-9a-fA-F]{40}$/.test(wallet)) { alert("Alamat wallet tidak valid (harus 0x + 40 karakter)."); return; }
-      sendGwData({ action: "withdraw", token: walletToken.withdraw, amount: amount, wallet: wallet });
+      var btn = $("w-submit-withdraw");
+      btn.disabled = true;
+      var ok = sendWalletData({ action: "withdraw", token: walletToken.withdraw, amount: amount, wallet: wallet },
+        "/withdraw " + walletToken.withdraw + " " + amount + " " + wallet,
+        $("w-wd-status"), $("w-wd-fallback"), $("w-wd-cmd"));
+      if (!ok) btn.disabled = false;
+    });
+    $("w-wd-copy").addEventListener("click", function () {
+      walletCopyText($("w-wd-cmd").textContent, $("w-wd-copy"));
+    });
+    $("w-wd-manual").addEventListener("click", function () {
+      var amount = $("w-amount").value.trim();
+      var wallet = $("w-wallet").value.trim();
+      if (!amount || parseFloat(amount) <= 0) { alert("Isi jumlah withdraw dulu."); return; }
+      if (!/^0x[0-9a-fA-F]{40}$/.test(wallet)) { alert("Alamat wallet tidak valid (harus 0x + 40 karakter)."); return; }
+      $("w-wd-cmd").textContent = "/withdraw " + walletToken.withdraw + " " + amount + " " + wallet;
+      $("w-wd-fallback").classList.remove("hidden");
+      var st = $("w-wd-status");
+      st.textContent = "Salin perintah di bawah lalu tempel di chat @Laespabot.";
+      st.classList.remove("hidden");
     });
   }
   function gwIsOwner() { return !!(tgUser && tgUser.id === OWNER_ID); }
