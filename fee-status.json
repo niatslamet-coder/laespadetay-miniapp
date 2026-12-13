@@ -1,7 +1,7 @@
 {
   "total_slots": 10,
   "used_slots": 10,
-  "updated_at": "2026-12-13T01:44:55.152949+00:00",
+  "updated_at": "2026-12-13T01:47:25.709097+00:00",
   "claims": [
     {
       "slot": 1,
@@ -120,6 +120,13 @@
       "amount_bnb": "0.00012",
       "tx_hash": "f6786767cbdda4f40944558c2f8781555051adf8dc71d9975259f3d5a9d28d06",
       "paid_at": "2026-12-13T01:44:54.139084+00:00"
+    },
+    {
+      "code": "DVQP47TM",
+      "username": "annaklow",
+      "amount_bnb": "0.00012",
+      "tx_hash": "489fdc1fe92c9b8831b8e1aa6daa67064c4da412b41471dc053afe67059e5049",
+      "paid_at": "2026-12-13T01:47:20.509546+00:00"
     }
   ]
 }
