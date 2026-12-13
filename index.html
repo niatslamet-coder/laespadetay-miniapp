@@ -69,56 +69,6 @@
       <p class="muted small" style="margin-top:6px"><span id="home-users-total">—</span> total pengguna bot</p>
     </div>
 
-    <div class="card" style="margin-top:14px" id="wallet-card">
-      <h3>💰 DOMPET</h3>
-      <p class="muted small">Deposit &amp; withdraw — token <b>USDT (BEP20)</b> &amp; <b>BNB</b> saja, jaringan BSC. Tanpa minimum, nominal berapa pun boleh.</p>
-      <p class="muted small">Saldo kamu: ketik <b>/balance</b> di chat bot.</p>
-      <div class="gw-actions">
-        <button class="btn btn-sm" id="btn-w-deposit">⬇️ Deposit</button>
-        <button class="btn btn-sm" id="btn-w-withdraw">⬆️ Withdraw</button>
-      </div>
-
-      <div id="wallet-deposit" class="hidden" style="margin-top:14px">
-        <div class="toktabs">
-          <button class="toktab active" data-wtoken="USDT">USDT (BEP20)</button>
-          <button class="toktab" data-wtoken="BNB">BNB</button>
-        </div>
-        <p class="small" style="margin-top:12px">Kirim <b id="w-dep-token">USDT (BEP20)</b> ke alamat ini (BSC):</p>
-        <p class="small"><code id="w-dep-addr" style="word-break:break-all">0x7c1b830fB15D968566Bb32726783491A8B29444A</code></p>
-        <button class="btn btn-ghost btn-sm" id="w-copy-addr">📋 Salin Alamat</button>
-        <input class="wallet" id="w-txhash" placeholder="Tx hash (0x…) setelah kirim" autocomplete="off" style="margin-top:12px">
-        <button class="btn" id="w-submit-deposit" style="margin-top:12px">Kirim ke Bot</button>
-        <p id="w-dep-status" class="small hidden" style="margin-top:10px"></p>
-        <div id="w-dep-fallback" class="hidden" style="margin-top:10px">
-          <p class="muted small">Kirim lewat chat bot (kalau tombol di atas tidak merespons): salin perintah ini lalu tempel di chat @Laespabot.</p>
-          <p class="small"><code id="w-dep-cmd" style="word-break:break-all"></code></p>
-          <button class="btn btn-ghost btn-sm" id="w-dep-copy">📋 Salin Perintah</button>
-        </div>
-        <button class="btn btn-ghost btn-sm" id="w-dep-manual" style="margin-top:10px">atau kirim lewat chat</button>
-        <button class="btn btn-ghost" id="w-cancel-deposit" style="margin-top:10px">Batal</button>
-        <p class="muted small" style="margin-top:10px">Deposit dicatat — saldo masuk OTOMATIS setelah tx hash terverifikasi di BSC. Kirim token lain / jaringan lain = hilang.</p>
-      </div>
-
-      <div id="wallet-withdraw" class="hidden" style="margin-top:14px">
-        <div class="toktabs">
-          <button class="toktab active" data-wtoken="USDT">USDT (BEP20)</button>
-          <button class="toktab" data-wtoken="BNB">BNB</button>
-        </div>
-        <p class="small" style="margin-top:12px">Withdraw <b id="w-wd-token">USDT (BEP20)</b> — tanpa minimum. Saldo langsung dipotong, owner bayar manual.</p>
-        <input class="wallet" id="w-amount" type="number" min="0" step="any" placeholder="Jumlah" style="margin-top:12px">
-        <input class="wallet" id="w-wallet" placeholder="Alamat wallet BSC tujuan (0x…)" autocomplete="off" style="margin-top:12px">
-        <button class="btn" id="w-submit-withdraw" style="margin-top:12px">Kirim Permintaan</button>
-        <p id="w-wd-status" class="small hidden" style="margin-top:10px"></p>
-        <div id="w-wd-fallback" class="hidden" style="margin-top:10px">
-          <p class="muted small">Kirim lewat chat bot (kalau tombol di atas tidak merespons): salin perintah ini lalu tempel di chat @Laespabot.</p>
-          <p class="small"><code id="w-wd-cmd" style="word-break:break-all"></code></p>
-          <button class="btn btn-ghost btn-sm" id="w-wd-copy">📋 Salin Perintah</button>
-        </div>
-        <button class="btn btn-ghost btn-sm" id="w-wd-manual" style="margin-top:10px">atau kirim lewat chat</button>
-        <button class="btn btn-ghost" id="w-cancel-withdraw" style="margin-top:10px">Batal</button>
-      </div>
-    </div>
-
     <p class="muted small" style="text-align:center; margin: 14px 0 4px" id="home-footer">DYOR — info ini bukan saran finansial.</p>
   </section>
 
