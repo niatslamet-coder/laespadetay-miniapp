@@ -1,7 +1,7 @@
 {
   "total_slots": 10,
   "used_slots": 10,
-  "updated_at": "2026-12-13T01:51:04.313403+00:00",
+  "updated_at": "2026-12-13T01:51:16.589409+00:00",
   "claims": [
     {
       "slot": 1,
@@ -162,6 +162,13 @@
       "amount_bnb": "0.00012",
       "tx_hash": "6fa9d9a974512aeefbd38a9255690b871064c0596c6c6ad2615425dd997a43af",
       "paid_at": "2026-12-13T01:51:02.223623+00:00"
+    },
+    {
+      "code": "5VEEKLLW",
+      "username": "kllyyoo",
+      "amount_bnb": "0.00012",
+      "tx_hash": "6634d43e997d0c6b88d7c63c42be967c5934015ff59d031499299f0745ca5ed7",
+      "paid_at": "2026-12-13T01:51:07.583749+00:00"
     }
   ]
 }
