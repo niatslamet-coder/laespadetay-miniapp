@@ -389,7 +389,7 @@
       return;
     }
     if (!/^0x[0-9a-fA-F]{40}$/.test(wallet)) {
-      alert("Alamat wallet tidak valid.\nPakai alamat BSC (0x + 40 karakter hex).");
+      alert("Alamat wallet tidak valid.\nPakai alamat Base (0x + 40 karakter hex).");
       return;
     }
     // Kode yang sudah ditukar: tulis "Kode sudah digunakan" di bawah
@@ -456,10 +456,10 @@
       var h = c.tx_hash || "";
       var short = h ? h.slice(0, 6) + "…" + h.slice(-5) : "";
       html += '<div class="claim-row"><span class="claim-slot">' + String(c.code || "?").replace(/</g, "&lt;") + '</span>' +
-        '<div class="claim-main"><span class="claim-user">@' + u + ' • ' + (c.amount_bnb || "") + ' BNB</span>' +
+        '<div class="claim-main"><span class="claim-user">@' + u + ' • ' + (c.amount_eth || c.amount_bnb || "") + ' ETH</span>' +
         (h ? '<button class="claim-hash" data-tx="' + h + '" title="Ketuk untuk salin tx hash">' + short + ' 📋</button>' : "") +
         '</div>' +
-        (h ? '<a class="claim-tx" href="https://bscscan.com/tx/' + h + '" target="_blank" rel="noopener">BscScan ↗</a>' : "") + '</div>';
+        (h ? '<a class="claim-tx" href="https://basescan.org/tx/' + h + '" target="_blank" rel="noopener">BaseScan ↗</a>' : "") + '</div>';
     });
     box.innerHTML = html;
   }
