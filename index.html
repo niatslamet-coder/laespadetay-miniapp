@@ -190,6 +190,15 @@
       <button class="btn game-down" id="btn-game-down">📉 TURUN</button>
     </div>
     <p class="muted small" style="text-align:center;margin-top:8px">Taruhan $10/ronde • 1 menit/ronde • Benar +$10, salah -$10, seri balik modal</p>
+    <div id="game-fallback" class="card hidden" style="margin-top:12px">
+      <h3>💬 MAIN LEWAT CHAT BOT</h3>
+      <p class="muted small" id="game-fallback-status">Mini App tidak bisa kirim perintah langsung — salin perintah di bawah, lalu kirim di chat @Laespabot.</p>
+      <p style="margin:8px 0"><code id="game-fallback-cmd" style="font-size:15px;font-weight:700;background:rgba(15,42,61,.08);padding:6px 10px;border-radius:8px;display:inline-block">/game BTC naik</code></p>
+      <div class="row">
+        <button class="btn btn-sm" id="btn-game-copy">📋 Salin Perintah</button>
+        <button class="btn btn-sm btn-ghost" id="btn-game-openchat">💬 Buka Chat @Laespabot</button>
+      </div>
+    </div>
     <div id="game-round" class="card hidden" style="margin-top:12px">
       <h3>RONDE BERJALAN</h3>
       <p id="game-round-info" style="margin:0"></p>
@@ -264,6 +273,6 @@
 </div></nav>
 
 <script src="bg-video.js?v=3"></script>
-<script src="app.js?v=21"></script>
+<script src="app.js?v=22"></script>
 </body>
 </html>

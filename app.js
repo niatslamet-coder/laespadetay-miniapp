@@ -861,13 +861,20 @@
     gameApiOK = false;
     $("game-mode-note").textContent = msg +
       " Ketuk NAIK/TURUN di bawah — bot mulai ronde + kirim hasil di chat @Laespabot 60 detik lagi.";
+    var shown = false;
     try {
       var last = JSON.parse(localStorage.getItem("laespa_game_last") || "null");
       if (last) {
         $("game-balance").textContent = "$" + last.balance;
         $("game-status").textContent = last.status || "";
+        shown = true;
       }
     } catch (e) {}
+    if (!shown) {
+      // Belum pernah muat state online: jangan biarkan "Memuat…" menggantung.
+      $("game-balance").textContent = "$50";
+      $("game-status").textContent = "Saldo demo (offline — status pasti perlu online)";
+    }
   }
   function loadGameState() {
     var uid = tgUser ? tgUser.id : null;
@@ -910,6 +917,8 @@
     }).join("");
   }
   function showGameRound(ar) {
+    var fb = $("game-fallback");
+    if (fb) fb.classList.add("hidden");
     $("game-round").classList.remove("hidden");
     $("game-result").classList.add("hidden");
     var arah = ar.direction === "up" ? "📈 NAIK" : "📉 TURUN";
@@ -955,6 +964,24 @@
       "<p>Saldo demo: <b class='" + cls + "'>$" + res.balance + "</b> / $200</p>" + extra;
     box.classList.remove("hidden");
   }
+  function gameChatCmd(coin, direction) {
+    return "/game " + coin + " " + (direction === "up" ? "naik" : "turun");
+  }
+  // Kartu cadangan kalau perintah tidak terkirim dari Mini App (sendData
+  // hanya jalan kalau dibuka dari tombol keyboard; dari Menu Button/link ia
+  // melempar error diam-diam dan alert() tidak kelihatan di WebView).
+  function gameFallbackCheck(cmdText) {
+    setTimeout(function () {
+      var fb = $("game-fallback");
+      if (fb && fb.classList.contains("hidden")) {
+        // sendData yang berhasil menutup Mini App — kalau 2 detik kemudian
+        // aplikasi masih terbuka, berarti perintah tidak terkirim.
+        $("game-fallback-cmd").textContent = cmdText;
+        $("game-fallback-status").textContent = "Perintah belum terkirim dari Mini App — salin perintah di bawah, lalu kirim di chat @Laespabot.";
+        fb.classList.remove("hidden");
+      }
+    }, 2000);
+  }
   function gameStart(direction) {
     var coin = gameCoin;
     if (gameApiOK) {
@@ -963,15 +990,16 @@
           showGameRound({ id: d.round.round_id, coin: coin, direction: direction,
             entry_price: d.round.entry_price, settle_at: d.round.settle_at, status: "open" });
           loadGameState();
-        } else { alert(d && d.message ? d.message : "Gagal mulai ronde."); }
-      }).catch(function () { alert("Gagal menghubungi server — coba lagi."); });
-    } else if (tg && tg.sendData) {
-      // Mode bot (server VM tidak terjangkau dari HP): bot mulai ronde +
-      // auto-settle + kirim hasil di chat 60 detik lagi.
-      try { tg.sendData(JSON.stringify({ action: "game_start", coin: coin, direction: direction })); }
-      catch (e) { alert("Gagal kirim ke bot — buka Mini App dari chat bot."); }
+        } else { $("game-mode-note").textContent = d && d.message ? d.message : "Gagal mulai ronde."; }
+      }).catch(function () { $("game-mode-note").textContent = "Gagal menghubungi server — coba lagi."; });
     } else {
-      alert("Buka Mini App dari chat bot Telegram untuk main game.");
+      // Mode bot (server VM tidak terjangkau dari HP): coba sendData dulu;
+      // kalau tidak tersedia / error, sendWalletData menampilkan kartu
+      // perintah chat yang bisa disalin (pola yang sama seperti dompet).
+      var sent = sendWalletData({ action: "game_start", coin: coin, direction: direction },
+        gameChatCmd(coin, direction), $("game-fallback-status"),
+        $("game-fallback"), $("game-fallback-cmd"));
+      if (sent) gameFallbackCheck(gameChatCmd(coin, direction));
     }
   }
   document.querySelectorAll("[data-gcoin]").forEach(function (b) {
@@ -984,11 +1012,11 @@
   $("btn-game-down").addEventListener("click", function () { gameStart("down"); });
   $("btn-game-claim").addEventListener("click", function () {
     var wallet = ($("game-wallet-input").value || "").trim();
+    var msg = $("game-claim-msg");
     if (!/^0x[0-9a-fA-F]{40}$/.test(wallet)) {
-      alert("Alamat wallet tidak valid.\nPakai alamat Base (0x + 40 karakter hex).");
+      msg.textContent = "Alamat wallet tidak valid. Pakai alamat Base (0x + 40 karakter hex).";
       return;
     }
-    var msg = $("game-claim-msg");
     msg.textContent = "Mengirim…";
     if (gameApiOK) {
       postJSON("/api/game/claim", authBody({ wallet: wallet })).then(function (d) {
@@ -997,12 +1025,21 @@
           loadGameState();
         } else { msg.textContent = d && d.message ? d.message : "Klaim gagal."; }
       }).catch(function () { msg.textContent = "Gagal menghubungi server — coba lagi."; });
-    } else if (tg && tg.sendData) {
-      try { tg.sendData(JSON.stringify({ action: "game_claim", wallet: wallet })); }
-      catch (e) { msg.textContent = "Gagal kirim ke bot — buka Mini App dari chat bot."; }
     } else {
-      msg.textContent = "Buka Mini App dari chat bot Telegram untuk klaim.";
+      var sent = sendWalletData({ action: "game_claim", wallet: wallet },
+        "/gameclaim " + wallet, $("game-fallback-status"),
+        $("game-fallback"), $("game-fallback-cmd"));
+      if (sent) gameFallbackCheck("/gameclaim " + wallet);
     }
+  });
+  $("btn-game-copy").addEventListener("click", function () {
+    walletCopyText($("game-fallback-cmd").textContent, $("btn-game-copy"));
+  });
+  $("btn-game-openchat").addEventListener("click", function () {
+    if (tg && tg.openTelegramLink) {
+      try { tg.openTelegramLink("https://t.me/Laespabot"); return; } catch (e) {}
+    }
+    window.open("https://t.me/Laespabot", "_blank");
   });
 
   /* ---------- init ---------- */
