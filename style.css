@@ -223,6 +223,10 @@ input.wallet:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(14, 1
   background: rgba(14, 165, 196, .10); color: #036d86; font-size: 12px; text-align: center;
   padding: 8px; border-radius: 12px; margin-bottom: 10px; border: 1px solid rgba(14, 165, 196, .3);
 }
+#maint-banner {
+  background: rgba(245, 158, 11, .14); color: #92400e; font-size: 13px; font-weight: 600; text-align: center;
+  padding: 10px; border-radius: 12px; margin-bottom: 10px; border: 1px solid rgba(245, 158, 11, .45);
+}
 code.addr { font-family: ui-monospace, monospace; font-size: 12px; word-break: break-all; color: var(--gold); }
 .leader-row { display: flex; justify-content: space-between; padding: 10px 4px; border-bottom: 1px solid rgba(15, 42, 61, .07); font-size: 14px; }
 .leader-row:last-child { border-bottom: none; }

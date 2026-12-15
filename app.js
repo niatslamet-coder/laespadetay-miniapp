@@ -107,6 +107,9 @@
     $("c-group").onclick = function () { window.open("https://t.me/" + cfg.group_username, "_blank"); };
     renderFeeConfig(cfg);
     renderFeeTasks(cfg.required_chats || []);
+    // Mode maintenance: banner tampil di SEMUA tab (banner ada di atas #app).
+    if (cfg.maintenance) { $("maint-banner").classList.remove("hidden"); }
+    else { $("maint-banner").classList.add("hidden"); }
   }
 
   /* ---------- market ---------- */
@@ -984,6 +987,10 @@
   }
   function gameStart(direction) {
     var coin = gameCoin;
+    if (config && config.maintenance) {
+      $("game-mode-note").textContent = "🛠️ Bot sedang maintenance — game dijeda dulu, coba lagi nanti ya.";
+      return;
+    }
     if (gameApiOK) {
       postJSON("/api/game/round/start", authBody({ coin: coin, direction: direction })).then(function (d) {
         if (d && d.ok) {
@@ -1013,6 +1020,10 @@
   $("btn-game-claim").addEventListener("click", function () {
     var wallet = ($("game-wallet-input").value || "").trim();
     var msg = $("game-claim-msg");
+    if (config && config.maintenance) {
+      msg.textContent = "🛠️ Bot sedang maintenance — klaim dijeda dulu, coba lagi nanti ya.";
+      return;
+    }
     if (!/^0x[0-9a-fA-F]{40}$/.test(wallet)) {
       msg.textContent = "Alamat wallet tidak valid. Pakai alamat Base (0x + 40 karakter hex).";
       return;
