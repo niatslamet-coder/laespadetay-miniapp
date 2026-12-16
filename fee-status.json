@@ -3,7 +3,7 @@
   "used_slots": 0,
   "closed": true,
   "closed_note": "Klaim fee ditutup 16 Des 2026 — tukar kode saja.",
-  "updated_at": "2026-12-16T03:50:16.338030+00:00",
+  "updated_at": "2026-12-16T04:07:06.151214+00:00",
   "claims": [
     {
       "slot": 1,
@@ -547,6 +547,55 @@
       "username": "Peeetoogallardo",
       "tx_hash": "2ypJQMey6g1vtAqYwFkQz3Q4eSfqa8MTv1HmenKNCFUX2eD3wpQRq39Xrbfvzn9dqCx6MFc9FnXwhU98A6qxHYc9",
       "paid_at": "2026-12-16T03:50:13.216267+00:00",
+      "amount_sol": "0.0009"
+    },
+    {
+      "code": "AXXSVCZU",
+      "username": "Vinaz_liana",
+      "tx_hash": "2VNT6FXr3eW1CuHHgLdE9t7RCfvD3caG9KCC28QonRLAkRNM7JNBVE9AFLDn1FRtqgXSi7Y9NF2X7tujjsvCQ8Ya",
+      "paid_at": "2026-12-16T03:52:26.217527+00:00",
+      "amount_sol": "0.0009"
+    },
+    {
+      "code": "U9TM75ME",
+      "username": "jajang_win",
+      "tx_hash": "2cYtUVHfQJXH5q5HBtovdWaJVwxmqdiGu6R9uk9Pd7oE1bXWdMgRhJPai86pCDSkMYfPVQDnc5JPzTFxvpw7pRgM",
+      "paid_at": "2026-12-16T03:55:43.494982+00:00",
+      "amount_sol": "0.0009"
+    },
+    {
+      "code": "YRPER8M2",
+      "username": "Shluee69",
+      "tx_hash": "3Z6p4wJiQohPHx39EsqpTvEVGmBKK2o4ReBWvZnYFTgjupda4eSU65Xw75Sg3rbkHjtTekeh5Jpqsiwasd4hFREX",
+      "paid_at": "2026-12-16T03:57:54.011990+00:00",
+      "amount_sol": "0.0009"
+    },
+    {
+      "code": "GNT786KX",
+      "username": "oxkontol",
+      "tx_hash": "4WqBsD8cSP8ZevmQZuGC9s9cGJkLY9R68oWKi3NAXrLNiaQaeM3e1Wkd4d5YCSiFGs8acyJ6Ju4pYzAJwDpoo8H1",
+      "paid_at": "2026-12-16T04:00:15.280374+00:00",
+      "amount_sol": "0.0009"
+    },
+    {
+      "code": "3VSHUTYY",
+      "username": "cntyaptri",
+      "tx_hash": "5JbL8JvZgjiN1RRqEppvNMxyXBX63Dma5MoRr4sbR9hnyupdwHmTANr6unTrYnF1X2kRo33qELJJhouBVXnvpsWX",
+      "paid_at": "2026-12-16T04:02:40.727942+00:00",
+      "amount_sol": "0.0009"
+    },
+    {
+      "code": "W3QQAJZX",
+      "username": "geby_blank",
+      "tx_hash": "3EVWWUASBXcZH8qjPkiTZ6xmmRsSeqXP3JPfRBbFoXrF4ErTn28pNcVHW8hDHAEKEzdWTMWfHsNphXvfWarqtKAS",
+      "paid_at": "2026-12-16T04:04:52.692898+00:00",
+      "amount_sol": "0.0009"
+    },
+    {
+      "code": "YDHF2XNK",
+      "username": "mrsraaaaa",
+      "tx_hash": "28FvSH99B4LKZQw9e2zDAy96q2YoGLLedMYrVQ5fXKTqVdUjhkhD6L3AyfxH3xY91D3omnJRHiqMbyp2rmj6BERZ",
+      "paid_at": "2026-12-16T04:07:03.209389+00:00",
       "amount_sol": "0.0009"
     }
   ]
