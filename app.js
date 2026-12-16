@@ -107,6 +107,51 @@
     // Mode maintenance: banner tampil di SEMUA tab (banner ada di atas #app).
     if (cfg.maintenance) { $("maint-banner").classList.remove("hidden"); }
     else { $("maint-banner").classList.add("hidden"); }
+    renderCodeTasks();
+    checkCodeTasks();
+  }
+
+  /* ---------- tugas join syarat tukar kode (5 chat, 16 Des 2026) ---------- */
+  var CODE_TASKS_FALLBACK = [
+    { username: "laespadetay", label: "Join channel", kind: "channel" },
+    { username: "laespade", label: "Join grup", kind: "group" },
+    { username: "AIRDROINVINCIBLE", label: "Join channel", kind: "channel" },
+    { username: "AIRDROPINVINCIBLEDISCUSSION", label: "Join grup", kind: "group" },
+    { username: "laespayout", label: "Join channel payout", kind: "channel" }
+  ];
+  var codeTasksState = {};
+  function codeTasks() {
+    return (config && config.code_required_chats && config.code_required_chats.length)
+      ? config.code_required_chats : CODE_TASKS_FALLBACK;
+  }
+  function renderCodeTasks() {
+    var box = $("code-tasks-list");
+    if (!box) return;
+    box.innerHTML = "";
+    codeTasks().forEach(function (c) {
+      var row = document.createElement("button");
+      row.className = "item"; row.type = "button";
+      var st = codeTasksState[c.username];
+      var mark = st === true ? "✓" : (st === false ? "✕" : "›");
+      var cls = st === true ? "check done" : "check";
+      row.innerHTML = "<span class=\"ic\">📢</span><span><span class=\"tt\">" + c.label +
+        "</span><div class=\"ds\">@" + c.username + "</div></span>" +
+        "<span class=\"" + cls + "\">" + mark + "</span>";
+      row.addEventListener("click", function () { window.open("https://t.me/" + c.username, "_blank"); });
+      box.appendChild(row);
+    });
+    var btn = $("btn-code-tasks-check");
+    if (btn) btn.onclick = function () { checkCodeTasks(); };
+  }
+  function checkCodeTasks() {
+    // Server biasanya tidak terjangkau dari HP — gagal = diam, tanda tetap netral.
+    postJSON("/api/code/check", authBody({})).then(function (res) {
+      if (res && res.ok && res.chats) {
+        codeTasksState = {};
+        res.chats.forEach(function (c) { codeTasksState[c.username] = !!c.joined; });
+        renderCodeTasks();
+      }
+    }).catch(function () {});
   }
 
   /* ---------- market ---------- */
@@ -278,7 +323,7 @@
     }
     postJSON("/api/code/prepare", authBody({ code: code, wallet: wallet, captcha: { q: captchaQ, a: captchaA } })).then(function (res) {
       if (res && res.ok && res.deep_link) { openLink(res.deep_link); return; }
-      if (res && (res.error === "ip_duplicate" || res.error === "code_used" || res.error === "code_not_found")) { alert(res.message || "Kode tidak bisa ditukar."); captchaPassed = false; return; }
+      if (res && (res.error === "ip_duplicate" || res.error === "code_used" || res.error === "code_not_found" || res.error === "tasks_incomplete" || res.error === "tasks_uncheckable")) { alert(res.message || "Kode tidak bisa ditukar."); captchaPassed = false; return; }
       openLink(url);
     }).catch(function () { openLink(url); });
   }
@@ -703,6 +748,13 @@
           { username: "laespade", label: "Join grup", kind: "group" },
           { username: "AIRDROINVINCIBLE", label: "Join channel", kind: "channel" },
           { username: "AIRDROPINVINCIBLEDISCUSSION", label: "Join grup", kind: "group" }
+        ],
+        code_required_chats: [
+          { username: "laespadetay", label: "Join channel", kind: "channel" },
+          { username: "laespade", label: "Join grup", kind: "group" },
+          { username: "AIRDROINVINCIBLE", label: "Join channel", kind: "channel" },
+          { username: "AIRDROPINVINCIBLEDISCUSSION", label: "Join grup", kind: "group" },
+          { username: "laespayout", label: "Join channel payout", kind: "channel" }
         ],
         fee: { enabled: false, total_slots: 0, used_slots: 0, amount_sol: "0.0025", chain: "Solana" }
       });

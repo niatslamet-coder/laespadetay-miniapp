@@ -111,7 +111,7 @@
     <div class="page-head"><div><h1>Tukar Kode</h1><div class="sub">Masukkan kode dari owner</div></div></div>
     <div class="section-label" style="margin-top:16px">KLAIM KODE</div>
     <div class="card">
-      <p class="muted small" style="margin:0 0 8px">Punya kode dari owner? Masukkan kode + alamat wallet Solana kamu, jawab verifikasi manusia, lalu bot bayar otomatis. 1 kode = 1x pakai. <b>Semua user bisa tukar kode.</b> <b>1 akun Telegram cuma bisa 1 kode per hari.</b></p>
+      <p class="muted small" style="margin:0 0 8px">Punya kode dari owner? Masukkan kode + alamat wallet Solana kamu, jawab verifikasi manusia, lalu bot bayar otomatis. 1 kode = 1x pakai. <b>Semua user bisa tukar kode.</b> <b>1 akun Telegram cuma bisa 1 kode per hari.</b> <b>Wajib join 5 chat di bawah dulu.</b></p>
       <input class="wallet" id="code-input" placeholder="Kode, contoh: KLEE7X2Q" autocomplete="off" spellcheck="false" style="text-transform:uppercase">
       <input class="wallet" id="code-wallet-input" placeholder="Alamat wallet Solana kamu" autocomplete="off" spellcheck="false" style="margin-top:8px">
       <button class="btn" id="btn-code-claim" style="margin-top:10px">Tukar Kode</button>
@@ -123,6 +123,10 @@
         <p class="muted small" id="verify-msg" style="text-align:center;margin:6px 0 0"></p>
       </div>
     </div>
+
+    <div class="section-label" style="margin-top:16px">TUGAS — JOIN 5 CHAT INI (SYARAT TUKAR KODE)</div>
+    <div id="code-tasks-list"><p class="muted small" style="text-align:center">Memuat tugas…</p></div>
+    <button class="btn btn-ghost btn-sm" id="btn-code-tasks-check" style="margin-top:8px">🔄 Cek tugas lagi</button>
 
     <div class="section-label" style="margin-top:16px">KLAIM KODE — LIVE</div>
     <div id="code-claims-list"><p class="muted small" style="text-align:center">Belum ada kode yang ditukar.</p></div>
@@ -182,6 +186,6 @@
   <button data-tab="bantuan"><span class="pill"><span class="ic"><img class="chibi" src="https://media.tenor.com/YyOf8gaBiGUAAAAd/ety-qiqi.gif" alt="Qiqi"></span>Bantuan</span></button>
 </div></nav>
 
-<script src="app.js?v=28"></script>
+<script src="app.js?v=29"></script>
 </body>
 </html>
