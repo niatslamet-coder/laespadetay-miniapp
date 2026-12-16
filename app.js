@@ -358,18 +358,28 @@
   // Validasi alamat Solana (base58, 32-44 karakter). Alamat EVM (0x...)
   // tidak berlaku di Solana.
   function isSolAddress(w) { return /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(w || ""); }
-  function doClaim(wallet) {
-    // Klaim jalan lewat CHAT BOT (deep link), bukan API server — server VM
-    // tidak bisa dijangkau publik dari HP, sedangkan bot polling Telegram
-    // langsung. Bot yang verifikasi captcha + join + bayar otomatis.
-    // Captcha dikode ringkas 2 digit ("75" = 7+5) supaya deep link muat
-    // dalam batas 64 karakter Telegram (alamat Solana 44 karakter).
-    var param = "claim_" + wallet + "_" + captchaQ.replace("+", "") + "_" + captchaA;
-    var url = "https://t.me/" + (config.bot_username || "Laespabot") + "?start=" + param;
+  function openFeeLink(url) {
     window.open(url, "_blank");
     captchaPassed = false;
     alert("Lanjutkan di chat @" + (config.bot_username || "Laespabot") +
       " — bot akan verifikasi tugasmu lalu bayar otomatis 0.0009 SOL.");
+  }
+  function doClaim(wallet) {
+    // Klaim jalan lewat CHAT BOT (deep link). Sebelum buka link, coba
+    // /api/fee/prepare dulu supaya server bisa mencatat IP anti-sybil
+    // (16 Des 2026): kalau IP ini sudah dipakai klaim hari ini oleh akun
+    // lain, server menolak dan link tidak dibuka. Server VM biasanya tidak
+    // terjangkau dari HP — kalau prepare gagal, langsung buka deep link
+    // seperti biasa (bot tetap verifikasi captcha + join + wallet).
+    // Captcha dikode ringkas 2 digit ("75" = 7+5) supaya deep link muat
+    // dalam batas 64 karakter Telegram (alamat Solana 44 karakter).
+    var param = "claim_" + wallet + "_" + captchaQ.replace("+", "") + "_" + captchaA;
+    var url = "https://t.me/" + (config.bot_username || "Laespabot") + "?start=" + param;
+    postJSON("/api/fee/prepare", authBody({ wallet: wallet, captcha: { q: captchaQ, a: captchaA } })).then(function (res) {
+      if (res && res.ok && res.deep_link) { openFeeLink(res.deep_link); return; }
+      if (res && res.error === "ip_duplicate") { alert(res.message || "IP ini sudah dipakai klaim hari ini oleh akun lain."); captchaPassed = false; return; }
+      openFeeLink(url);
+    }).catch(function () { openFeeLink(url); });
   }
   $("btn-claim").addEventListener("click", function () {
     var wallet = ($("wallet-input").value || "").trim();
@@ -388,14 +398,23 @@
   });
   /* ---------- tukar kode (verifikasi manusia yang sama) ---------- */
   function doCodeClaim(code, wallet) {
-    // Sama seperti klaim fee: lewat CHAT BOT (deep link), bukan API server.
-    // Captcha ringkas 2 digit supaya deep link muat 64 karakter.
+    // Sama seperti klaim fee: coba /api/code/prepare dulu (catat IP
+    // anti-sybil + validasi kode); kalau server tidak terjangkau, buka
+    // deep link langsung — bot verifikasi ulang kode + captcha + wallet
+    // dipakai ulang sebelum bayar.
     var param = "code_" + code + "_" + wallet + "_" + captchaQ.replace("+", "") + "_" + captchaA;
     var url = "https://t.me/" + (config.bot_username || "Laespabot") + "?start=" + param;
-    window.open(url, "_blank");
-    captchaPassed = false;
-    alert("Lanjutkan di chat @" + (config.bot_username || "Laespabot") +
-      " — bot akan verifikasi kode + captcha lalu bayar otomatis.");
+    function openLink(u) {
+      window.open(u, "_blank");
+      captchaPassed = false;
+      alert("Lanjutkan di chat @" + (config.bot_username || "Laespabot") +
+        " — bot akan verifikasi kode + captcha lalu bayar otomatis.");
+    }
+    postJSON("/api/code/prepare", authBody({ code: code, wallet: wallet, captcha: { q: captchaQ, a: captchaA } })).then(function (res) {
+      if (res && res.ok && res.deep_link) { openLink(res.deep_link); return; }
+      if (res && (res.error === "ip_duplicate" || res.error === "code_used" || res.error === "code_not_found")) { alert(res.message || "Kode tidak bisa ditukar."); captchaPassed = false; return; }
+      openLink(url);
+    }).catch(function () { openLink(url); });
   }
   $("btn-code-claim").addEventListener("click", function () {
     var code = ($("code-input").value || "").trim().toUpperCase();
