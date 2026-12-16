@@ -4,6 +4,11 @@
   var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
   var initData = tg ? tg.initData : "";
   var tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+  // URL publik server API (HTTPS) untuk tukar kode INLINE di Mini App.
+  // ISI SETELAH tunnel stabil, lalu push ulang Mini App — contoh:
+  // var API_BASE = "https://api.laespadetay.example";
+  // Kalau kosong, klik Tukar Kode jatuh ke deep link bot seperti dulu.
+  var API_BASE = "";
   if (tg) { try { tg.ready(); tg.expand(); } catch (e) {} }
 
   var $ = function (id) { return document.getElementById(id); };
@@ -33,7 +38,9 @@
     } catch (e) { return iso || ""; }
   }
   function api(path, opts) {
-    return fetch(path, opts).then(function (r) { return r.json(); });
+    // Semua /api/* lewat API_BASE kalau sudah diisi (server publik);
+    // kalau kosong, path relatif seperti dulu (Pages 404 -> fallback).
+    return fetch(API_BASE + path, opts).then(function (r) { return r.json(); });
   }
   function postJSON(path, body) {
     return api(path, {
@@ -307,36 +314,61 @@
   // Validasi alamat Solana (base58, 32-44 karakter). Alamat EVM (0x...)
   // tidak berlaku di Solana.
   function isSolAddress(w) { return /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(w || ""); }
+  function escHtml(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
   /* ---------- tukar kode (verifikasi manusia yang sama) ---------- */
   function doCodeClaim(code, wallet) {
-    // Coba /api/code/prepare dulu (catat IP
-    // anti-sybil + validasi kode); kalau server tidak terjangkau, buka
-    // deep link langsung — bot verifikasi ulang kode + captcha + wallet
-    // dipakai ulang sebelum bayar.
+    // Tukar kode INLINE (16 Des 2026): POST /api/code/redeem ke server
+    // publik -> hasil Berhasil/Gagal tampil DI Mini App (bukan diarahkan
+    // ke bot). Deep link ke bot HANYA jadi fallback kalau API_BASE kosong
+    // atau server tidak terjangkau — dengan alasan yang ditulis jelas di
+    // layar, bukan popup samar.
+    var msg = $("code-msg");
+    function showMsg(html) { if (msg) msg.innerHTML = html; }
     var param = "code_" + code + "_" + wallet + "_" + captchaQ.replace("+", "") + "_" + captchaA;
     var url = "https://t.me/" + (config.bot_username || "Laespabot") + "?start=" + param;
-    function openLink(u) {
+    function openLink(u, note) {
+      showMsg(note || "Server Mini App belum terjangkau — lanjut tukar kode di chat bot.");
       window.open(u, "_blank");
       captchaPassed = false;
-      alert("Lanjutkan di chat @" + (config.bot_username || "Laespabot") +
-        " — bot akan verifikasi kode + captcha lalu bayar otomatis.");
     }
-    postJSON("/api/code/prepare", authBody({ code: code, wallet: wallet, captcha: { q: captchaQ, a: captchaA } })).then(function (res) {
-      if (res && res.ok && res.deep_link) { openLink(res.deep_link); return; }
-      if (res && (res.error === "ip_duplicate" || res.error === "code_used" || res.error === "code_not_found" || res.error === "tasks_incomplete" || res.error === "tasks_uncheckable")) { alert(res.message || "Kode tidak bisa ditukar."); captchaPassed = false; return; }
-      openLink(url);
-    }).catch(function () { openLink(url); });
+    if (!API_BASE) {
+      openLink(url, "Lanjutkan di chat @" + escHtml(config.bot_username || "Laespabot") +
+        " — bot akan verifikasi kode + captcha lalu bayar otomatis.");
+      return;
+    }
+    showMsg("⏳ Memproses tukar kode…");
+    postJSON("/api/code/redeem", authBody({ code: code, wallet: wallet, captcha: { q: captchaQ, a: captchaA } })).then(function (res) {
+      if (res && res.ok) {
+        showMsg("✅ Berhasil — " + escHtml(res.amount_sol || "") + " SOL terkirim ke wallet kamu." +
+          (res.solscan ? "<br><a href=\"" + res.solscan + "\" target=\"_blank\" rel=\"noopener\">Lihat di Solscan ↗</a>" : ""));
+        captchaPassed = false;
+        loadCodeClaims();
+        return;
+      }
+      if (res && (res.error === "unauthorized" || res.error === "signature_required")) {
+        // Identitas tidak bisa dibuktikan dari aplikasi ini (mis. Telegram
+        // lama tanpa signature) — bot yang memverifikasi lewat chat.
+        openLink(url, "Verifikasi Telegram tidak tersedia di aplikasi ini — lanjut tukar kode di chat bot.");
+        return;
+      }
+      showMsg("❌ Gagal — " + escHtml((res && res.message) || "coba lagi nanti."));
+      captchaPassed = false;
+    }).catch(function () {
+      openLink(url, "Server Mini App tidak terjangkau — lanjut tukar kode di chat bot.");
+    });
   }
   $("btn-code-claim").addEventListener("click", function () {
     var code = ($("code-input").value || "").trim().toUpperCase();
     var wallet = ($("code-wallet-input").value || "").trim();
     var msg = $("code-msg"); if (msg) msg.textContent = "";
     if (!/^[A-Z2-9]{8}$/.test(code)) {
-      alert("Kode tidak valid.\nKode 8 karakter huruf/angka, contoh: KLEE7X2Q.");
+      if (msg) msg.textContent = "Kode tidak valid — 8 karakter huruf/angka, contoh: KLEE7X2Q.";
       return;
     }
     if (!isSolAddress(wallet)) {
-      alert("Alamat wallet tidak valid.\nPakai alamat Solana kamu (base58, 32-44 karakter).");
+      if (msg) msg.textContent = "Alamat wallet tidak valid — pakai alamat Solana kamu (base58, 32-44 karakter).";
       return;
     }
     // Kode yang sudah ditukar: tulis "Kode sudah digunakan" di bawah
