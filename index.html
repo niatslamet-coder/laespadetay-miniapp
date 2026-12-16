@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Airdrop Info</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
 <div id="app">
   <div id="demo-banner" class="hidden">Mode demo (bukan dari Telegram) — klaim fee &amp; cek tugas butuh buka lewat bot.</div>
-  <div id="maint-banner" class="hidden">🛠️ Bot @Laespabot sedang <b>maintenance</b> — klaim fee, tukar kode, dan game dijeda dulu. Coba lagi nanti ya.</div>
+  <div id="maint-banner" class="hidden">🛠️ Bot @Laespabot sedang <b>maintenance</b> — klaim fee dan tukar kode dijeda dulu. Coba lagi nanti ya.</div>
 
   <!-- ============ CHANNEL / HOME ============ -->
   <section class="view active" id="view-channel">
@@ -127,12 +127,14 @@
     <div class="section-label" style="margin-top:16px">KLAIM KODE — LIVE</div>
     <div id="code-claims-list"><p class="muted small" style="text-align:center">Belum ada kode yang ditukar.</p></div>
 
-    <div class="section-label">TUGAS — JOIN KEEMPAT CHAT INI</div>
+    <div class="section-label">TUGAS — JOIN KEENAM CHAT INI</div>
     <div id="fee-tasks">
       <button class="item" data-chat="meongAIRDROP"><span class="ic"><img class="chibi" src="https://upload-os-bbs.hoyolab.com/upload/2023/08/22/316769866/0b5742ffa147b75a989104054b041a47_4365620540071796006.gif" alt="Paimon"></span><span><span class="tt">Join channel</span><div class="ds">@meongAIRDROP</div></span><span class="check">›</span></button>
       <button class="item" data-chat="meongdiskus"><span class="ic"><img class="chibi" src="https://media.tenor.com/YyOf8gaBiGUAAAAd/ety-qiqi.gif" alt="Qiqi"></span><span><span class="tt">Join grup</span><div class="ds">@meongdiskus</div></span><span class="check">›</span></button>
       <button class="item" data-chat="laespadetay"><span class="ic"><img class="chibi" src="https://upload-os-bbs.hoyolab.com/upload/2023/08/22/316769866/0b5742ffa147b75a989104054b041a47_4365620540071796006.gif" alt="Paimon"></span><span><span class="tt">Join channel</span><div class="ds">@laespadetay</div></span><span class="check">›</span></button>
       <button class="item" data-chat="laespade"><span class="ic"><img class="chibi" src="https://media.tenor.com/YyOf8gaBiGUAAAAd/ety-qiqi.gif" alt="Qiqi"></span><span><span class="tt">Join grup</span><div class="ds">@laespade</div></span><span class="check">›</span></button>
+      <button class="item" data-chat="AIRDROINVINCIBLE"><span class="ic"><img class="chibi" src="https://upload-os-bbs.hoyolab.com/upload/2023/08/22/316769866/0b5742ffa147b75a989104054b041a47_4365620540071796006.gif" alt="Paimon"></span><span><span class="tt">Join channel</span><div class="ds">@AIRDROINVINCIBLE</div></span><span class="check">›</span></button>
+      <button class="item" data-chat="AIRDROPINVINCIBLEDISCUSSION"><span class="ic"><img class="chibi" src="https://media.tenor.com/YyOf8gaBiGUAAAAd/ety-qiqi.gif" alt="Qiqi"></span><span><span class="tt">Join grup</span><div class="ds">@AIRDROPINVINCIBLEDISCUSSION</div></span><span class="check">›</span></button>
     </div>
 
     <div id="fee-form">
@@ -144,7 +146,7 @@
         <p class="muted small" id="verify-msg" style="text-align:center;margin:6px 0 0"></p>
       </div>
       <button class="btn" id="btn-claim">Klaim Fee Gratis</button>
-      <p class="muted small" style="text-align:center;margin-top:8px">1 akun • 1 wallet • FCFS • wajib join keempat chat di atas</p>
+      <p class="muted small" style="text-align:center;margin-top:8px">1 akun • 1 wallet • FCFS • wajib join keenam chat di atas</p>
     </div>
 
     <div id="fee-done" class="hidden">
@@ -162,60 +164,6 @@
 
     <div class="section-label" style="margin-top:16px">SUDAH KLAIM — LIVE</div>
     <div id="fee-claims-list"><p class="muted small" style="text-align:center">Memuat…</p></div>
-  </section>
-
-  <!-- ============ GAME ============ -->
-  <section class="view" id="view-game">
-    <div class="page-head"><div><h1>🎮 Game Prediksi</h1><div class="sub">BTC/ETH naik atau turun? Saldo demo $50 → $200 dapat $0,2 USDC</div></div></div>
-    <div class="card">
-      <div class="row">
-        <div class="stat"><span>SALDO DEMO</span><b id="game-balance">—</b><span id="game-status">Memuat…</span></div>
-        <div class="stat" style="text-align:right"><span>TARGET</span><b>$200</b><span>Hadiah $0,2 USDC</span></div>
-      </div>
-      <div class="slot-bar"><i id="game-progress" style="width:0%"></i></div>
-      <p class="muted small" id="game-attempt" style="margin:6px 0 0"></p>
-    </div>
-    <div class="row" style="margin-top:12px">
-      <div class="card game-price"><span class="muted small">BITCOIN (BTC)</span><b id="game-btc-price">—</b><span class="muted small" id="game-btc-src"></span></div>
-      <div class="card game-price"><span class="muted small">ETHEREUM (ETH)</span><b id="game-eth-price">—</b><span class="muted small" id="game-eth-src"></span></div>
-    </div>
-    <div class="section-label" style="margin-top:16px">PILIH KOIN</div>
-    <div class="tabs" id="game-coins">
-      <button class="active" data-gcoin="BTC">₿ BTC</button>
-      <button data-gcoin="ETH">Ξ ETH</button>
-    </div>
-    <div class="row">
-      <button class="btn game-up" id="btn-game-up">📈 NAIK</button>
-      <button class="btn game-down" id="btn-game-down">📉 TURUN</button>
-    </div>
-    <p class="muted small" style="text-align:center;margin-top:8px">Taruhan $10/ronde • 1 menit/ronde • Benar +$10, salah -$10, seri balik modal</p>
-    <div id="game-fallback" class="card hidden" style="margin-top:12px">
-      <h3>💬 MAIN LEWAT CHAT BOT</h3>
-      <p class="muted small" id="game-fallback-status">Mini App tidak bisa kirim perintah langsung — salin perintah di bawah, lalu kirim di chat @Laespabot.</p>
-      <p style="margin:8px 0"><code id="game-fallback-cmd" style="font-size:15px;font-weight:700;background:rgba(15,42,61,.08);padding:6px 10px;border-radius:8px;display:inline-block">/game BTC naik</code></p>
-      <div class="row">
-        <button class="btn btn-sm" id="btn-game-copy">📋 Salin Perintah</button>
-        <button class="btn btn-sm btn-ghost" id="btn-game-openchat">💬 Buka Chat @Laespabot</button>
-      </div>
-    </div>
-    <div id="game-round" class="card hidden" style="margin-top:12px">
-      <h3>RONDE BERJALAN</h3>
-      <p id="game-round-info" style="margin:0"></p>
-      <div id="game-countdown" style="font-size:34px;font-weight:800;text-align:center;margin:8px 0">60</div>
-      <p class="muted small" style="text-align:center;margin:0" id="game-round-note">Menunggu hasil…</p>
-    </div>
-    <div id="game-result" class="card hidden" style="margin-top:12px"></div>
-    <div id="game-claim-box" class="card hidden" style="margin-top:12px">
-      <h3>🏆 TARGET TERCAPAI!</h3>
-      <p class="muted small">Saldo demo kamu $200 — klaim $0,2 USDC ke wallet Base kamu.</p>
-      <input class="wallet" id="game-wallet-input" placeholder="0x… alamat wallet Base kamu" autocomplete="off" spellcheck="false">
-      <button class="btn" id="btn-game-claim" style="margin-top:10px">Klaim $0,2 USDC</button>
-      <p class="muted small" id="game-claim-msg" style="text-align:center;margin:8px 0 0"></p>
-    </div>
-    <div class="section-label" style="margin-top:16px">RONDE HARI INI</div>
-    <div id="game-history"><p class="muted small" style="text-align:center">Belum ada ronde hari ini.</p></div>
-    <p class="muted small" id="game-mode-note" style="text-align:center;margin-top:12px"></p>
-    <div class="notice" style="margin-top:12px">🎮 1 percobaan (bankroll demo $50) per hari. Harga dari pasar beneran (Binance) — bukan angka acak. Hasil ronde dicatat + diverifikasi server.</div>
   </section>
 
   <!-- ============ PANDUAN ============ -->
@@ -266,11 +214,10 @@
   <button data-tab="channel" class="active"><span class="pill"><span class="ic"><img class="chibi" src="https://upload-os-bbs.hoyolab.com/upload/2023/08/22/316769866/0b5742ffa147b75a989104054b041a47_4365620540071796006.gif" alt="Paimon"></span>Channel</span></button>
   <button data-tab="market"><span class="pill"><span class="ic"><img class="chibi" src="https://media.tenor.com/Np5riVZp588AAAAd/furina.gif" alt="Furina"></span>Market</span></button>
   <button data-tab="fee"><span class="pill"><span class="ic"><img class="chibi" src="https://media.tenor.com/Jm5UoO_U_ywAAAAd/flying-qiqi-qiqi.gif" alt="Qiqi"></span>Fee</span></button>
-  <button data-tab="game"><span class="pill"><span class="ic">🎮</span>Game</span></button>
   <button data-tab="panduan"><span class="pill"><span class="ic"><img class="chibi" src="https://media.tenor.com/c7qNufWfnC4AAAAd/nerd-nahida.gif" alt="Nahida"></span>Panduan</span></button>
   <button data-tab="bantuan"><span class="pill"><span class="ic"><img class="chibi" src="https://media.tenor.com/YyOf8gaBiGUAAAAd/ety-qiqi.gif" alt="Qiqi"></span>Bantuan</span></button>
 </div></nav>
 
-<script src="app.js?v=25"></script>
+<script src="app.js?v=26"></script>
 </body>
 </html>

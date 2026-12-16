@@ -55,7 +55,6 @@
     document.querySelectorAll("#bottomnav button").forEach(function (b) {
       b.classList.toggle("active", b.getAttribute("data-tab") === name);
     });
-    if (name === "game") { loadGameState(); loadGamePrices(); }
     window.scrollTo(0, 0);
   }
   function showSub(title, sub) {
@@ -245,7 +244,9 @@
       { username: "meongAIRDROP", label: "Join channel", kind: "channel" },
       { username: "meongdiskus", label: "Join grup", kind: "group" },
       { username: "laespadetay", label: "Join channel", kind: "channel" },
-      { username: "laespade", label: "Join grup", kind: "group" }
+      { username: "laespade", label: "Join grup", kind: "group" },
+      { username: "AIRDROINVINCIBLE", label: "Join channel", kind: "channel" },
+      { username: "AIRDROPINVINCIBLEDISCUSSION", label: "Join grup", kind: "group" }
     ]).forEach(function (c, i) {
       var b = document.createElement("button");
       b.className = "item"; b.id = "fee-task-" + i;
@@ -856,238 +857,6 @@
     });
   }
 
-  /* ---------- game prediksi BTC/ETH ---------- */
-  var gameCoin = "BTC", gameApiOK = false, gameState = null;
-  var gamePrices = {}, gameCountdownTimer = null;
-  function fmtPrice(n) {
-    if (n == null || isNaN(n)) return "—";
-    return "$" + n.toLocaleString("en-US", { maximumFractionDigits: 2 });
-  }
-  function renderGamePrices(src) {
-    if (gamePrices.BTC != null) $("game-btc-price").textContent = fmtPrice(gamePrices.BTC);
-    if (gamePrices.ETH != null) $("game-eth-price").textContent = fmtPrice(gamePrices.ETH);
-    if (src) {
-      $("game-btc-src").textContent = "● " + src;
-      $("game-eth-src").textContent = "● " + src;
-    }
-  }
-  function loadGamePrices() {
-    // Harga langsung dari API publik (jalan dari HP, tanpa server VM).
-    fetch("https://data-api.binance.vision/api/v3/ticker/price?symbols=" +
-      encodeURIComponent('["BTCUSDT","ETHUSDT"]'))
-      .then(function (r) { return r.json(); })
-      .then(function (arr) {
-        if (!Array.isArray(arr)) throw new Error("bad");
-        arr.forEach(function (d) {
-          if (d.symbol === "BTCUSDT") gamePrices.BTC = parseFloat(d.price);
-          if (d.symbol === "ETHUSDT") gamePrices.ETH = parseFloat(d.price);
-        });
-        renderGamePrices("Binance");
-      })
-      .catch(function () {
-        Promise.all([
-          fetch("https://api.coinbase.com/v2/prices/BTC-USD/spot").then(function (r) { return r.json(); }).catch(function () { return null; }),
-          fetch("https://api.coinbase.com/v2/prices/ETH-USD/spot").then(function (r) { return r.json(); }).catch(function () { return null; })
-        ]).then(function (res) {
-          if (res[0] && res[0].data) gamePrices.BTC = parseFloat(res[0].data.amount);
-          if (res[1] && res[1].data) gamePrices.ETH = parseFloat(res[1].data.amount);
-          renderGamePrices("Coinbase");
-        });
-      });
-  }
-  function renderGameOffline(msg) {
-    gameApiOK = false;
-    $("game-mode-note").textContent = msg +
-      " Ketuk NAIK/TURUN di bawah — bot mulai ronde + kirim hasil di chat @Laespabot 60 detik lagi.";
-    var shown = false;
-    try {
-      var last = JSON.parse(localStorage.getItem("laespa_game_last") || "null");
-      if (last) {
-        $("game-balance").textContent = "$" + last.balance;
-        $("game-status").textContent = last.status || "";
-        shown = true;
-      }
-    } catch (e) {}
-    if (!shown) {
-      // Belum pernah muat state online: jangan biarkan "Memuat…" menggantung.
-      $("game-balance").textContent = "$50";
-      $("game-status").textContent = "Saldo demo (offline — status pasti perlu online)";
-    }
-  }
-  function loadGameState() {
-    var uid = tgUser ? tgUser.id : null;
-    if (!uid) { renderGameOffline("Buka Mini App dari chat bot untuk main."); return; }
-    api("/api/game/state?user_id=" + uid).then(function (d) {
-      if (d && d.ok) { gameApiOK = true; gameState = d; renderGameState(); }
-      else { renderGameOffline("Server game belum bisa dihubungi — main lewat chat bot."); }
-    }).catch(function () { renderGameOffline("Server game belum bisa dihubungi — main lewat chat bot."); });
-  }
-  function renderGameState() {
-    var st = gameState;
-    $("game-balance").textContent = "$" + st.balance;
-    var statusTxt = { active: "🟢 Aktif — 1 percobaan hari ini", bust: "💸 Habis — coba lagi besok", won: "🏆 Target tercapai!", claimed: "✅ Hadiah diklaim" }[st.status] || st.status;
-    $("game-status").textContent = statusTxt;
-    $("game-progress").style.width = Math.min(100, Math.round(st.balance / st.target * 100)) + "%";
-    $("game-attempt").textContent = "Ronde hari ini: " + (st.rounds || []).length + " • 1 bankroll $50/hari • 1 klaim/hari";
-    $("game-claim-box").classList.toggle("hidden", !(st.status === "won"));
-    $("game-mode-note").textContent = "";
-    renderGameHistory(st.rounds || []);
-    try { localStorage.setItem("laespa_game_last", JSON.stringify({ balance: st.balance, status: statusTxt })); } catch (e) {}
-    if (st.active_round) showGameRound(st.active_round);
-    else $("game-round").classList.add("hidden");
-  }
-  function renderGameHistory(rounds) {
-    var box = $("game-history");
-    if (!rounds.length) {
-      box.innerHTML = '<p class="muted small" style="text-align:center">Belum ada ronde hari ini.</p>';
-      return;
-    }
-    box.innerHTML = rounds.slice().reverse().slice(0, 10).map(function (r) {
-      var cls = r.status === "won" ? "up" : r.status === "lost" ? "down" : "";
-      var label = r.status === "won" ? "MENANG +$10" : r.status === "lost" ? "KALAH -$10" : "SERI $0";
-      var arah = r.direction === "up" ? "📈 NAIK" : "📉 TURUN";
-      return '<div class="claim-row"><span class="claim-slot">' + r.coin + '</span>' +
-        '<div class="claim-main"><span class="claim-user">' + arah + ' • $' +
-        Number(r.entry_price).toLocaleString("en-US", { maximumFractionDigits: 2 }) + ' → $' +
-        Number(r.exit_price).toLocaleString("en-US", { maximumFractionDigits: 2 }) +
-        '</span><span class="muted small">Saldo: $' + r.balance_after + '</span></div>' +
-        '<span class="' + cls + '" style="font-weight:800;font-size:12px">' + label + '</span></div>';
-    }).join("");
-  }
-  function showGameRound(ar) {
-    var fb = $("game-fallback");
-    if (fb) fb.classList.add("hidden");
-    $("game-round").classList.remove("hidden");
-    $("game-result").classList.add("hidden");
-    var arah = ar.direction === "up" ? "📈 NAIK" : "📉 TURUN";
-    $("game-round-info").innerHTML = "<b>" + ar.coin + "</b> — prediksi " + arah +
-      "<br><span class='muted'>Harga entry: $" +
-      Number(ar.entry_price).toLocaleString("en-US", { maximumFractionDigits: 2 }) +
-      " • Taruhan $10</span>";
-    if (gameCountdownTimer) clearInterval(gameCountdownTimer);
-    var tick = function () {
-      var sisa = Math.max(0, Math.ceil(ar.settle_at - Date.now() / 1000));
-      $("game-countdown").textContent = sisa;
-      if (sisa <= 0) {
-        clearInterval(gameCountdownTimer);
-        gameCountdownTimer = null;
-        if (gameApiOK) gameSettle(ar.id);
-        else $("game-round-note").textContent = "Waktu habis — hasil dikirim bot di chat @Laespabot.";
-      }
-    };
-    tick();
-    gameCountdownTimer = setInterval(tick, 1000);
-  }
-  function gameSettle(roundId) {
-    postJSON("/api/game/round/settle", authBody({ round_id: roundId })).then(function (d) {
-      if (d && d.ok) { showGameResult(d.result); loadGameState(); }
-      else if (d && d.message) {
-        $("game-round-note").textContent = d.message;
-        setTimeout(loadGameState, 3000);
-      }
-    }).catch(function () { $("game-round-note").textContent = "Gagal ambil hasil — buka tab GAME lagi."; });
-  }
-  function showGameResult(res) {
-    $("game-round").classList.add("hidden");
-    var box = $("game-result");
-    var cls = res.outcome === "won" ? "up" : res.outcome === "lost" ? "down" : "";
-    var label = res.outcome === "won" ? "🎉 MENANG +$10!" : res.outcome === "lost" ? "😢 KALAH -$10" : "😐 SERI — taruhan kembali";
-    var arah = res.direction === "up" ? "📈 NAIK" : "📉 TURUN";
-    var extra = "";
-    if (res.status === "bust") extra = "<p class='muted'>💸 Saldo demo habis — coba lagi besok.</p>";
-    else if (res.status === "won") extra = "<p><b>🏆 TARGET $200 TERCAPAI!</b> Klaim $0,2 USDC di bawah.</p>";
-    box.innerHTML = "<h3>" + label + "</h3><p style='margin:6px 0'>" + res.coin + " " + arah +
-      "<br><span class='muted'>$" + Number(res.entry_price).toLocaleString("en-US", { maximumFractionDigits: 2 }) +
-      " → $" + Number(res.exit_price).toLocaleString("en-US", { maximumFractionDigits: 2 }) + "</span></p>" +
-      "<p>Saldo demo: <b class='" + cls + "'>$" + res.balance + "</b> / $200</p>" + extra;
-    box.classList.remove("hidden");
-  }
-  function gameChatCmd(coin, direction) {
-    return "/game " + coin + " " + (direction === "up" ? "naik" : "turun");
-  }
-  // Kartu cadangan kalau perintah tidak terkirim dari Mini App (sendData
-  // hanya jalan kalau dibuka dari tombol keyboard; dari Menu Button/link ia
-  // melempar error diam-diam dan alert() tidak kelihatan di WebView).
-  function gameFallbackCheck(cmdText) {
-    setTimeout(function () {
-      var fb = $("game-fallback");
-      if (fb && fb.classList.contains("hidden")) {
-        // sendData yang berhasil menutup Mini App — kalau 2 detik kemudian
-        // aplikasi masih terbuka, berarti perintah tidak terkirim.
-        $("game-fallback-cmd").textContent = cmdText;
-        $("game-fallback-status").textContent = "Perintah belum terkirim dari Mini App — salin perintah di bawah, lalu kirim di chat @Laespabot.";
-        fb.classList.remove("hidden");
-      }
-    }, 2000);
-  }
-  function gameStart(direction) {
-    var coin = gameCoin;
-    if (config && config.maintenance) {
-      $("game-mode-note").textContent = "🛠️ Bot sedang maintenance — game dijeda dulu, coba lagi nanti ya.";
-      return;
-    }
-    if (gameApiOK) {
-      postJSON("/api/game/round/start", authBody({ coin: coin, direction: direction })).then(function (d) {
-        if (d && d.ok) {
-          showGameRound({ id: d.round.round_id, coin: coin, direction: direction,
-            entry_price: d.round.entry_price, settle_at: d.round.settle_at, status: "open" });
-          loadGameState();
-        } else { $("game-mode-note").textContent = d && d.message ? d.message : "Gagal mulai ronde."; }
-      }).catch(function () { $("game-mode-note").textContent = "Gagal menghubungi server — coba lagi."; });
-    } else {
-      // Mode bot (server VM tidak terjangkau dari HP): coba sendData dulu;
-      // kalau tidak tersedia / error, sendWalletData menampilkan kartu
-      // perintah chat yang bisa disalin (pola yang sama seperti dompet).
-      var sent = sendWalletData({ action: "game_start", coin: coin, direction: direction },
-        gameChatCmd(coin, direction), $("game-fallback-status"),
-        $("game-fallback"), $("game-fallback-cmd"));
-      if (sent) gameFallbackCheck(gameChatCmd(coin, direction));
-    }
-  }
-  document.querySelectorAll("[data-gcoin]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      gameCoin = b.getAttribute("data-gcoin");
-      document.querySelectorAll("[data-gcoin]").forEach(function (x) { x.classList.toggle("active", x === b); });
-    });
-  });
-  $("btn-game-up").addEventListener("click", function () { gameStart("up"); });
-  $("btn-game-down").addEventListener("click", function () { gameStart("down"); });
-  $("btn-game-claim").addEventListener("click", function () {
-    var wallet = ($("game-wallet-input").value || "").trim();
-    var msg = $("game-claim-msg");
-    if (config && config.maintenance) {
-      msg.textContent = "🛠️ Bot sedang maintenance — klaim dijeda dulu, coba lagi nanti ya.";
-      return;
-    }
-    if (!/^0x[0-9a-fA-F]{40}$/.test(wallet)) {
-      msg.textContent = "Alamat wallet tidak valid. Pakai alamat Base (0x + 40 karakter hex).";
-      return;
-    }
-    msg.textContent = "Mengirim…";
-    if (gameApiOK) {
-      postJSON("/api/game/claim", authBody({ wallet: wallet })).then(function (d) {
-        if (d && d.ok) {
-          msg.innerHTML = "🎉 0,2 USDC terkirim! Tx: <a href='" + d.claim.basescan + "' target='_blank'>BaseScan ↗</a>";
-          loadGameState();
-        } else { msg.textContent = d && d.message ? d.message : "Klaim gagal."; }
-      }).catch(function () { msg.textContent = "Gagal menghubungi server — coba lagi."; });
-    } else {
-      var sent = sendWalletData({ action: "game_claim", wallet: wallet },
-        "/gameclaim " + wallet, $("game-fallback-status"),
-        $("game-fallback"), $("game-fallback-cmd"));
-      if (sent) gameFallbackCheck("/gameclaim " + wallet);
-    }
-  });
-  $("btn-game-copy").addEventListener("click", function () {
-    walletCopyText($("game-fallback-cmd").textContent, $("btn-game-copy"));
-  });
-  $("btn-game-openchat").addEventListener("click", function () {
-    if (tg && tg.openTelegramLink) {
-      try { tg.openTelegramLink("https://t.me/Laespabot"); return; } catch (e) {}
-    }
-    window.open("https://t.me/Laespabot", "_blank");
-  });
-
   /* ---------- init ---------- */
   function loadConfig() {
     return api("/api/config").then(function (cfg) {
@@ -1102,7 +871,9 @@
           { username: "meongAIRDROP", label: "Join channel", kind: "channel" },
           { username: "meongdiskus", label: "Join grup", kind: "group" },
           { username: "laespadetay", label: "Join channel", kind: "channel" },
-          { username: "laespade", label: "Join grup", kind: "group" }
+          { username: "laespade", label: "Join grup", kind: "group" },
+          { username: "AIRDROINVINCIBLE", label: "Join channel", kind: "channel" },
+          { username: "AIRDROPINVINCIBLEDISCUSSION", label: "Join grup", kind: "group" }
         ],
         fee: { enabled: true, total_slots: 10, used_slots: 0, amount_sol: "0.0009", chain: "Solana" }
       });
@@ -1128,12 +899,8 @@
   });
   var params = new URLSearchParams(window.location.search);
   var tab = params.get("tab");
-  if (tab && ["channel", "market", "fee", "game", "panduan", "bantuan"].indexOf(tab) !== -1) {
+  if (tab && ["channel", "market", "fee", "panduan", "bantuan"].indexOf(tab) !== -1) {
     showView(tab);
   }
   setInterval(loadMarket, 60000);
-  setInterval(function () {
-    var gv = $("view-game");
-    if (gv && gv.classList.contains("active")) loadGamePrices();
-  }, 10000);
 })();
