@@ -234,8 +234,8 @@
     var total = f.total_slots || 20, used = f.used_slots || 0;
     $("fee-slots").textContent = (total - used) + "/" + total;
     $("fee-slot-bar").style.width = total ? Math.round(used / total * 100) + "%" : "0%";
-    $("fee-amount").textContent = (f.amount_bnb || "0.00012") + " BNB";
-    $("fee-chain").textContent = (f.chain || "BSC") + " • 1 akun • 1 wallet • FCFS";
+    $("fee-amount").textContent = (f.amount_sol || f.amount_bnb || "0.0009") + " SOL";
+    $("fee-chain").textContent = (f.chain || "Solana") + " • 1 akun • 1 wallet • FCFS";
     if (!f.enabled) $("btn-claim").disabled = true;
   }
   function renderFeeTasks(chats) {
@@ -306,16 +306,23 @@
       return null;
     });
   }
+  // Explorer tx: hash 64 hex (era BSC/Base) -> BscScan/BaseScan; sisanya
+  // (signature base58 Solana) -> Solscan. Dipakai daftar klaim lama + baru.
+  function explorerTx(h) {
+    if (/^[0-9a-fA-F]{64}$/.test(h)) return { url: "https://bscscan.com/tx/" + h, label: "BscScan ↗" };
+    return { url: "https://solscan.io/tx/" + h, label: "Solscan ↗" };
+  }
   function showClaimDone(claim) {
     $("fee-form").classList.add("hidden");
     $("fee-done").classList.remove("hidden");
-    var txt = "Slot " + claim.slot + " • " + (config.fee.amount_bnb || "0.00012") + " BNB ke <code class='addr'>" + claim.wallet + "</code>";
+    var txt = "Slot " + claim.slot + " • " + (config.fee.amount_sol || config.fee.amount_bnb || "0.0009") + " SOL ke <code class='addr'>" + claim.wallet + "</code>";
     $("fee-done-text").innerHTML = txt;
     var proof = $("fee-proof");
     if (claim.tx_hash) {
-      proof.innerHTML = '<a href="https://bscscan.com/tx/' + claim.tx_hash + '" target="_blank">Lihat bukti di BscScan ›</a>';
+      var ex = explorerTx(claim.tx_hash);
+      proof.innerHTML = '<a href="' + ex.url + '" target="_blank">Lihat bukti di ' + ex.label + ' ›</a>';
     } else if (claim.wallet) {
-      proof.innerHTML = '<a href="https://bscscan.com/address/' + claim.wallet + '" target="_blank">Cek alamat di BscScan ›</a><br><span class="muted small">Bukti transfer muncul di sini setelah owner membayar.</span>';
+      proof.innerHTML = '<a href="https://solscan.io/account/' + claim.wallet + '" target="_blank">Cek alamat di Solscan ›</a><br><span class="muted small">Bukti transfer muncul di sini setelah owner membayar.</span>';
     } else proof.innerHTML = "";
   }
   $("btn-recheck").addEventListener("click", function () { checkTasks(false); });
@@ -348,21 +355,26 @@
       box.appendChild(btn);
     });
   }
+  // Validasi alamat Solana (base58, 32-44 karakter). Alamat EVM (0x...)
+  // tidak berlaku di Solana.
+  function isSolAddress(w) { return /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(w || ""); }
   function doClaim(wallet) {
     // Klaim jalan lewat CHAT BOT (deep link), bukan API server — server VM
     // tidak bisa dijangkau publik dari HP, sedangkan bot polling Telegram
     // langsung. Bot yang verifikasi captcha + join + bayar otomatis.
-    var param = "claim_" + wallet + "_" + captchaQ.replace("+", "x") + "_" + captchaA;
+    // Captcha dikode ringkas 2 digit ("75" = 7+5) supaya deep link muat
+    // dalam batas 64 karakter Telegram (alamat Solana 44 karakter).
+    var param = "claim_" + wallet + "_" + captchaQ.replace("+", "") + "_" + captchaA;
     var url = "https://t.me/" + (config.bot_username || "Laespabot") + "?start=" + param;
     window.open(url, "_blank");
     captchaPassed = false;
     alert("Lanjutkan di chat @" + (config.bot_username || "Laespabot") +
-      " — bot akan verifikasi tugasmu lalu bayar otomatis 0.00012 BNB.");
+      " — bot akan verifikasi tugasmu lalu bayar otomatis 0.0009 SOL.");
   }
   $("btn-claim").addEventListener("click", function () {
     var wallet = ($("wallet-input").value || "").trim();
-    if (!/^0x[0-9a-fA-F]{40}$/.test(wallet)) {
-      alert("Alamat wallet tidak valid.\nPakai alamat BSC (0x + 40 karakter hex).");
+    if (!isSolAddress(wallet)) {
+      alert("Alamat wallet tidak valid.\nPakai alamat Solana (base58, 32-44 karakter).");
       return;
     }
     pendingWallet = wallet;
@@ -377,7 +389,8 @@
   /* ---------- tukar kode (verifikasi manusia yang sama) ---------- */
   function doCodeClaim(code, wallet) {
     // Sama seperti klaim fee: lewat CHAT BOT (deep link), bukan API server.
-    var param = "code_" + code + "_" + wallet + "_" + captchaQ.replace("+", "x") + "_" + captchaA;
+    // Captcha ringkas 2 digit supaya deep link muat 64 karakter.
+    var param = "code_" + code + "_" + wallet + "_" + captchaQ.replace("+", "") + "_" + captchaA;
     var url = "https://t.me/" + (config.bot_username || "Laespabot") + "?start=" + param;
     window.open(url, "_blank");
     captchaPassed = false;
@@ -392,8 +405,8 @@
       alert("Kode tidak valid.\nKode 8 karakter huruf/angka, contoh: KLEE7X2Q.");
       return;
     }
-    if (!/^0x[0-9a-fA-F]{40}$/.test(wallet)) {
-      alert("Alamat wallet tidak valid.\nPakai alamat Base (0x + 40 karakter hex).");
+    if (!isSolAddress(wallet)) {
+      alert("Alamat wallet tidak valid.\nPakai alamat Solana kamu (base58, 32-44 karakter).");
       return;
     }
     // Kode yang sudah ditukar: tulis "Kode sudah digunakan" di bawah
@@ -459,11 +472,13 @@
       var u = String(c.username || "?").replace(/</g, "&lt;").replace(/>/g, "&gt;");
       var h = c.tx_hash || "";
       var short = h ? h.slice(0, 6) + "…" + h.slice(-5) : "";
+      var amt = c.amount_sol ? c.amount_sol + " SOL" : (c.amount_eth ? c.amount_eth + " ETH" : (c.amount_bnb ? c.amount_bnb + " BNB" : ""));
+      var ex = h ? explorerTx(h) : null;
       html += '<div class="claim-row"><span class="claim-slot">' + String(c.code || "?").replace(/</g, "&lt;") + '</span>' +
-        '<div class="claim-main"><span class="claim-user">@' + u + ' • ' + (c.amount_eth || c.amount_bnb || "") + ' ETH</span>' +
+        '<div class="claim-main"><span class="claim-user">@' + u + ' • ' + amt + '</span>' +
         (h ? '<button class="claim-hash" data-tx="' + h + '" title="Ketuk untuk salin tx hash">' + short + ' 📋</button>' : "") +
         '</div>' +
-        (h ? '<a class="claim-tx" href="https://basescan.org/tx/' + h + '" target="_blank" rel="noopener">BaseScan ↗</a>' : "") + '</div>';
+        (ex ? '<a class="claim-tx" href="' + ex.url + '" target="_blank" rel="noopener">' + ex.label + '</a>' : "") + '</div>';
     });
     box.innerHTML = html;
   }
@@ -476,11 +491,12 @@
       var u = String(c.username || "?").replace(/</g, "&lt;").replace(/>/g, "&gt;");
       var h = c.tx_hash || "";
       var short = h ? h.slice(0, 6) + "…" + h.slice(-5) : "";
+      var ex = h ? explorerTx(h) : null;
       html += '<div class="claim-row"><span class="claim-slot">#' + c.slot + '</span>' +
         '<div class="claim-main"><span class="claim-user">@' + u + '</span>' +
         (h ? '<button class="claim-hash" data-tx="' + h + '" title="Ketuk untuk salin tx hash">' + short + ' 📋</button>' : "") +
         '</div>' +
-        (h ? '<a class="claim-tx" href="https://bscscan.com/tx/' + h + '" target="_blank" rel="noopener">BscScan ↗</a>' : "") + '</div>';
+        (ex ? '<a class="claim-tx" href="' + ex.url + '" target="_blank" rel="noopener">' + ex.label + '</a>' : "") + '</div>';
     });
     box.innerHTML = html;
   }
@@ -1069,19 +1085,11 @@
           { username: "laespadetay", label: "Join channel", kind: "channel" },
           { username: "laespade", label: "Join grup", kind: "group" }
         ],
-        fee: { enabled: true, total_slots: 10, used_slots: 0, amount_bnb: "0.00012", chain: "BSC" }
+        fee: { enabled: true, total_slots: 10, used_slots: 0, amount_sol: "0.0009", chain: "Solana" }
       });
     });
   }
   if (!tgUser) $("demo-banner").classList.remove("hidden");
-  // Background video Genshin: sumber utama data URI yang nempel di
-  // bg-video.js (tidak tergantung jaringan/Drive); kalau file itu gagal
-  // dimuat, jatuh ke link Drive.
-  var bgv = $("bg-video");
-  if (bgv) {
-    bgv.src = window.GENSHIN_BG_SRC || "https://drive.google.com/uc?export=download&id=1VCCPCe0reh7k3SBcsS1MKz08Ziikxs1c";
-    bgv.addEventListener("error", function () { bgv.style.display = "none"; });
-  }
   walletInit();
   loadConfig().then(function () {
     loadMarket();

@@ -5,11 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Airdrop Info</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
-<video id="bg-video" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>
-<div id="bg-overlay"></div>
 <div id="app">
   <div id="demo-banner" class="hidden">Mode demo (bukan dari Telegram) — klaim fee &amp; cek tugas butuh buka lewat bot.</div>
   <div id="maint-banner" class="hidden">🛠️ Bot @Laespabot sedang <b>maintenance</b> — klaim fee, tukar kode, dan game dijeda dulu. Coba lagi nanti ya.</div>
@@ -119,9 +117,9 @@
     </div>
     <div class="section-label" style="margin-top:16px">KLAIM KODE</div>
     <div class="card">
-      <p class="muted small" style="margin:0 0 8px">Punya kode dari owner? Masukkan kode + alamat wallet Base kamu, jawab verifikasi manusia, lalu bot bayar otomatis. 1 kode = 1x pakai. <b>Khusus user BARU bot</b> (yang belum pernah daftar sebelum hari ini). <b>1 akun Telegram cuma bisa 1 kode per hari.</b></p>
+      <p class="muted small" style="margin:0 0 8px">Punya kode dari owner? Masukkan kode + alamat wallet Solana kamu, jawab verifikasi manusia, lalu bot bayar otomatis. 1 kode = 1x pakai. <b>Khusus user BARU bot</b> (yang belum pernah daftar sebelum hari ini). <b>1 akun Telegram cuma bisa 1 kode per hari.</b></p>
       <input class="wallet" id="code-input" placeholder="Kode, contoh: KLEE7X2Q" autocomplete="off" spellcheck="false" style="text-transform:uppercase">
-      <input class="wallet" id="code-wallet-input" placeholder="0x… alamat wallet Base kamu" autocomplete="off" spellcheck="false" style="margin-top:8px">
+      <input class="wallet" id="code-wallet-input" placeholder="Alamat wallet Solana kamu" autocomplete="off" spellcheck="false" style="margin-top:8px">
       <button class="btn" id="btn-code-claim" style="margin-top:10px">Tukar Kode</button>
       <p class="muted small" id="code-msg" style="text-align:center;margin:8px 0 0"></p>
     </div>
@@ -138,7 +136,7 @@
     </div>
 
     <div id="fee-form">
-      <input class="wallet" id="wallet-input" placeholder="0x… alamat wallet BSC kamu" autocomplete="off" spellcheck="false">
+      <input class="wallet" id="wallet-input" placeholder="Alamat wallet Solana kamu" autocomplete="off" spellcheck="false">
       <div id="fee-verify" class="verify-box hidden">
         <p class="verify-title">🤖 Verifikasi manusia</p>
         <p id="verify-q" class="verify-q">Berapa 7 + 5?</p>
@@ -159,7 +157,7 @@
     </div>
 
     <button class="btn btn-ghost" id="btn-recheck" style="margin-top:4px">↻ Cek tugas lagi</button>
-    <div class="notice" style="margin-top:12px">⛽ Fee dibayar <b>otomatis 0.00012 BNB</b> oleh bot setelah verifikasi — bukti bayar (link BscScan) dikirim bot ke chat kamu.</div>
+    <div class="notice" style="margin-top:12px">⛽ Fee dibayar <b>otomatis 0.0009 SOL</b> oleh bot setelah verifikasi — bukti bayar (link Solscan) dikirim bot ke chat kamu.</div>
     <div class="notice warn">⚠️ Admin asli <b>tidak pernah</b> minta seed phrase / private key / OTP / deposit. Kalau ada yang minta itu, itu penipu.</div>
 
     <div class="section-label" style="margin-top:16px">SUDAH KLAIM — LIVE</div>
@@ -273,7 +271,6 @@
   <button data-tab="bantuan"><span class="pill"><span class="ic"><img class="chibi" src="https://media.tenor.com/YyOf8gaBiGUAAAAd/ety-qiqi.gif" alt="Qiqi"></span>Bantuan</span></button>
 </div></nav>
 
-<script src="bg-video.js?v=3"></script>
-<script src="app.js?v=23"></script>
+<script src="app.js?v=24"></script>
 </body>
 </html>
