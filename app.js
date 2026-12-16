@@ -241,8 +241,6 @@
     var box = $("fee-tasks");
     box.innerHTML = "";
     (chats.length ? chats : [
-      { username: "meongAIRDROP", label: "Join channel", kind: "channel" },
-      { username: "meongdiskus", label: "Join grup", kind: "group" },
       { username: "laespadetay", label: "Join channel", kind: "channel" },
       { username: "laespade", label: "Join grup", kind: "group" },
       { username: "AIRDROINVINCIBLE", label: "Join channel", kind: "channel" },
@@ -868,8 +866,6 @@
         admin_username: "laespadeta", channel_username: "laespadetay",
         group_username: "laespade", group_name: "Grup Diskusi",
         required_chats: [
-          { username: "meongAIRDROP", label: "Join channel", kind: "channel" },
-          { username: "meongdiskus", label: "Join grup", kind: "group" },
           { username: "laespadetay", label: "Join channel", kind: "channel" },
           { username: "laespade", label: "Join grup", kind: "group" },
           { username: "AIRDROINVINCIBLE", label: "Join channel", kind: "channel" },
