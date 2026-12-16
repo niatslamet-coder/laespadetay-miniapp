@@ -1,7 +1,7 @@
 {
-  "total_slots": 10,
+  "total_slots": 30,
   "used_slots": 10,
-  "updated_at": "2026-12-15T09:13:31.758428+00:00",
+  "updated_at": "2026-12-16T01:39:14.598991+00:00",
   "claims": [
     {
       "slot": 1,
@@ -68,324 +68,324 @@
     {
       "code": "P9YDTDCV",
       "username": "dimasnungki17",
-      "amount_eth": "0.00012",
       "tx_hash": "024cf896b5e30d0895aba690930ee7bb5704ff6b2e6b5d26e22788169e1f1070",
-      "paid_at": "2026-12-12T15:13:36.677014+00:00"
+      "paid_at": "2026-12-12T15:13:36.677014+00:00",
+      "amount_bnb": "0.00012"
     },
     {
       "code": "CDMWMD5B",
       "username": "mbahgan2",
-      "amount_eth": "0.00012",
       "tx_hash": "1e14d8ad7eaab1da0195465957bf1dca77e597568241c9b5e142d4f2ed08a38b",
-      "paid_at": "2026-12-12T15:13:44.984512+00:00"
+      "paid_at": "2026-12-12T15:13:44.984512+00:00",
+      "amount_bnb": "0.00012"
     },
     {
       "code": "X4RA7Q32",
       "username": "dkxyz",
-      "amount_eth": "0.00012",
       "tx_hash": "2c381a645635930ee97fd4a76151687aca31290e2649b33643d283f35d159f1d",
-      "paid_at": "2026-12-12T15:13:59.968894+00:00"
+      "paid_at": "2026-12-12T15:13:59.968894+00:00",
+      "amount_bnb": "0.00012"
     },
     {
       "code": "LCJJ4CTJ",
       "username": "pemburugadispulen",
-      "amount_eth": "0.00012",
       "tx_hash": "87dc9c68feac3a1ece84629c1efbe8881ae3b4950fac03d064836de26d9d666a",
-      "paid_at": "2026-12-12T15:14:20.613622+00:00"
+      "paid_at": "2026-12-12T15:14:20.613622+00:00",
+      "amount_bnb": "0.00012"
     },
     {
       "code": "D5PPN3AK",
       "username": "bingxch",
-      "amount_eth": "0.00012",
       "tx_hash": "6136cab04200248c9b83da3008b02bfcbccb6c357eb2e1f6bd9e68d3d686aaec",
-      "paid_at": "2026-12-12T15:14:35.015782+00:00"
+      "paid_at": "2026-12-12T15:14:35.015782+00:00",
+      "amount_bnb": "0.00012"
     },
     {
       "code": "PK6QTFAY",
       "username": "farzoyyy",
-      "amount_eth": "0.00012",
       "tx_hash": "e470496d78c47a38073ffb7834ff12f34d3d55baea40ddf13212f9a19332d368",
-      "paid_at": "2026-12-12T15:14:46.684779+00:00"
+      "paid_at": "2026-12-12T15:14:46.684779+00:00",
+      "amount_bnb": "0.00012"
     },
     {
       "code": "KC7YX2T7",
       "username": "nicetry_us",
-      "amount_eth": "0.00012",
       "tx_hash": "7e32314cd8d2d5daa0ea5f0ced33249c2f3a97128d821d4ee6e404e36050f008",
-      "paid_at": "2026-12-12T15:15:27.265624+00:00"
+      "paid_at": "2026-12-12T15:15:27.265624+00:00",
+      "amount_bnb": "0.00012"
     },
     {
       "code": "AUPDH227",
       "username": "LiuYuran",
-      "amount_eth": "0.00012",
       "tx_hash": "f6786767cbdda4f40944558c2f8781555051adf8dc71d9975259f3d5a9d28d06",
-      "paid_at": "2026-12-13T01:44:54.139084+00:00"
+      "paid_at": "2026-12-13T01:44:54.139084+00:00",
+      "amount_bnb": "0.00012"
     },
     {
       "code": "DVQP47TM",
       "username": "annaklow",
-      "amount_eth": "0.00012",
       "tx_hash": "489fdc1fe92c9b8831b8e1aa6daa67064c4da412b41471dc053afe67059e5049",
-      "paid_at": "2026-12-13T01:47:20.509546+00:00"
+      "paid_at": "2026-12-13T01:47:20.509546+00:00",
+      "amount_bnb": "0.00012"
     },
     {
       "code": "5EEU8Z5S",
       "username": "myanglebb",
-      "amount_eth": "0.00012",
       "tx_hash": "4f0f076b095e1c515720846b9033a7864f2025e1fb4db3ffee3bac812f9c4802",
-      "paid_at": "2026-12-13T01:49:09.277077+00:00"
+      "paid_at": "2026-12-13T01:49:09.277077+00:00",
+      "amount_bnb": "0.00012"
     },
     {
       "code": "ZUDLNN99",
       "username": "Abbay12",
-      "amount_eth": "0.00012",
       "tx_hash": "572385aaf230896fae8b78b89ed784ee35e9d6889bd4d12bba3f3ff1f85eaf25",
-      "paid_at": "2026-12-13T01:49:48.940375+00:00"
+      "paid_at": "2026-12-13T01:49:48.940375+00:00",
+      "amount_bnb": "0.00012"
     },
     {
       "code": "XYP7HL6L",
       "username": "jsygoo",
-      "amount_eth": "0.00012",
       "tx_hash": "d1054726d9a33c4bc4c0f7f106278c2ed112ea3cc6615e1fcb7dae25401ce04d",
-      "paid_at": "2026-12-13T01:50:09.727105+00:00"
+      "paid_at": "2026-12-13T01:50:09.727105+00:00",
+      "amount_bnb": "0.00012"
     },
     {
       "code": "7JKA83WG",
       "username": "Abbay12",
-      "amount_eth": "0.00012",
       "tx_hash": "1a49e087172e64b67b51cf1916aba7918ad0f50f3f1b03214ad6934a72978c97",
-      "paid_at": "2026-12-13T01:50:30.348072+00:00"
+      "paid_at": "2026-12-13T01:50:30.348072+00:00",
+      "amount_bnb": "0.00012"
     },
     {
       "code": "7YCC3K4M",
       "username": "Abbay12",
-      "amount_eth": "0.00012",
       "tx_hash": "6fa9d9a974512aeefbd38a9255690b871064c0596c6c6ad2615425dd997a43af",
-      "paid_at": "2026-12-13T01:51:02.223623+00:00"
+      "paid_at": "2026-12-13T01:51:02.223623+00:00",
+      "amount_bnb": "0.00012"
     },
     {
       "code": "5VEEKLLW",
       "username": "kllyyoo",
-      "amount_eth": "0.00012",
       "tx_hash": "6634d43e997d0c6b88d7c63c42be967c5934015ff59d031499299f0745ca5ed7",
-      "paid_at": "2026-12-13T01:51:07.583749+00:00"
+      "paid_at": "2026-12-13T01:51:07.583749+00:00",
+      "amount_bnb": "0.00012"
     },
     {
       "code": "WSHZ7JTK",
       "username": "Abbay12",
-      "amount_eth": "0.00012",
       "tx_hash": "946011a1e0acf4cd5bd8bf4bb2e515f9921a103b89477c75e21b01c4c2741659",
-      "paid_at": "2026-12-13T01:51:31.506418+00:00"
+      "paid_at": "2026-12-13T01:51:31.506418+00:00",
+      "amount_bnb": "0.00012"
     },
     {
       "code": "HUPBRTGD",
       "username": "mrsraaaaa",
-      "amount_eth": "0.00012",
       "tx_hash": "85e6e4c1254347da387ed2b78c5727ba85d3ce830046840c8558b8d9c2e3d409",
-      "paid_at": "2026-12-13T01:52:14.672363+00:00"
+      "paid_at": "2026-12-13T01:52:14.672363+00:00",
+      "amount_bnb": "0.00012"
     },
     {
       "code": "BVZ46E3J",
       "username": "Joenzzzs",
-      "amount_eth": "0.00012",
       "tx_hash": "a21ca3c454eacad2c15824afa436cab6e7be4916bb4e799f0a4c4523d1c5943b",
-      "paid_at": "2026-12-13T02:03:42.923331+00:00"
+      "paid_at": "2026-12-13T02:03:42.923331+00:00",
+      "amount_bnb": "0.00012"
     },
     {
       "code": "72SNM3XT",
       "username": "geby_blank",
-      "amount_eth": "0.00012",
       "tx_hash": "54ccfc73ac0683e73cba2732c90a012cb21415dee74ff3dd5c94a93601014082",
-      "paid_at": "2026-12-13T02:04:41.121411+00:00"
+      "paid_at": "2026-12-13T02:04:41.121411+00:00",
+      "amount_bnb": "0.00012"
     },
     {
       "code": "K92EXPWJ",
       "username": "?",
-      "amount_eth": "0.00012",
       "tx_hash": "de8b3719c463a3aba5bb96201fa1f90eabea818e17fa14c796b54f0403e18af4",
-      "paid_at": "2026-12-13T02:04:56.745125+00:00"
+      "paid_at": "2026-12-13T02:04:56.745125+00:00",
+      "amount_bnb": "0.00012"
     },
     {
       "code": "H4SA3A7Y",
       "username": "SURYAEUYYYYY",
-      "amount_eth": "0.00012",
       "tx_hash": "d4899a9f0e74fdf5e121e495fa5c39efbb68e2545927eccdc4ac8f9c852a8238",
-      "paid_at": "2026-12-13T02:05:28.635729+00:00"
+      "paid_at": "2026-12-13T02:05:28.635729+00:00",
+      "amount_bnb": "0.00012"
     },
     {
       "code": "EBC8WT4S",
       "username": "cntyaptri",
-      "amount_eth": "0.00012",
       "tx_hash": "3bbc9be2ee94caa2bcd19823a3b77c563b07a05163402a8a596f3af2bf7a2540",
-      "paid_at": "2026-12-13T02:06:47.434699+00:00"
+      "paid_at": "2026-12-13T02:06:47.434699+00:00",
+      "amount_bnb": "0.00012"
     },
     {
       "code": "KG7KJPRC",
       "username": "Peeetoogallardo",
-      "amount_eth": "0.00012",
       "tx_hash": "b3f25a0c4d9d660f887515440a90e748e6a8474f55d5281ff63ff1a9fe2e6064",
-      "paid_at": "2026-12-13T02:09:11.040062+00:00"
+      "paid_at": "2026-12-13T02:09:11.040062+00:00",
+      "amount_bnb": "0.00012"
     },
     {
       "code": "ARF4NBEF",
       "username": "JustWhyD",
-      "amount_eth": "3.615e-05",
       "tx_hash": "60f6a8b0493b339ecbcf4458f5ea54057ec19d666c14461578fc4d78f596402e",
-      "paid_at": "2026-12-14T23:44:14.901854+00:00"
+      "paid_at": "2026-12-14T23:44:14.901854+00:00",
+      "amount_eth": "3.615e-05"
     },
     {
       "code": "KBT3HEPS",
       "username": "milliehigh",
-      "amount_eth": "3.615e-05",
       "tx_hash": "c370cb0a7d35ca5809d923cb35e3c6ac6571bac990649e67185cadedb448ac2a",
-      "paid_at": "2026-12-14T23:44:21.252892+00:00"
+      "paid_at": "2026-12-14T23:44:21.252892+00:00",
+      "amount_eth": "3.615e-05"
     },
     {
       "code": "Z6L572D5",
       "username": "Citacitaku",
-      "amount_eth": "3.615e-05",
       "tx_hash": "469e4b9547606813925b9fb5a750c1c38c53eaee1dc5dcde77e642777c6d7fd3",
-      "paid_at": "2026-12-14T23:44:27.376683+00:00"
+      "paid_at": "2026-12-14T23:44:27.376683+00:00",
+      "amount_eth": "3.615e-05"
     },
     {
       "code": "R6WSUBGX",
       "username": "handosi1",
-      "amount_eth": "3.615e-05",
       "tx_hash": "ccac256423daa9c1c6f2095cf09e73d098ee5341d744f0514bf352acd9b92291",
-      "paid_at": "2026-12-14T23:45:05.001357+00:00"
+      "paid_at": "2026-12-14T23:45:05.001357+00:00",
+      "amount_eth": "3.615e-05"
     },
     {
       "code": "HRA9EWQZ",
       "username": "Zzzzzzzzz91",
-      "amount_eth": "3.615e-05",
       "tx_hash": "ccf3da2e645822bdcf8b325a847d3ea6c950193e3fb93398b6f9ee5228f7d606",
-      "paid_at": "2026-12-14T23:46:07.986817+00:00"
+      "paid_at": "2026-12-14T23:46:07.986817+00:00",
+      "amount_eth": "3.615e-05"
     },
     {
       "code": "7XTX2NRZ",
       "username": "Wahlle",
-      "amount_eth": "3.615e-05",
       "tx_hash": "16c969c34319ceeff29304d12fcf2daeda116cb8aff7dfb0e336323a45b18dab",
-      "paid_at": "2026-12-14T23:46:25.489438+00:00"
+      "paid_at": "2026-12-14T23:46:25.489438+00:00",
+      "amount_eth": "3.615e-05"
     },
     {
       "code": "3K4SNPNV",
       "username": "xcelsy",
-      "amount_eth": "3.615e-05",
       "tx_hash": "ee844d09b85290c1eeb6d978e027a3213e6d370f193b36d0e6b6b19f973f650a",
-      "paid_at": "2026-12-14T23:46:33.010526+00:00"
+      "paid_at": "2026-12-14T23:46:33.010526+00:00",
+      "amount_eth": "3.615e-05"
     },
     {
       "code": "VHGJQWWW",
       "username": "kurangyakin",
-      "amount_eth": "3.615e-05",
       "tx_hash": "0d064ea62bbd3d93ef876ada216b3a11ed630b1a99db6195fbea30a9a167eac5",
-      "paid_at": "2026-12-14T23:48:02.241892+00:00"
+      "paid_at": "2026-12-14T23:48:02.241892+00:00",
+      "amount_eth": "3.615e-05"
     },
     {
       "code": "42ET25EE",
       "username": "delmundocs",
-      "amount_eth": "3.615e-05",
       "tx_hash": "f6398b84c26b56837388808ae7d4b4ade5a56c072147f617f3e7f201317dcc6e",
-      "paid_at": "2026-12-14T23:48:18.438534+00:00"
+      "paid_at": "2026-12-14T23:48:18.438534+00:00",
+      "amount_eth": "3.615e-05"
     },
     {
       "code": "8APA9BYN",
       "username": "rionnaasa119",
-      "amount_eth": "3.615e-05",
       "tx_hash": "2e0599d4541cc29f508bb34aee47666bd746aae94b0b44f8cb8fa1c05f092e3e",
-      "paid_at": "2026-12-14T23:48:31.302240+00:00"
+      "paid_at": "2026-12-14T23:48:31.302240+00:00",
+      "amount_eth": "3.615e-05"
     },
     {
       "code": "CBQLQTAD",
       "username": "juvennamanya",
-      "amount_eth": "3.615e-05",
       "tx_hash": "d9e9c5fa92ed3163d5d3c47785cb454fbe2bd579e8ce4c2a1b5e550f5b164024",
-      "paid_at": "2026-12-15T08:54:42.957093+00:00"
+      "paid_at": "2026-12-15T08:54:42.957093+00:00",
+      "amount_eth": "3.615e-05"
     },
     {
       "code": "4R7JJG57",
       "username": "dLoopie",
-      "amount_eth": "3.615e-05",
       "tx_hash": "8f643a317d00f8cd44362fbfeee3ba2a986fa0cf825451c5efbc568532a8f391",
-      "paid_at": "2026-12-15T08:54:48.576999+00:00"
+      "paid_at": "2026-12-15T08:54:48.576999+00:00",
+      "amount_eth": "3.615e-05"
     },
     {
       "code": "XZYCAJMV",
       "username": "e1h99lqbb",
-      "amount_eth": "3.615e-05",
       "tx_hash": "7c1de22a648fbe36aed8ce939d1cc8717aa824deabbfc5fc879a2b072efca92c",
-      "paid_at": "2026-12-15T08:55:59.649375+00:00"
+      "paid_at": "2026-12-15T08:55:59.649375+00:00",
+      "amount_eth": "3.615e-05"
     },
     {
       "code": "P4L672JD",
       "username": "yourexxe",
-      "amount_eth": "3.615e-05",
       "tx_hash": "0a5579955d4be60f5080710c1615b0d67af33334e17932c6dae9972570ee9eb9",
-      "paid_at": "2026-12-15T08:56:04.680600+00:00"
+      "paid_at": "2026-12-15T08:56:04.680600+00:00",
+      "amount_eth": "3.615e-05"
     },
     {
       "code": "CXTF9VJ9",
       "username": "bedebahhhhh",
-      "amount_eth": "3.615e-05",
       "tx_hash": "1993cce31b331d65d9ae6b29530ebdfbb49ed632cc6ca82292f6ca06adb8b22f",
-      "paid_at": "2026-12-15T08:57:56.237448+00:00"
+      "paid_at": "2026-12-15T08:57:56.237448+00:00",
+      "amount_eth": "3.615e-05"
     },
     {
       "code": "W4YFF4GE",
       "username": "mahasiswaairdrop",
-      "amount_eth": "3.615e-05",
       "tx_hash": "0d9a22c90691e50e3a4c24094a71be7ff93d1c2bb6a3ece97446e9b41125685c",
-      "paid_at": "2026-12-15T08:58:13.635430+00:00"
+      "paid_at": "2026-12-15T08:58:13.635430+00:00",
+      "amount_eth": "3.615e-05"
     },
     {
       "code": "UEA39EPD",
       "username": "Tralaylaa",
-      "amount_eth": "3.615e-05",
       "tx_hash": "81de9a6293e8dfc8393a170d440a7e6fa159ff2922a6b6c935f38addeefd2520",
-      "paid_at": "2026-12-15T08:58:54.572391+00:00"
+      "paid_at": "2026-12-15T08:58:54.572391+00:00",
+      "amount_eth": "3.615e-05"
     },
     {
       "code": "LXFZFNXP",
       "username": "mekdiwell",
-      "amount_eth": "3.615e-05",
       "tx_hash": "6a72ee17aa01d92f480cc772c7bd57dab7645a71114c059a1ff64ff8c0350ae4",
-      "paid_at": "2026-12-15T08:59:51.928769+00:00"
+      "paid_at": "2026-12-15T08:59:51.928769+00:00",
+      "amount_eth": "3.615e-05"
     },
     {
       "code": "WGKKNWJV",
       "username": "parves_60",
-      "amount_eth": "3.615e-05",
       "tx_hash": "5b59ad99f5bdd6cf340f6bd1dc7b5ac50faf76ff564945a88ea7da47a51a154b",
-      "paid_at": "2026-12-15T09:00:37.849999+00:00"
+      "paid_at": "2026-12-15T09:00:37.849999+00:00",
+      "amount_eth": "3.615e-05"
     },
     {
       "code": "5T3DPSGW",
       "username": "Megga67",
-      "amount_eth": "3.615e-05",
       "tx_hash": "d248aaae0b07d2b2a84a0b710e20af0882dcc2e0a61e37d3aab1fc0a35f09dcb",
-      "paid_at": "2026-12-15T09:01:51.822195+00:00"
+      "paid_at": "2026-12-15T09:01:51.822195+00:00",
+      "amount_eth": "3.615e-05"
     },
     {
       "code": "Y36R9QWF",
       "username": "Mirvan18",
-      "amount_eth": "3.615e-05",
       "tx_hash": "92f8ecb11b377c336139c0d7b2b3d48a4968bac277763fa545013758ddccdbe4",
-      "paid_at": "2026-12-15T09:02:34.236725+00:00"
+      "paid_at": "2026-12-15T09:02:34.236725+00:00",
+      "amount_eth": "3.615e-05"
     },
     {
       "code": "NKKHF97Z",
       "username": "Megga1256",
-      "amount_eth": "3.615e-05",
       "tx_hash": "8d2a58cc06157b4c13dd0c15cdad8d84ddcef6a788f20cf9b479ad96b3f00469",
-      "paid_at": "2026-12-15T09:08:07.698542+00:00"
+      "paid_at": "2026-12-15T09:08:07.698542+00:00",
+      "amount_eth": "3.615e-05"
     },
     {
       "code": "6GS6RMHF",
       "username": "Ega1237",
-      "amount_eth": "3.615e-05",
       "tx_hash": "553a2278da98baefd14d400dddc519f73bacb29af90bff19356707faffb2a7ce",
-      "paid_at": "2026-12-15T09:13:29.452914+00:00"
+      "paid_at": "2026-12-15T09:13:29.452914+00:00",
+      "amount_eth": "3.615e-05"
     }
   ]
 }
