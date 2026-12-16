@@ -9,8 +9,8 @@
 </head>
 <body>
 <div id="app">
-  <div id="demo-banner" class="hidden">Mode demo (bukan dari Telegram) — klaim fee &amp; cek tugas butuh buka lewat bot.</div>
-  <div id="maint-banner" class="hidden">🛠️ Bot @Laespabot sedang <b>maintenance</b> — klaim fee dan tukar kode dijeda dulu. Coba lagi nanti ya.</div>
+  <div id="demo-banner" class="hidden">Mode demo (bukan dari Telegram) — tukar kode butuh buka lewat bot.</div>
+  <div id="maint-banner" class="hidden">🛠️ Bot @Laespabot sedang <b>maintenance</b> — tukar kode dijeda dulu. Coba lagi nanti ya.</div>
 
   <!-- ============ CHANNEL / HOME ============ -->
   <section class="view active" id="view-channel">
@@ -106,15 +106,9 @@
     </div>
   </section>
 
-  <!-- ============ FEE ============ -->
+  <!-- ============ KODE ============ -->
   <section class="view" id="view-fee">
-    <div class="page-head"><div><h1>Fee Gratis</h1><div class="sub">FCFS, kuota terbatas</div></div></div>
-    <div class="card">
-      <div class="row">
-        <div class="stat"><span>SISA SLOT</span><b id="fee-slots">—</b><div class="slot-bar"><i id="fee-slot-bar" style="width:0%"></i></div></div>
-        <div class="stat" style="text-align:right"><span>PER ORANG</span><b id="fee-amount">—</b><span id="fee-chain"></span></div>
-      </div>
-    </div>
+    <div class="page-head"><div><h1>Tukar Kode</h1><div class="sub">Masukkan kode dari owner</div></div></div>
     <div class="section-label" style="margin-top:16px">KLAIM KODE</div>
     <div class="card">
       <p class="muted small" style="margin:0 0 8px">Punya kode dari owner? Masukkan kode + alamat wallet Solana kamu, jawab verifikasi manusia, lalu bot bayar otomatis. 1 kode = 1x pakai. <b>Semua user bisa tukar kode.</b> <b>1 akun Telegram cuma bisa 1 kode per hari.</b></p>
@@ -122,46 +116,18 @@
       <input class="wallet" id="code-wallet-input" placeholder="Alamat wallet Solana kamu" autocomplete="off" spellcheck="false" style="margin-top:8px">
       <button class="btn" id="btn-code-claim" style="margin-top:10px">Tukar Kode</button>
       <p class="muted small" id="code-msg" style="text-align:center;margin:8px 0 0"></p>
-    </div>
-
-    <div class="section-label" style="margin-top:16px">KLAIM KODE — LIVE</div>
-    <div id="code-claims-list"><p class="muted small" style="text-align:center">Belum ada kode yang ditukar.</p></div>
-
-    <div class="section-label">TUGAS — JOIN KEEMPAT CHAT INI</div>
-    <div id="fee-tasks">
-      <button class="item" data-chat="laespadetay"><span class="ic"><img class="chibi" src="https://upload-os-bbs.hoyolab.com/upload/2023/08/22/316769866/0b5742ffa147b75a989104054b041a47_4365620540071796006.gif" alt="Paimon"></span><span><span class="tt">Join channel</span><div class="ds">@laespadetay</div></span><span class="check">›</span></button>
-      <button class="item" data-chat="laespade"><span class="ic"><img class="chibi" src="https://media.tenor.com/YyOf8gaBiGUAAAAd/ety-qiqi.gif" alt="Qiqi"></span><span><span class="tt">Join grup</span><div class="ds">@laespade</div></span><span class="check">›</span></button>
-      <button class="item" data-chat="AIRDROINVINCIBLE"><span class="ic"><img class="chibi" src="https://upload-os-bbs.hoyolab.com/upload/2023/08/22/316769866/0b5742ffa147b75a989104054b041a47_4365620540071796006.gif" alt="Paimon"></span><span><span class="tt">Join channel</span><div class="ds">@AIRDROINVINCIBLE</div></span><span class="check">›</span></button>
-      <button class="item" data-chat="AIRDROPINVINCIBLEDISCUSSION"><span class="ic"><img class="chibi" src="https://media.tenor.com/YyOf8gaBiGUAAAAd/ety-qiqi.gif" alt="Qiqi"></span><span><span class="tt">Join grup</span><div class="ds">@AIRDROPINVINCIBLEDISCUSSION</div></span><span class="check">›</span></button>
-    </div>
-
-    <div id="fee-form">
-      <input class="wallet" id="wallet-input" placeholder="Alamat wallet Solana kamu" autocomplete="off" spellcheck="false">
       <div id="fee-verify" class="verify-box hidden">
         <p class="verify-title">🤖 Verifikasi manusia</p>
         <p id="verify-q" class="verify-q">Berapa 7 + 5?</p>
         <div id="verify-choices" class="verify-choices"></div>
         <p class="muted small" id="verify-msg" style="text-align:center;margin:6px 0 0"></p>
       </div>
-      <button class="btn" id="btn-claim">Klaim Fee Gratis</button>
-      <p class="muted small" style="text-align:center;margin-top:8px">1 akun • 1 wallet • FCFS • wajib join keempat chat di atas</p>
     </div>
 
-    <div id="fee-done" class="hidden">
-      <div class="card" style="text-align:center">
-        <div style="font-size:28px">✔️</div>
-        <b style="font-size:17px">Sudah masuk</b>
-        <p class="muted" id="fee-done-text" style="margin-top:6px"></p>
-        <p id="fee-proof" style="margin-top:8px"></p>
-      </div>
-    </div>
+    <div class="section-label" style="margin-top:16px">KLAIM KODE — LIVE</div>
+    <div id="code-claims-list"><p class="muted small" style="text-align:center">Belum ada kode yang ditukar.</p></div>
 
-    <button class="btn btn-ghost" id="btn-recheck" style="margin-top:4px">↻ Cek tugas lagi</button>
-    <div class="notice" style="margin-top:12px">⛽ Fee dibayar <b>otomatis 0.0009 SOL</b> oleh bot setelah verifikasi — bukti bayar (link Solscan) dikirim bot ke chat kamu.</div>
     <div class="notice warn">⚠️ Admin asli <b>tidak pernah</b> minta seed phrase / private key / OTP / deposit. Kalau ada yang minta itu, itu penipu.</div>
-
-    <div class="section-label" style="margin-top:16px">SUDAH KLAIM — LIVE</div>
-    <div id="fee-claims-list"><p class="muted small" style="text-align:center">Memuat…</p></div>
   </section>
 
   <!-- ============ PANDUAN ============ -->
@@ -211,11 +177,11 @@
 <nav id="bottomnav"><div class="inner">
   <button data-tab="channel" class="active"><span class="pill"><span class="ic"><img class="chibi" src="https://upload-os-bbs.hoyolab.com/upload/2023/08/22/316769866/0b5742ffa147b75a989104054b041a47_4365620540071796006.gif" alt="Paimon"></span>Channel</span></button>
   <button data-tab="market"><span class="pill"><span class="ic"><img class="chibi" src="https://media.tenor.com/Np5riVZp588AAAAd/furina.gif" alt="Furina"></span>Market</span></button>
-  <button data-tab="fee"><span class="pill"><span class="ic"><img class="chibi" src="https://media.tenor.com/Jm5UoO_U_ywAAAAd/flying-qiqi-qiqi.gif" alt="Qiqi"></span>Fee</span></button>
+  <button data-tab="fee"><span class="pill"><span class="ic"><img class="chibi" src="https://media.tenor.com/Jm5UoO_U_ywAAAAd/flying-qiqi-qiqi.gif" alt="Qiqi"></span>Kode</span></button>
   <button data-tab="panduan"><span class="pill"><span class="ic"><img class="chibi" src="https://media.tenor.com/c7qNufWfnC4AAAAd/nerd-nahida.gif" alt="Nahida"></span>Panduan</span></button>
   <button data-tab="bantuan"><span class="pill"><span class="ic"><img class="chibi" src="https://media.tenor.com/YyOf8gaBiGUAAAAd/ety-qiqi.gif" alt="Qiqi"></span>Bantuan</span></button>
 </div></nav>
 
-<script src="app.js?v=27"></script>
+<script src="app.js?v=28"></script>
 </body>
 </html>

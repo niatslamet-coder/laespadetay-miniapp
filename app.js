@@ -1,4 +1,4 @@
-/* Mini App laespadetay — logika tab, market live, fee, panduan. */
+/* Mini App laespadetay — logika tab, market live, tukar kode, panduan. */
 (function () {
   "use strict";
   var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
@@ -7,7 +7,7 @@
   if (tg) { try { tg.ready(); tg.expand(); } catch (e) {} }
 
   var $ = function (id) { return document.getElementById(id); };
-  var config = null, marketData = null, guidesData = null, feeCheck = null;
+  var config = null, marketData = null, guidesData = null;
   var marketTab = "top";
   var OWNER_ID = 8434427034; // ID Telegram owner — hanya untuk menyembunyikan tombol di UI; bot yang memvalidasi
   var giveawaysData = [], giveawayFilter = "live";
@@ -104,8 +104,6 @@
     $("c-telegram").onclick = function () { window.open("https://t.me/" + cfg.admin_username, "_blank"); };
     $("c-channel").onclick = function () { window.open("https://t.me/" + cfg.channel_username, "_blank"); };
     $("c-group").onclick = function () { window.open("https://t.me/" + cfg.group_username, "_blank"); };
-    renderFeeConfig(cfg);
-    renderFeeTasks(cfg.required_chats || []);
     // Mode maintenance: banner tampil di SEMUA tab (banner ada di atas #app).
     if (cfg.maintenance) { $("maint-banner").classList.remove("hidden"); }
     else { $("maint-banner").classList.add("hidden"); }
@@ -227,104 +225,12 @@
     $("coins-body").innerHTML = '<tr><td colspan="4" class="muted">API market tidak bisa dihubungi saat ini.</td></tr>';
   }
 
-  /* ---------- fee ---------- */
-  function renderFeeConfig(cfg) {
-    var f = cfg.fee || {};
-    var total = f.total_slots || 20, used = f.used_slots || 0;
-    $("fee-slots").textContent = (total - used) + "/" + total;
-    $("fee-slot-bar").style.width = total ? Math.round(used / total * 100) + "%" : "0%";
-    $("fee-amount").textContent = (f.amount_sol || f.amount_bnb || "0.0009") + " SOL";
-    $("fee-chain").textContent = (f.chain || "Solana") + " • 1 akun • 1 wallet • FCFS";
-    if (!f.enabled) $("btn-claim").disabled = true;
-  }
-  function renderFeeTasks(chats) {
-    var box = $("fee-tasks");
-    box.innerHTML = "";
-    (chats.length ? chats : [
-      { username: "laespadetay", label: "Join channel", kind: "channel" },
-      { username: "laespade", label: "Join grup", kind: "group" },
-      { username: "AIRDROINVINCIBLE", label: "Join channel", kind: "channel" },
-      { username: "AIRDROPINVINCIBLEDISCUSSION", label: "Join grup", kind: "group" }
-    ]).forEach(function (c, i) {
-      var b = document.createElement("button");
-      b.className = "item"; b.id = "fee-task-" + i;
-      var opened = false;
-      try { opened = !!localStorage.getItem("laespa_joined_" + c.username); } catch (e) {}
-      b.innerHTML = '<span class="ic"><img class="chibi" src="' + (c.kind === "channel" ? "https://upload-os-bbs.hoyolab.com/upload/2023/08/22/316769866/0b5742ffa147b75a989104054b041a47_4365620540071796006.gif" : "https://media.tenor.com/YyOf8gaBiGUAAAAd/ety-qiqi.gif") + '" alt=""></span><span><span class="tt">' +
-        c.label + "</span><div class='ds'>@" + c.username + "</div></span>" +
-        '<span class="check' + (opened ? " done" : "") + '" data-role="mark">' + (opened ? "✓" : "›") + "</span>";
-      if (opened) b.style.opacity = "0.75";
-      b.addEventListener("click", function () {
-        window.open("https://t.me/" + c.username, "_blank");
-        try { localStorage.setItem("laespa_joined_" + c.username, "1"); } catch (e) {}
-        var mark = b.querySelector("[data-role=mark]");
-        if (mark) { mark.textContent = "✓"; mark.classList.add("done"); }
-        b.style.opacity = "0.75";
-      });
-      box.appendChild(b);
-    });
-  }
-  function markTasks(check) {
-    if (!check || !check.chats) return;
-    check.chats.forEach(function (c, i) {
-      var el = $("fee-task-" + i);
-      if (!el) return;
-      var mark = el.querySelector("[data-role=mark]");
-      if (mark) {
-        mark.textContent = c.joined ? "✓" : (c.checkable ? "›" : "?");
-        mark.classList.toggle("done", !!c.joined);
-        mark.style.color = "";
-      }
-      // Cek server adalah sumber kebenaran: kalau server bilang belum join, hapus centang lokal.
-      if (!c.joined && c.checkable) { try { localStorage.removeItem("laespa_joined_" + c.username); } catch (e) {} }
-      el.style.opacity = c.joined ? "0.75" : "1";
-    });
-    return check.all_joined;
-  }
-  function checkTasks(silent) {
-    return postJSON("/api/fee/check", authBody()).then(function (res) {
-      feeCheck = res;
-      if (res && res.ok) {
-        var all = markTasks(res);
-        if (!silent) {
-          if (all) alert("✅ Semua tugas selesai — kamu bisa klaim!");
-          else {
-            var missing = res.chats.filter(function (c) { return !c.joined; })
-              .map(function (c) { return "@" + c.username; }).join(", ");
-            alert("Belum semua selesai. Yang belum: " + missing +
-              (res.chats.some(function (c) { return !c.checkable; }) ?
-                "\n\nCatatan: bot belum bisa mengecek sebagian chat (bot harus jadi admin/anggota di chat itu). Join dulu, lalu coba lagi." : ""));
-          }
-        }
-        return res;
-      }
-      if (!silent) alert("Gagal cek tugas: " + (res && res.message ? res.message : "coba lagi."));
-      return null;
-    }).catch(function () {
-      if (!silent) alert("Gagal menghubungi server — coba lagi.");
-      return null;
-    });
-  }
   // Explorer tx: hash 64 hex (era BSC/Base) -> BscScan/BaseScan; sisanya
   // (signature base58 Solana) -> Solscan. Dipakai daftar klaim lama + baru.
   function explorerTx(h) {
     if (/^[0-9a-fA-F]{64}$/.test(h)) return { url: "https://bscscan.com/tx/" + h, label: "BscScan ↗" };
     return { url: "https://solscan.io/tx/" + h, label: "Solscan ↗" };
   }
-  function showClaimDone(claim) {
-    $("fee-form").classList.add("hidden");
-    $("fee-done").classList.remove("hidden");
-    var txt = "Slot " + claim.slot + " • " + (config.fee.amount_sol || config.fee.amount_bnb || "0.0009") + " SOL ke <code class='addr'>" + claim.wallet + "</code>";
-    $("fee-done-text").innerHTML = txt;
-    var proof = $("fee-proof");
-    if (claim.tx_hash) {
-      var ex = explorerTx(claim.tx_hash);
-      proof.innerHTML = '<a href="' + ex.url + '" target="_blank">Lihat bukti di ' + ex.label + ' ›</a>';
-    } else if (claim.wallet) {
-      proof.innerHTML = '<a href="https://solscan.io/account/' + claim.wallet + '" target="_blank">Cek alamat di Solscan ›</a><br><span class="muted small">Bukti transfer muncul di sini setelah owner membayar.</span>';
-    } else proof.innerHTML = "";
-  }
-  $("btn-recheck").addEventListener("click", function () { checkTasks(false); });
   /* ---------- verifikasi manusia (captcha hitung) ---------- */
   var captchaPassed = false, captchaQ = "", captchaA = 0, pendingWallet = "", pendingAction = null;
   function newCaptcha() {
@@ -344,7 +250,6 @@
           captchaPassed = true;
           $("fee-verify").classList.add("hidden");
           if (pendingAction && pendingAction.type === "code") doCodeClaim(pendingAction.code, pendingWallet);
-          else doClaim(pendingWallet);
           pendingAction = null;
         } else {
           $("verify-msg").textContent = "Salah, coba soal baru.";
@@ -357,47 +262,9 @@
   // Validasi alamat Solana (base58, 32-44 karakter). Alamat EVM (0x...)
   // tidak berlaku di Solana.
   function isSolAddress(w) { return /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(w || ""); }
-  function openFeeLink(url) {
-    window.open(url, "_blank");
-    captchaPassed = false;
-    alert("Lanjutkan di chat @" + (config.bot_username || "Laespabot") +
-      " — bot akan verifikasi tugasmu lalu bayar otomatis 0.0009 SOL.");
-  }
-  function doClaim(wallet) {
-    // Klaim jalan lewat CHAT BOT (deep link). Sebelum buka link, coba
-    // /api/fee/prepare dulu supaya server bisa mencatat IP anti-sybil
-    // (16 Des 2026): kalau IP ini sudah dipakai klaim hari ini oleh akun
-    // lain, server menolak dan link tidak dibuka. Server VM biasanya tidak
-    // terjangkau dari HP — kalau prepare gagal, langsung buka deep link
-    // seperti biasa (bot tetap verifikasi captcha + join + wallet).
-    // Captcha dikode ringkas 2 digit ("75" = 7+5) supaya deep link muat
-    // dalam batas 64 karakter Telegram (alamat Solana 44 karakter).
-    var param = "claim_" + wallet + "_" + captchaQ.replace("+", "") + "_" + captchaA;
-    var url = "https://t.me/" + (config.bot_username || "Laespabot") + "?start=" + param;
-    postJSON("/api/fee/prepare", authBody({ wallet: wallet, captcha: { q: captchaQ, a: captchaA } })).then(function (res) {
-      if (res && res.ok && res.deep_link) { openFeeLink(res.deep_link); return; }
-      if (res && res.error === "ip_duplicate") { alert(res.message || "IP ini sudah dipakai klaim hari ini oleh akun lain."); captchaPassed = false; return; }
-      openFeeLink(url);
-    }).catch(function () { openFeeLink(url); });
-  }
-  $("btn-claim").addEventListener("click", function () {
-    var wallet = ($("wallet-input").value || "").trim();
-    if (!isSolAddress(wallet)) {
-      alert("Alamat wallet tidak valid.\nPakai alamat Solana (base58, 32-44 karakter).");
-      return;
-    }
-    pendingWallet = wallet;
-    pendingAction = { type: "fee" };
-    if (!captchaPassed) {
-      $("fee-verify").classList.remove("hidden");
-      newCaptcha();
-      return;
-    }
-    doClaim(wallet);
-  });
   /* ---------- tukar kode (verifikasi manusia yang sama) ---------- */
   function doCodeClaim(code, wallet) {
-    // Sama seperti klaim fee: coba /api/code/prepare dulu (catat IP
+    // Coba /api/code/prepare dulu (catat IP
     // anti-sybil + validasi kode); kalau server tidak terjangkau, buka
     // deep link langsung — bot verifikasi ulang kode + captcha + wallet
     // dipakai ulang sebelum bayar.
@@ -454,16 +321,10 @@
     }
     doCodeClaim(code, wallet);
   }
-  function loadFeeCount() {
-    // Sisa slot + daftar klaim dibaca dari fee-status.json PUBLIK di Pages
-    // (bukan /api/*), karena server VM tidak bisa dijangkau dari HP. File
-    // ini diperbarui bot setiap ada klaim berhasil, jadi angkanya ikut
-    // berkurang dan daftarnya ikut bertambah.
+  function loadCodeClaims() {
+    // Daftar klaim kode dibaca dari fee-status.json PUBLIK di Pages
+    // (bukan /api/*), karena server VM tidak bisa dijangkau dari HP.
     fetch("fee-status.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (s) {
-      var total = s.total_slots || 10, used = s.used_slots || 0;
-      $("fee-slots").textContent = (total - used) + "/" + total;
-      $("fee-slot-bar").style.width = total ? Math.round(used / total * 100) + "%" : "0%";
-      renderFeeClaims(s.claims || []);
       renderCodeClaims(s.code_claims || []);
     }).catch(function () {});
   }
@@ -500,24 +361,6 @@
     });
     box.innerHTML = html;
   }
-  function renderFeeClaims(claims) {
-    var box = $("fee-claims-list");
-    if (!box) return;
-    if (!claims.length) { box.innerHTML = '<p class="muted small" style="text-align:center">Belum ada yang klaim.</p>'; return; }
-    var html = "";
-    claims.slice().reverse().forEach(function (c) {
-      var u = String(c.username || "?").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-      var h = c.tx_hash || "";
-      var short = h ? h.slice(0, 6) + "…" + h.slice(-5) : "";
-      var ex = h ? explorerTx(h) : null;
-      html += '<div class="claim-row"><span class="claim-slot">#' + c.slot + '</span>' +
-        '<div class="claim-main"><span class="claim-user">@' + u + '</span>' +
-        (h ? '<button class="claim-hash" data-tx="' + h + '" title="Ketuk untuk salin tx hash">' + short + ' 📋</button>' : "") +
-        '</div>' +
-        (ex ? '<a class="claim-tx" href="' + ex.url + '" target="_blank" rel="noopener">' + ex.label + '</a>' : "") + '</div>';
-    });
-    box.innerHTML = html;
-  }
   // Ketuk tx hash di daftar klaim = salin hash lengkap (fallback textarea,
   // karena clipboard API tidak selalu ada di WebView Telegram).
   document.addEventListener("click", function (e) {
@@ -535,16 +378,6 @@
     document.body.appendChild(ta); ta.select();
     try { document.execCommand("copy"); } catch (e) {}
     document.body.removeChild(ta);
-  }
-  function loadFeeStatus() {
-    if (!tgUser && !initData) return;
-    postJSON("/api/fee/status", authBody()).then(function (s) {
-      var mine = (s.claims || []).filter(function (c) { return c.status === "pending" || c.status === "paid"; })[0];
-      if (mine) {
-        showClaimDone(mine);
-        if (mine.wallet) $("wallet-input").value = mine.wallet;
-      }
-    }).catch(function () {});
   }
 
   /* ---------- panduan ---------- */
@@ -871,7 +704,7 @@
           { username: "AIRDROINVINCIBLE", label: "Join channel", kind: "channel" },
           { username: "AIRDROPINVINCIBLEDISCUSSION", label: "Join grup", kind: "group" }
         ],
-        fee: { enabled: true, total_slots: 10, used_slots: 0, amount_sol: "0.0009", chain: "Solana" }
+        fee: { enabled: false, total_slots: 0, used_slots: 0, amount_sol: "0.0025", chain: "Solana" }
       });
     });
   }
@@ -886,12 +719,10 @@
           .then(function (g) { guidesData = g; renderGuides(""); })
           .catch(function () { renderGuides(""); });
       });
-    loadFeeStatus();
-    loadFeeCount();
-    setInterval(loadFeeCount, 30000); // daftar klaim live, refresh 30 detik
+    loadCodeClaims();
+    setInterval(loadCodeClaims, 30000); // daftar klaim live, refresh 30 detik
     loadUserStats();
     setInterval(loadUserStats, 300000); // pengguna bulanan, refresh 5 menit
-    checkTasks(true);
   });
   var params = new URLSearchParams(window.location.search);
   var tab = params.get("tab");
