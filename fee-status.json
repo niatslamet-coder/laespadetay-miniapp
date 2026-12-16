@@ -1,7 +1,9 @@
 {
   "total_slots": 0,
   "used_slots": 0,
-  "updated_at": "2026-12-16T02:12:51.025632+00:00",
+  "closed": true,
+  "closed_note": "Klaim fee ditutup 16 Des 2026 — tukar kode saja.",
+  "updated_at": "2026-12-16T02:29:28.793985+00:00",
   "claims": [
     {
       "slot": 1,
@@ -64,6 +66,78 @@
       "paid_at": "2026-12-12T14:46:50.893695+00:00"
     },
     {
+      "slot": 11,
+      "username": "GothLeaf",
+      "tx_hash": "5YN6UkJpsdFEDXMBw1hmv1TjM8CE29Lh3AC4iQvsRFa6TjN92pHfj3hw98MfTWYdePZcpFJjLExHQRFuvXiyx2U7",
+      "paid_at": "2026-12-16T01:49:40+00:00"
+    },
+    {
+      "slot": 11,
+      "username": "GothLeaf",
+      "tx_hash": "447yt2FPm4px52wvp3BaJgka7d1RvpAKpeiu1xHLTB4TFhT3LUW5UXCJj2NZ6M7zCnLUzQD2NSiWrFgpipAyYpvo",
+      "paid_at": "2026-12-16T01:51:05+00:00"
+    },
+    {
+      "slot": 11,
+      "username": "GothLeaf",
+      "tx_hash": "3FFxLy8r34wDoka7fn561fyH8fJcotAqmTV3NK18yzmRCN1RNeQPKsWVAibnD73tAayvq5ASotWnZe8A9iwx1FCf",
+      "paid_at": "2026-12-16T01:52:33+00:00"
+    },
+    {
+      "slot": 11,
+      "username": "Kecaps3",
+      "tx_hash": "3DWS3HMDi2hpSHJ6sCq6MBk7YiCD9PJJzajvz2WK7FqU5RbTn39LAKMUbgh5Z5VzDqUfVop7RFQJxe5Ysws1EE2x",
+      "paid_at": "2026-12-16T01:53:46+00:00"
+    },
+    {
+      "slot": 11,
+      "username": "Kecaps3",
+      "tx_hash": "4uuWLRGNavnJ8KV7fVeDTxvUZMcvLx6TRt6HqHM3Fyb9vPLcmHnSH4yqhBEcYpJvSXNysRvKVE3mvpLuM5wmXh7",
+      "paid_at": "2026-12-16T01:55:02+00:00"
+    },
+    {
+      "slot": 12,
+      "username": "Kecaps3",
+      "tx_hash": "4niS3eeRxFJfXhfN7iKoMZkGZnQsRZ3KqbZfcezmz8RABdDbM5xfJ6BYAys5yJUmWMdj8TEmYw42Li35e8KsPwnn",
+      "paid_at": "2026-12-16T01:56:46+00:00"
+    },
+    {
+      "slot": 12,
+      "username": "Vinaz_liana",
+      "tx_hash": "LwEMcQ42VaDUCCMcohETo9aFWjA45PHGsewpdFiRKSLh2dxCiiynD4nxhTAd3kXgrqrqVdxtDNWQ1AhCWuZYe4H",
+      "paid_at": "2026-12-16T01:58:05+00:00"
+    },
+    {
+      "slot": 12,
+      "username": "Vinaz_liana",
+      "tx_hash": "453fbDVEsVrJtdqSY61L1CuiBryby4Ynxa7yY6LgBByqmwUWC5giUzMzQGbCkctE5Zjnw36pWJyVPFRrF3dDFVrK",
+      "paid_at": "2026-12-16T01:59:19+00:00"
+    },
+    {
+      "slot": 12,
+      "username": "Rizzz250115",
+      "tx_hash": "3tPxpfqjPTAQ6vNn7bqtYBx8Vg4qaHqq3wYPKiCQRnFCfFcjuDLS3nWF3wfLEtHfx1hrV5iQ87zkMmhhJk6Xezm4",
+      "paid_at": "2026-12-16T02:00:32+00:00"
+    },
+    {
+      "slot": 12,
+      "username": "Rizzz250115",
+      "tx_hash": "5ZR2KSLaebkY11suqL5sKsUs5yxjAXki9AqankRSKPXkvdKxeVrnWqvwtk3bX12CfuePiNqnvYoyWs1FmwUXdsU6",
+      "paid_at": "2026-12-16T02:01:48+00:00"
+    },
+    {
+      "slot": 12,
+      "username": "Vinaz_liana",
+      "tx_hash": "Ns5egCCM6pRrMbovtyfwcGhzFjm2ymQisaz8Sh53nFbGjvBZJaSszsjfBVZnZGDVG21PgssrkwQhcewXiiqmQqs",
+      "paid_at": "2026-12-16T02:03:09+00:00"
+    },
+    {
+      "slot": 12,
+      "username": "Rizzz250115",
+      "tx_hash": "66nRZr1vLmL7rajPRVuqzp8XgJUaoEJMVNDn3s3q59JyCSPL9mtncd4bZAn4P4aQXtWuymtHDiU7bamNsYhysCGD",
+      "paid_at": "2026-12-16T02:04:34+00:00"
+    },
+    {
       "slot": 13,
       "username": "Vinaz_liana",
       "tx_hash": "5FTTNMNGCYyRRCuuUBzcbgRMPPnpB2XTbzwmcvcghBJ6jX4xfjEX9vpGenQgoyeT38tYQTAC3rMxVVSdDrqdUppC",
@@ -74,6 +148,12 @@
       "username": "Chrysanthemum54",
       "tx_hash": "2AyCC42G32A5k6TDtWrNSQFX4rnEoDxdRYVJ7QyHW5dfzDfZJByY4YvaAXznPKuSkNs298mFUCo6nXX7KE1we51D",
       "paid_at": "2026-12-16T02:12:48.027476+00:00"
+    },
+    {
+      "slot": 15,
+      "username": "Kecaps3",
+      "tx_hash": "5UHY7B3rrP6Zz3a8q4xcvJ8FQdBAvtpCGHRPJWri8hX6Kenp7digueE7e6V4WukrXoMeWE6T5ZcEMLmTMMqTXWjR",
+      "paid_at": "2026-12-16T02:12:57+00:00"
     }
   ],
   "code_claims": [
@@ -398,8 +478,13 @@
       "tx_hash": "553a2278da98baefd14d400dddc519f73bacb29af90bff19356707faffb2a7ce",
       "paid_at": "2026-12-15T09:13:29.452914+00:00",
       "amount_eth": "3.615e-05"
+    },
+    {
+      "code": "GBBUTMXE",
+      "username": "laespadeta",
+      "tx_hash": "3r6NLnmGK6Er56vCJjFu6FGnraeuEnvL21U75Ew5h6Jsn3S7q49wya5ZbkTXsC3PbNwhBq5TZYpahLdcfV6cqvDJ",
+      "paid_at": "2026-12-16T02:29:25.199468+00:00",
+      "amount_sol": "0.002"
     }
-  ],
-  "closed": true,
-  "closed_note": "Klaim fee ditutup 16 Des 2026 — tukar kode saja."
+  ]
 }
