@@ -3,7 +3,7 @@
   "used_slots": 0,
   "closed": true,
   "closed_note": "Klaim fee ditutup 16 Des 2026 — tukar kode saja.",
-  "updated_at": "2026-12-16T03:31:33.190737+00:00",
+  "updated_at": "2026-12-16T03:47:18.525715+00:00",
   "claims": [
     {
       "slot": 1,
@@ -498,6 +498,48 @@
       "username": "dkxyz",
       "tx_hash": "3RQXWfQYBcZkA9zSeKoKH2R7GydymbwGHASH1aH23tEis2J766RF8sYiTfv5mKfNBqCyRkrCuz7MU9qvgfftaSLX",
       "paid_at": "2026-12-16T03:31:30.295821+00:00",
+      "amount_sol": "0.0009"
+    },
+    {
+      "code": "AD8Y5RVN",
+      "username": "lzeeeee",
+      "tx_hash": "5yQDFdYa78ZDQt5B3KEWQ7FDe2fC3LMQuB1CfUgdBJet3SiPKwfCcjp5dh1xbLiJmNdPVG4YT1DMQEVrtNK2givK",
+      "paid_at": "2026-12-16T03:33:41.998314+00:00",
+      "amount_sol": "0.0009"
+    },
+    {
+      "code": "GQ7AQKBS",
+      "username": "GothLeaf",
+      "tx_hash": "2LFLPCTBFeNCyTSHsJgNJjvh31RiENXLrVjHfFPjzaMUWQgzGeb8AeueXxtLJ4T6iBZGdw1NbLUrEqCeQh4wY2dk",
+      "paid_at": "2026-12-16T03:36:20.700747+00:00",
+      "amount_sol": "0.0009"
+    },
+    {
+      "code": "X6S2EVAQ",
+      "username": "takemeup0",
+      "tx_hash": "5RihwsNVVhuQ2Nz8Ka8YbcXA71tNP25oct9t4hBz6jbc8B9TtAE3E5Be5b31pCJkCAU4LSMPaj6FdU3imBBuzoxj",
+      "paid_at": "2026-12-16T03:39:22.347498+00:00",
+      "amount_sol": "0.0009"
+    },
+    {
+      "code": "2P592RM5",
+      "username": "JLeiKo",
+      "tx_hash": "32cPjqHWpz8ZK7wAas72Z4uJSmK5ZswK1Rvm4CLs144N2nQFGFMzrzADYFt9w2sxyqyfjk6z78aznDUKiMGVsQ71",
+      "paid_at": "2026-12-16T03:41:38.947071+00:00",
+      "amount_sol": "0.0009"
+    },
+    {
+      "code": "35T6FYBF",
+      "username": "zulongek",
+      "tx_hash": "5cqCEdgUzcKBLLwXmraT5Xc561mcqhnUxB3kg4jX98XStPWJd6REeN2Cf32zS7xV8SEjvQY6HjRzvAGLrCnEwciz",
+      "paid_at": "2026-12-16T03:44:23.078088+00:00",
+      "amount_sol": "0.0009"
+    },
+    {
+      "code": "K5PTRZFU",
+      "username": "wdiks",
+      "tx_hash": "55jaSX2nntvq6AZrRinTrjyVHpx9QeYfMo5kaRQ9ktDRKLHtaTUfwufy7rpUSSH83ajbBEzKoonCxwm8rA8aFQsR",
+      "paid_at": "2026-12-16T03:47:15.550171+00:00",
       "amount_sol": "0.0009"
     }
   ]
