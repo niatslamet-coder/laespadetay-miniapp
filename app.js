@@ -402,46 +402,6 @@
     var msg = $("code-msg"); if (msg) msg.textContent = "";
   });
 
-  /* ---------- dapatkan kode: selesai 5 tugas -> Claim Kode -> bot DM kodenya ---------- */
-  // Status klaim disimpan lokal per hari (UTC — sama dengan aturan 1 kode/hari di bot).
-  // API bot tidak terjangkau dari HP, jadi tidak bisa tanya server: setelah ketuk
-  // Claim Kode, tombol berubah jadi "Sudah di Claim" sampai ganti hari.
-  var CLAIM_DATE_KEY = "laes_claimed_code_date";
-  function claimTodayStr() { return new Date().toISOString().slice(0, 10); }
-  function renderGetCodeState() {
-    var b = $("btn-get-code"), m = $("get-code-msg");
-    if (!b) return;
-    var claimed = false;
-    try { claimed = localStorage.getItem(CLAIM_DATE_KEY) === claimTodayStr(); } catch (e) {}
-    if (claimed) {
-      b.textContent = "[ \u2713 Sudah di Claim ]";
-      b.disabled = true;
-      if (m) {
-        m.innerHTML = "Kode sudah dikirim ke chat Telegram kamu. <a href='#' id='getcode-retry'>Belum terima kode? Coba lagi</a>";
-        var rl = document.getElementById("getcode-retry");
-        if (rl) rl.addEventListener("click", function (e) {
-          e.preventDefault();
-          try { localStorage.removeItem(CLAIM_DATE_KEY); } catch (err) {}
-          renderGetCodeState();
-        });
-      }
-    } else {
-      b.textContent = "[ Claim Kode ]";
-      b.disabled = false;
-      if (m) m.textContent = "";
-    }
-  }
-  renderGetCodeState();
-  var btnGetCode = $("btn-get-code");
-  if (btnGetCode) btnGetCode.addEventListener("click", function () {
-    var m = $("get-code-msg");
-    if (m) m.textContent = "Membuka chat bot\u2026";
-    try { localStorage.setItem(CLAIM_DATE_KEY, claimTodayStr()); } catch (e) {}
-    renderGetCodeState();
-    var url = "https://t.me/" + (config.bot_username || "Laespabot") + "?start=getcode";
-    if (tg && tg.openTelegramLink) { try { tg.openTelegramLink(url); return; } catch (e) {} }
-    window.open(url, "_blank");
-  });
   /* ---------- TonConnect: hubungkan wallet TON, alamat terisi otomatis ---------- */
   var tonConnectUI = null;
   function tonFriendly(addr) {
