@@ -3,7 +3,7 @@
   "used_slots": 0,
   "closed": true,
   "closed_note": "Klaim fee ditutup 16 Des 2026 — tukar kode saja.",
-  "updated_at": "2026-12-19T10:00:48.464843+00:00",
+  "updated_at": "2026-12-19T15:41:22.938289+00:00",
   "claims": [
     {
       "slot": 1,
@@ -967,6 +967,13 @@
       "username": "Dindaaaaapo",
       "tx_hash": "3SwMMjbcMdy74aei9q91iTZSAoDaHvjWvAb71jF2RqXzgUucm2225HHGKpw3eyrNFkhht5BhvQmDCvzGGeP54SUv",
       "paid_at": "2026-12-19T10:00:45.423444+00:00",
+      "amount_sol": "0.0025"
+    },
+    {
+      "code": "DCXR99EU",
+      "username": "WiiNotHere",
+      "tx_hash": "2xqezQzQd1axTEQuNJMcVy71GSXvH89APpSbEYQNcJdYnxF9ySboeqtQc4R7GR51Tv63ZNNgy6LpyySQwugpPeYC",
+      "paid_at": "2026-12-19T15:41:19.623089+00:00",
       "amount_sol": "0.0025"
     }
   ]
