@@ -118,13 +118,15 @@
     checkCodeTasks();
   }
 
-  /* ---------- tugas join syarat tukar kode (5 chat, 16 Des 2026) ---------- */
+  /* ---------- tugas join syarat tukar kode (7 chat, 16 Des 2026, +meong 19 Des 2026) ---------- */
   var CODE_TASKS_FALLBACK = [
     { username: "laespadetay", label: "Join channel", kind: "channel" },
     { username: "laespade", label: "Join grup", kind: "group" },
     { username: "AIRDROINVINCIBLE", label: "Join channel", kind: "channel" },
     { username: "AIRDROPINVINCIBLEDISCUSSION", label: "Join grup", kind: "group" },
-    { username: "laespayout", label: "Join channel payout", kind: "channel" }
+    { username: "laespayout", label: "Join channel payout", kind: "channel" },
+    { username: "meongAIRDROP", label: "Join channel", kind: "channel" },
+    { username: "meongdiskus", label: "Join grup", kind: "group" }
   ];
   var codeTasksState = {};
   function codeTasks() {
@@ -837,7 +839,9 @@
           { username: "laespade", label: "Join grup", kind: "group" },
           { username: "AIRDROINVINCIBLE", label: "Join channel", kind: "channel" },
           { username: "AIRDROPINVINCIBLEDISCUSSION", label: "Join grup", kind: "group" },
-          { username: "laespayout", label: "Join channel payout", kind: "channel" }
+          { username: "laespayout", label: "Join channel payout", kind: "channel" },
+          { username: "meongAIRDROP", label: "Join channel", kind: "channel" },
+          { username: "meongdiskus", label: "Join grup", kind: "group" }
         ],
         fee: { enabled: false, total_slots: 0, used_slots: 0, amount_sol: "0.0025", chain: "Solana" }
       });
