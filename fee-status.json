@@ -3,7 +3,7 @@
   "used_slots": 0,
   "closed": true,
   "closed_note": "Klaim fee ditutup 16 Des 2026 — tukar kode saja.",
-  "updated_at": "2026-12-19T09:55:26.066584+00:00",
+  "updated_at": "2026-12-19T10:00:48.464843+00:00",
   "claims": [
     {
       "slot": 1,
@@ -904,6 +904,69 @@
       "username": "Shluee69",
       "tx_hash": "4VTdUPs6nZDAH3uey2N2SphqMWNpSdojcK6GTrBfFKdJtJw4F5oqRx9pDAwWfq6i8RsxE9idD1FukPiF112tyMtR",
       "paid_at": "2026-12-19T09:55:23.239670+00:00",
+      "amount_sol": "0.0025"
+    },
+    {
+      "code": "5YC93QC9",
+      "username": "uptoplace",
+      "tx_hash": "5vmXvBQew8sb7MosCUvT6hTeJGZ4gXfjfFam8myC6oWt48HG4Fkt3Ee1zW4Yp3V3ksaQRoPvJDd6w8qn48pPyZD9",
+      "paid_at": "2026-12-19T09:58:25.072314+00:00",
+      "amount_sol": "0.0025"
+    },
+    {
+      "code": "EQCAFSJ2",
+      "username": "mbahgan2",
+      "tx_hash": "m5TXbwnTSipt25MwU22kJysS7qNAxtmZqQxSwXtyFuR4ZS5h5NAndNyS7w2jebHv5Q5napHHYAWEsrrJHihxYa1",
+      "paid_at": "2026-12-19T09:58:53.461716+00:00",
+      "amount_sol": "0.0025"
+    },
+    {
+      "code": "44R5W375",
+      "username": "instantreceived",
+      "tx_hash": "2N32wy5sCWWCooBoPdf5xGfT6Juq5WMj5GF6fBv9TzVX2LdF9Wd2T6H9rM4SN3LzAKwsXW724xr7aD7LvG9ApWX5",
+      "paid_at": "2026-12-19T09:58:57.450223+00:00",
+      "amount_sol": "0.0025"
+    },
+    {
+      "code": "6WWBMZFK",
+      "username": "Indoaxsport",
+      "tx_hash": "3QpPxHNpgkqP9HVnGiYi5QhdPGHWBfpfwcKXRWg5wtKVRZ9XkfdYMfaQ9rSGpGnWNuwvg2JFFYgAhUgTjsn3wxr9",
+      "paid_at": "2026-12-19T09:59:19.644966+00:00",
+      "amount_sol": "0.0025"
+    },
+    {
+      "code": "LYFCBP2E",
+      "username": "NoahAlphonso01",
+      "tx_hash": "dvH2T8iwryB3MtXKaXtBq2aaXjbjswi38jzL9JbVa79Jg9mR65acWWurXqiZMfx6LF4jkQYRFy6sqx6kcA9udVd",
+      "paid_at": "2026-12-19T09:59:32.177578+00:00",
+      "amount_sol": "0.0025"
+    },
+    {
+      "code": "N4PYAZRF",
+      "username": "nir_mana81",
+      "tx_hash": "3QAqf82kshjarYd75LmmAkgR2YPJAiKtejHq7YaT36YUQvSVUuvdECFXysLMeGM6czWUhamd7fk2sJoKpiGCeuqz",
+      "paid_at": "2026-12-19T09:59:35.530685+00:00",
+      "amount_sol": "0.0025"
+    },
+    {
+      "code": "S95UEWQD",
+      "username": "Tikipidiaa",
+      "tx_hash": "3PXasvbcL4iN6f1uRTTpK8rHhQPVpMNb7vnNWtEfetJg42oDxMJKHKzqVRLjhaU5vXb4uzU8Qdxe5rnvhNDCZcHB",
+      "paid_at": "2026-12-19T10:00:01.880653+00:00",
+      "amount_sol": "0.0025"
+    },
+    {
+      "code": "XZUBP963",
+      "username": "Leonasko",
+      "tx_hash": "4kaYakyrqhMALo7es9QFT9q1y3gbQjrkHJmkxaBq1i6hfJ9u84gYkYHmi9BRuW3Ebpsn5TD35Yj3k5fFDLLPPfdR",
+      "paid_at": "2026-12-19T10:00:41.903994+00:00",
+      "amount_sol": "0.0025"
+    },
+    {
+      "code": "AMZ5K9Q5",
+      "username": "Dindaaaaapo",
+      "tx_hash": "3SwMMjbcMdy74aei9q91iTZSAoDaHvjWvAb71jF2RqXzgUucm2225HHGKpw3eyrNFkhht5BhvQmDCvzGGeP54SUv",
+      "paid_at": "2026-12-19T10:00:45.423444+00:00",
       "amount_sol": "0.0025"
     }
   ]
