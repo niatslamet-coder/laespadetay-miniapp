@@ -864,7 +864,7 @@
       : "Buka lewat bot Telegram untuk melihat link referral kamu.";
     $("sub-body").innerHTML =
       "<div class='card'><h3>LINK REFERRAL KAMU</h3><code class='addr'>" + link + "</code>" +
-      "<p class='muted' style='margin-top:10px'>Bagikan link ini. Tiap teman yang gabung lewat link kamu = <b>+10 poin</b> dan masuk leaderboard Teraktif. Tiap referral juga = <b>1 Box Ref</b> (buka 0,05 TON, isi 0,15 GRAM, maks 5x/akun).</p>" +
+      "<p class='muted' style='margin-top:10px'>Bagikan link ini. Tiap teman yang gabung lewat link kamu = <b>+10 poin</b> dan masuk leaderboard Teraktif. Tiap referral juga = <b>1 Box Ref</b> (buka 0,05 TON, isi random 0,01&ndash;0,5 GRAM, maks 5x/akun).</p>" +
       "<button class='btn' id='btn-copy-ref' style='margin-top:10px'>📋 Salin Link</button></div>" +
       "<div class='card' id='ref-stat'><span class='muted'>Memuat statistik referral…</span></div>";
     var copyBtn = $("btn-copy-ref");
