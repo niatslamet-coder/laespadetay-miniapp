@@ -780,21 +780,35 @@
     var link = config && config.bot_username && me
       ? "https://t.me/" + config.bot_username + "?start=" + me
       : "Buka lewat bot Telegram untuk melihat link referral kamu.";
+    // Link invite grup dibuat bot per user (API server tidak terjangkau
+    // dari HP) — tombol ini membuka chat bot, bot yang kirim link + hitungan.
+    var inviteUrl = "https://t.me/Laespabot?start=invite";
     $("sub-body").innerHTML =
       "<div class='card'><h3>LINK REFERRAL KAMU</h3><code class='addr'>" + link + "</code>" +
       "<p class='muted' style='margin-top:10px'>Bagikan link ini. Tiap teman yang gabung lewat link kamu = <b>+10 poin</b> dan masuk leaderboard Teraktif.</p>" +
       "<button class='btn' id='btn-copy-ref' style='margin-top:10px'>📋 Salin Link</button></div>" +
+      "<div class='card'><h3>INVITE GRUP — +1 KLAIM</h3>" +
+      "<p class='muted'>Undang 1 orang join grup @laespade lewat link invite pribadi kamu = <b>+1 klaim tambahan</b>. Klaim pertama tiap hari gratis, klaim tambahan pakai 1 kredit.</p>" +
+      "<button class='btn' id='btn-get-invite' style='margin-top:10px'>[ DAPATKAN LINK INVITE GRUP ]</button>" +
+      "<p class='muted' id='invite-stat' style='margin-top:10px'>Link + jumlah invite/kredit dikirim bot ke chat Telegram kamu.</p></div>" +
       "<div class='card' id='ref-stat'><span class='muted'>Memuat statistik referral…</span></div>";
     var copyBtn = $("btn-copy-ref");
     if (copyBtn) copyBtn.addEventListener("click", function () {
       if (navigator.clipboard) navigator.clipboard.writeText(link).then(function () { alert("Link disalin!"); });
       else alert(link);
     });
+    var invBtn = $("btn-get-invite");
+    if (invBtn) invBtn.addEventListener("click", function () {
+      if (tg && tg.openTelegramLink) tg.openTelegramLink(inviteUrl);
+      else window.open(inviteUrl, "_blank");
+    });
     if (me) {
       api("/api/me?user_id=" + me).then(function (d) {
         var el = $("ref-stat");
         if (el && d && d.ok) {
           el.innerHTML = "👥 Referral kamu: <b>" + (d.referrals || 0) + "</b> • 🏆 Poin: <b>" + (d.points || 0) + "</b>";
+          var ie = $("invite-stat");
+          if (ie) ie.innerHTML = "📊 Invite grup berhasil: <b>" + (d.invites_earned || 0) + "</b> • 🎟️ Kredit klaim tambahan: <b>" + (d.invite_credits || 0) + "</b>";
         }
       }).catch(function () {});
     }
