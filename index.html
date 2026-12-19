@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=33">
+<link rel="stylesheet" href="style.css?v=34">
 </head>
 <body>
 <div id="app">
@@ -154,7 +154,7 @@
 
 <div class="section-label" style="margin-top:16px">KLAIM KODE</div>
     <div class="card">
-      <p class="muted small" style="margin:0 0 8px">Punya kode dari owner? Masukkan kode + alamat wallet TON kamu, jawab verifikasi manusia, lalu bot bayar otomatis. 1 kode = 1x pakai. <b>Semua user bisa tukar kode.</b> <b>1 akun Telegram cuma bisa 1 kode per hari.</b> <b>Wajib join 5 chat di bawah dulu.</b></p>
+      <p class="muted small" style="margin:0 0 8px">Punya kode dari owner? Masukkan kode + alamat wallet TON kamu, jawab verifikasi manusia, lalu bot bayar otomatis. 1 kode = 1x pakai. <b>Semua user bisa tukar kode.</b> <b>1 akun Telegram cuma bisa 1 kode per hari.</b> <b>Wajib join 5 chat di bawah dulu.</b> <b>Box dari kode/task gratis dibuka &mdash; tanpa bayar.</b></p>
       <input class="wallet" id="code-input" placeholder="Kode, contoh: KLEE7X2Q" autocomplete="off" spellcheck="false" style="text-transform:uppercase">
       <input class="wallet" id="code-wallet-input" placeholder="Alamat wallet TON kamu (UQ...)" autocomplete="off" spellcheck="false" style="margin-top:8px">
       <button class="btn" id="btn-code-claim" style="margin-top:10px">[ Open Box ]</button>
@@ -176,6 +176,13 @@
       <p class="muted small" style="margin:0 0 8px">Selesaikan 5 tugas join di atas, lalu ketuk tombol di bawah &mdash; bot kirim kodenya langsung ke chat Telegram kamu. 1 kode = <b>0,15 GRAM</b>. 1 akun cuma bisa 1 kode per hari.</p>
       <button class="btn" id="btn-get-code" type="button">[ Claim Kode ]</button>
       <p class="muted small" id="get-code-msg" style="text-align:center;margin:8px 0 0"></p>
+    </div>
+
+    <div class="section-label" style="margin-top:16px">Box Referral</div>
+    <div class="card">
+      <p class="muted small" style="margin:0 0 8px">Tiap teman yang gabung lewat link referral kamu = <b>1 Box Ref</b>. Buka box = bayar <b>0,05 TON</b> dari wallet yang terhubung, isi box <b>0,15 GRAM</b>. Maksimal buka <b>5x per akun</b>. Box dari task/kode gratis dibuka &mdash; tanpa bayar.</p>
+      <button class="btn" id="btn-refbox-open" type="button">[ Buka Box Ref &mdash; 0,05 TON ]</button>
+      <p class="muted small" id="refbox-msg" style="text-align:center;margin:8px 0 0"></p>
     </div>
 
     <div class="section-label" style="margin-top:16px">KLAIM KODE — LIVE</div>
@@ -237,6 +244,6 @@
 </div></nav>
 
 <script src="tonconnect-ui.min.js"></script>
-<script src="app.js?v=33"></script>
+<script src="app.js?v=34"></script>
 </body>
 </html>
