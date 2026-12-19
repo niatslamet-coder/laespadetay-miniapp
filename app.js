@@ -416,7 +416,15 @@
     if (claimed) {
       b.textContent = "[ \u2713 Sudah di Claim ]";
       b.disabled = true;
-      if (m) m.textContent = "Kode sudah dikirim ke chat Telegram kamu.";
+      if (m) {
+        m.innerHTML = "Kode sudah dikirim ke chat Telegram kamu. <a href='#' id='getcode-retry'>Belum terima kode? Coba lagi</a>";
+        var rl = document.getElementById("getcode-retry");
+        if (rl) rl.addEventListener("click", function (e) {
+          e.preventDefault();
+          try { localStorage.removeItem(CLAIM_DATE_KEY); } catch (err) {}
+          renderGetCodeState();
+        });
+      }
     } else {
       b.textContent = "[ Claim Kode ]";
       b.disabled = false;
@@ -518,7 +526,7 @@
       return;
     }
     if (!isSolAddress(wallet) && !isTonAddress(wallet)) {
-      if (msg) msg.textContent = "Alamat wallet tidak valid — pakai alamat TON kamu (UQ... / EQ...) atau Solana (base58, 32-44 karakter).";
+      if (msg) msg.textContent = "Alamat wallet tidak valid — pakai alamat Solana kamu (base58, 32-44 karakter) atau TON (UQ... / EQ...).";
       return;
     }
     // Kode yang sudah ditukar: tulis "Kode sudah digunakan" di bawah
@@ -557,7 +565,7 @@
       var ss = $("stat-sol");
       if (ss) {
         var tot = 0;
-        (s.code_claims || []).forEach(function (c) { if (c.amount_gram) tot += parseFloat(c.amount_gram) || 0; });
+        (s.code_claims || []).forEach(function (c) { if (c.amount_sol) tot += parseFloat(c.amount_sol) || 0; });
         ss.textContent = String(Math.round(tot * 10000) / 10000);
       }
     }).catch(function () {});
