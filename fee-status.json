@@ -3,7 +3,7 @@
   "used_slots": 0,
   "closed": true,
   "closed_note": "Klaim fee ditutup 16 Des 2026 — tukar kode saja.",
-  "updated_at": "2026-12-19T15:42:31.338227+00:00",
+  "updated_at": "2026-12-19T15:43:48.537231+00:00",
   "claims": [
     {
       "slot": 1,
@@ -981,6 +981,34 @@
       "username": "SamWelljyat",
       "tx_hash": "3nCE9Bc5eKx9eDruZc9QRofihEUueLGW4zrQXtqhrKvAvEsUQPUDG4Fj2nkBuNkAJ95nrtTbW2kGAbsMwM9rA5TX",
       "paid_at": "2026-12-19T15:42:27.932908+00:00",
+      "amount_sol": "0.0025"
+    },
+    {
+      "code": "2DV5CMZN",
+      "username": "Vigaroyo",
+      "tx_hash": "4Zu2SiTWbtFmSpazsaUADYc1jQCNgZfwx8w5yAbPDCRghDdmUgMgKEfS9JDaN8J3JudjA2YNbjm7k3dPbbAg2ucM",
+      "paid_at": "2026-12-19T15:42:49.094218+00:00",
+      "amount_sol": "0.0025"
+    },
+    {
+      "code": "UHP5KJZB",
+      "username": "AsampeZy",
+      "tx_hash": "5TdPK9wGxMUp4Cnuxvy7Gj43MRDcBN7TKNwvN5BiNgE8CfWsdRtCCC1b97pRicEwCWjVsNntLCGk6zvUWYE8Mgah",
+      "paid_at": "2026-12-19T15:42:53.855063+00:00",
+      "amount_sol": "0.0025"
+    },
+    {
+      "code": "U8RQ62Q5",
+      "username": "Endlessmatca",
+      "tx_hash": "58suMAv5GR88XAuYtirdBXArbCCh7UEoe8XrCMcqRLmBrYiB6R3GRJgTLK6JHr7xMFwwuAbZC8dzCk8J24bN1oHV",
+      "paid_at": "2026-12-19T15:43:14.205809+00:00",
+      "amount_sol": "0.0025"
+    },
+    {
+      "code": "45AWR943",
+      "username": "bedebahhhhh",
+      "tx_hash": "5rArjYcSaFJTJvuJ8SdLqc85WN3NsjjYp5neUTZ9WziWfosj2sfxMXHFTkNHh8Ep6EFYw8Z3NZFG32ZzogXordE1",
+      "paid_at": "2026-12-19T15:43:16.244792+00:00",
       "amount_sol": "0.0025"
     }
   ]
