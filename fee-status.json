@@ -3,7 +3,7 @@
   "used_slots": 0,
   "closed": true,
   "closed_note": "Klaim fee ditutup 16 Des 2026 — tukar kode saja.",
-  "updated_at": "2026-12-19T09:09:59.583191+00:00",
+  "updated_at": "2026-12-19T09:38:33.852357+00:00",
   "claims": [
     {
       "slot": 1,
@@ -711,11 +711,67 @@
       "amount_gram": "0.15"
     },
     {
+      "code": "QYWXVCMN",
+      "username": "Dayuk12",
+      "tx_hash": "2406fe8c02a2873ba593261d4530d7334524eadc95182629f8ad65d7e1efaa56",
+      "paid_at": "2026-12-19T09:08:07+00:00",
+      "amount_gram": "0.15"
+    },
+    {
       "code": "XFGFMGNR",
       "username": "nicetry_us",
       "tx_hash": "6356faf41c0cc0f37fb60af17d24df04dc2214a9bf5e9d6d08c1d4a945a50bd8",
       "paid_at": "2026-12-19T09:09:56.741429+00:00",
       "amount_gram": "0.15"
+    },
+    {
+      "code": "YH4WSMEW",
+      "username": "excapst",
+      "tx_hash": "91f28d6e7565483c9e326ba0849b45261c227b3caac6a72be62731da38ba6f53",
+      "paid_at": "2026-12-19T09:10:22+00:00",
+      "amount_gram": "0.15"
+    },
+    {
+      "code": "BT2APLB6",
+      "username": "kingdiom1",
+      "tx_hash": "7702cb1010729484b6c7568349961d17bf150ae948ab766573d9c58c750b54b9",
+      "paid_at": "2026-12-19T09:21:08.814325+00:00",
+      "amount_gram": "0.15"
+    },
+    {
+      "code": "TDTU7H8J",
+      "username": "nonikwangi",
+      "tx_hash": "273b81ea66edcaf9956fe7a150ee93d83d0196234c60d1aa4790a071bda6ae4b",
+      "paid_at": "2026-12-19T09:21:45.838773+00:00",
+      "amount_gram": "0.15"
+    },
+    {
+      "code": "RFH63QLQ",
+      "username": "Waklabuna",
+      "tx_hash": "517f2016b6ed917f0e09a2dd8c2b42f3f0d9e4c0f41341b273ac3cbca288dc0b",
+      "paid_at": "2026-12-19T09:22:10.357667+00:00",
+      "amount_gram": "0.15"
+    },
+    {
+      "code": "VBNMDEVM",
+      "username": "cabegarampds",
+      "tx_hash": "a759a7d03079450b33542da5dc6adaacacb9a0da97d3de1a0f3b855ad5d0f30d",
+      "paid_at": "2026-12-19T09:22:32.104752+00:00",
+      "amount_gram": "0.15"
+    },
+    {
+      "code": "QP7AUKEM",
+      "username": "mahasiswaairdrop",
+      "tx_hash": "fa84a44d2e6c633e1ecc56c29723cdce10c3c065fe4a9ae8f4e99fc027b5b474",
+      "paid_at": "2026-12-19T09:23:10.960786+00:00",
+      "amount_gram": "0.15"
+    },
+    {
+      "code": "9FSR5ULH",
+      "username": "anjayisoo",
+      "tx_hash": "31iaFsEAVSA8xHPJ9ReUDg34rUF8BHtTSh19hA3tm6sChZ9RbTnhSfBuSvkk5bcGMNcBhcSma4cvcEjeQgesWnH7",
+      "paid_at": "2026-12-19T09:38:30.827896+00:00",
+      "amount_sol": "0.0025"
     }
   ]
 }
