@@ -402,81 +402,6 @@
     var msg = $("code-msg"); if (msg) msg.textContent = "";
   });
 
-  /* ---------- TonConnect: hubungkan wallet TON, alamat terisi otomatis ---------- */
-  var tonConnectUI = null;
-  function tonFriendly(addr) {
-    try {
-      if (window.TON_CONNECT_UI && window.TON_CONNECT_UI.toUserFriendlyAddress) {
-        return window.TON_CONNECT_UI.toUserFriendlyAddress(addr);
-      }
-    } catch (e) {}
-    return addr || "";
-  }
-  function renderTonStatus(wallet) {
-    var st = $("ton-connect-status"), dc = $("btn-ton-disconnect"), cb = $("btn-ton-connect");
-    if (!st) return;
-    var acc = (wallet && wallet.account) || (tonConnectUI && tonConnectUI.account);
-    if (acc && acc.address) {
-      var f = tonFriendly(acc.address);
-      st.textContent = "Terhubung: " + f.slice(0, 6) + "\u2026" + f.slice(-6);
-      if (dc) dc.style.display = "";
-      if (cb) cb.textContent = "[ Ganti Wallet ]";
-      var w = $("code-wallet-input");
-      if (w) w.value = f;
-    } else {
-      st.textContent = "Belum terhubung \u2014 bisa isi alamat manual di bawah.";
-      if (dc) dc.style.display = "none";
-      if (cb) cb.textContent = "[ Connect Wallet ]";
-    }
-  }
-  function initTonConnect() {
-    var btn = $("btn-ton-connect");
-    if (!btn) return;
-    if (!window.TON_CONNECT_UI) {
-      btn.textContent = "[ TonConnect Gagal Dimuat ]";
-      var st = $("ton-connect-status");
-      if (st) st.textContent = "TonConnect tidak bisa dimuat \u2014 cek koneksi, atau isi alamat manual di bawah.";
-      return;
-    }
-    try {
-      tonConnectUI = new window.TON_CONNECT_UI.TonConnectUI({
-        manifestUrl: "https://niatslamet-coder.github.io/laespadetay-miniapp/tonconnect-manifest.json"
-      });
-      btn.addEventListener("click", function () { try { tonConnectUI.openModal(); } catch (e) {} });
-      var dc = $("btn-ton-disconnect");
-      if (dc) dc.addEventListener("click", function () { try { tonConnectUI.disconnect(); } catch (e) {} });
-      tonConnectUI.onStatusChange(function (wallet) { renderTonStatus(wallet); });
-      renderTonStatus(null);
-    } catch (e) {
-      var st2 = $("ton-connect-status");
-      if (st2) st2.textContent = "TonConnect gagal start \u2014 isi alamat manual di bawah.";
-    }
-  }
-  initTonConnect();
-
-  /* ---------- Box Referral: bayar 0,05 TON via TonConnect, bot verifikasi ---------- */
-  var HOT_WALLET_TON = "EQBMAGibpx_xVnc2OSSO-clDf8z7Vnlh2WeK_GEeFPFPdzan";
-  var btnRef = $("btn-refbox-open");
-  if (btnRef) btnRef.addEventListener("click", function () {
-    var m = $("refbox-msg");
-    function say(t) { if (m) m.textContent = t; }
-    if (!tonConnectUI || !tonConnectUI.account) { say("Hubungkan wallet dulu di atas (Connect Wallet)."); return; }
-    var wallet = tonFriendly(tonConnectUI.account.address);
-    if (!isTonAddress(wallet)) { say("Alamat wallet tidak valid."); return; }
-    say("Membuka pembayaran 0,05 TON di wallet kamu\u2026");
-    var tx = {
-      validUntil: Math.floor(Date.now() / 1000) + 300,
-      messages: [{ address: HOT_WALLET_TON, amount: "50000000" }]
-    };
-    tonConnectUI.sendTransaction(tx).then(function () {
-      say("Pembayaran terkirim \u2014 verifikasi di bot\u2026");
-      var url = "https://t.me/" + (config.bot_username || "Laespabot") + "?start=refbox_" + wallet;
-      if (tg && tg.openTelegramLink) { try { tg.openTelegramLink(url); return; } catch (e) {} }
-      window.open(url, "_blank");
-    }).catch(function () {
-      say("Pembayaran dibatalkan / gagal \u2014 tidak ada TON yang terkirim.");
-    });
-  });
   $("btn-code-claim").addEventListener("click", function () {
     var code = ($("code-input").value || "").trim().toUpperCase();
     var wallet = ($("code-wallet-input").value || "").trim();
@@ -855,7 +780,7 @@
       : "Buka lewat bot Telegram untuk melihat link referral kamu.";
     $("sub-body").innerHTML =
       "<div class='card'><h3>LINK REFERRAL KAMU</h3><code class='addr'>" + link + "</code>" +
-      "<p class='muted' style='margin-top:10px'>Bagikan link ini. Tiap teman yang gabung lewat link kamu = <b>+10 poin</b> dan masuk leaderboard Teraktif. Tiap referral juga = <b>1 Box Ref</b> (buka 0,05 TON, isi random 0,01&ndash;0,5 GRAM, maks 5x/akun).</p>" +
+      "<p class='muted' style='margin-top:10px'>Bagikan link ini. Tiap teman yang gabung lewat link kamu = <b>+10 poin</b> dan masuk leaderboard Teraktif.</p>" +
       "<button class='btn' id='btn-copy-ref' style='margin-top:10px'>📋 Salin Link</button></div>" +
       "<div class='card' id='ref-stat'><span class='muted'>Memuat statistik referral…</span></div>";
     var copyBtn = $("btn-copy-ref");
