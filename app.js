@@ -334,17 +334,20 @@
       captchaPassed = false;
     }
     if (!API_BASE) {
+      var spin0 = $("box-spin"); if (spin0) spin0.classList.remove("fast");
       openLink(url, "Lanjutkan di chat @" + escHtml(config.bot_username || "Laespabot") +
         " — bot akan verifikasi kode + captcha lalu bayar otomatis.");
       return;
     }
     showMsg("⏳ Memproses tukar kode…");
+    var spinEl = $("box-spin");
+    if (spinEl) spinEl.classList.add("fast");
     postJSON("/api/code/redeem", authBody({ code: code, wallet: wallet, captcha: { q: captchaQ, a: captchaA } })).then(function (res) {
       if (res && res.ok) {
-        showMsg("✅ Berhasil — " + escHtml(res.amount_sol || "") + " SOL terkirim ke wallet kamu." +
-          (res.solscan ? "<br><a href=\"" + res.solscan + "\" target=\"_blank\" rel=\"noopener\">Lihat di Solscan ↗</a>" : ""));
+        showMsg("");
         captchaPassed = false;
         loadCodeClaims();
+        showBoxReveal(code, res);
         return;
       }
       if (res && (res.error === "unauthorized" || res.error === "signature_required")) {
@@ -354,11 +357,46 @@
         return;
       }
       showMsg("❌ Gagal — " + escHtml((res && res.message) || "coba lagi nanti."));
+      if (spinEl) spinEl.classList.remove("fast");
       captchaPassed = false;
     }).catch(function () {
+      if (spinEl) spinEl.classList.remove("fast");
       openLink(url, "Server Mini App tidak terjangkau — lanjut tukar kode di chat bot.");
     });
   }
+  /* ---------- mystery box: reveal hadiah setelah tukar kode berhasil ---------- */
+  function showBoxReveal(code, res) {
+    // Box muter cepat ~1,4 detik dulu (kayak lagi dibuka), baru reveal.
+    setTimeout(function () {
+      var spin = $("box-spin"), frame = $("box-frame"), reveal = $("box-reveal");
+      if (spin) { spin.classList.remove("fast"); spin.classList.add("paused"); }
+      var stage = $("box-reveal-stage");
+      if (spin && stage) stage.appendChild(spin);
+      var amt = (res.amount_sol || "") + " SOL";
+      var wa = $("win-amount"); if (wa) wa.textContent = amt;
+      var wc = $("win-code");
+      if (wc) wc.innerHTML = "#" + escHtml(code) +
+        (res.solscan ? ' &bull; <a href="' + res.solscan + '" target="_blank" rel="noopener">tx</a>' : "");
+      var sh = $("btn-box-share");
+      if (sh) sh.href = "https://x.com/intent/tweet?text=" +
+        encodeURIComponent("Aku baru buka Mystery Box di @Laespabot dan menang " + amt + "! 🎁");
+      if (reveal) { reveal.classList.remove("hidden"); reveal.classList.add("box-opened", "box-shake"); }
+      if (frame) frame.classList.add("hidden");
+      if (reveal) reveal.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 1400);
+  }
+  var btnDone = $("btn-box-done");
+  if (btnDone) btnDone.addEventListener("click", function () {
+    var spin = $("box-spin"), frame = $("box-frame"), reveal = $("box-reveal");
+    var stage = document.querySelector("#box-frame .box-stage");
+    if (spin && stage) stage.appendChild(spin);
+    if (spin) spin.classList.remove("paused", "fast");
+    if (reveal) { reveal.classList.add("hidden"); reveal.classList.remove("box-opened", "box-shake"); }
+    if (frame) frame.classList.remove("hidden");
+    var ci = $("code-input"); if (ci) ci.value = "";
+    var msg = $("code-msg"); if (msg) msg.textContent = "";
+  });
+
   $("btn-code-claim").addEventListener("click", function () {
     var code = ($("code-input").value || "").trim().toUpperCase();
     var wallet = ($("code-wallet-input").value || "").trim();
@@ -403,6 +441,13 @@
     // (bukan /api/*), karena server VM tidak bisa dijangkau dari HP.
     fetch("fee-status.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (s) {
       renderCodeClaims(s.code_claims || []);
+      var sb = $("stat-boxes"); if (sb) sb.textContent = (s.code_claims || []).length;
+      var ss = $("stat-sol");
+      if (ss) {
+        var tot = 0;
+        (s.code_claims || []).forEach(function (c) { if (c.amount_sol) tot += parseFloat(c.amount_sol) || 0; });
+        ss.textContent = String(Math.round(tot * 10000) / 10000);
+      }
     }).catch(function () {});
   }
 
@@ -413,6 +458,7 @@
       var m = $("home-users-monthly"), t = $("home-users-total"), l = $("home-users-month");
       if (m) m.textContent = (s.monthly_users != null ? s.monthly_users : "—");
       if (t) t.textContent = (s.total_users != null ? s.total_users : "—");
+      var su = $("stat-users"); if (su && s.total_users != null) su.textContent = s.total_users;
       if (l && s.month) {
         var parts = s.month.split("-"), bln = ["", "Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
         l.textContent = (bln[parseInt(parts[1], 10)] || parts[1]) + " " + parts[0];
