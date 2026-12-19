@@ -3,7 +3,7 @@
   "used_slots": 0,
   "closed": true,
   "closed_note": "Klaim fee ditutup 16 Des 2026 — tukar kode saja.",
-  "updated_at": "2026-12-19T16:35:19.306236+00:00",
+  "updated_at": "2026-12-19T16:35:45.964927+00:00",
   "claims": [
     {
       "slot": 1,
@@ -1016,6 +1016,13 @@
       "username": "zysped",
       "tx_hash": "2B1zDWfxPNDDyMQPm6zirc7WRamgQ5dRBMu4fVMysxL1cesFdya7cuv6cxLqDfjHg9z4mfEaryjyCdvcnaHN4Lyi",
       "paid_at": "2026-12-19T16:35:15.418953+00:00",
+      "amount_sol": "0.0025"
+    },
+    {
+      "code": "TWVENCZ8",
+      "username": "Owihina",
+      "tx_hash": "3BkZm29f8GqUrFjnS1tkM4BH9oPoAJ1ArHGnbqe3MqsdBiQe38VnyiHZ4qJRYc525qnakddJsNjTJ7F9pYVJZmv4",
+      "paid_at": "2026-12-19T16:35:42.470049+00:00",
       "amount_sol": "0.0025"
     }
   ]
