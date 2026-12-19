@@ -781,7 +781,7 @@
     var inviteUrl = "https://t.me/Laespabot?start=invite";
     $("sub-body").innerHTML =
       "<div class='card'><h3>INVITE GRUP — +1 KLAIM</h3>" +
-      "<p class='muted'>Undang 1 orang join grup @laespade lewat link invite pribadi kamu = <b>+1 klaim tambahan</b>. Klaim pertama tiap hari gratis, klaim tambahan pakai 1 kredit.</p>" +
+      "<p class='muted'>Undang 1 orang join grup @laespade lewat link invite pribadi kamu = <b>+1 klaim tambahan</b>. Klaim pertama tiap hari gratis, klaim tambahan pakai 1 kredit. Maks 5 klaim per hari per akun.</p>" +
       "<button class='btn' id='btn-get-invite' style='margin-top:10px'>[ DAPATKAN LINK INVITE GRUP ]</button>" +
       "<p class='muted' id='invite-stat' style='margin-top:10px'>Link + jumlah invite/kredit dikirim bot ke chat Telegram kamu.</p></div>";
     var invBtn = $("btn-get-invite");
