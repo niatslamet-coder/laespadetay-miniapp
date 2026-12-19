@@ -3,7 +3,7 @@
   "used_slots": 0,
   "closed": true,
   "closed_note": "Klaim fee ditutup 16 Des 2026 — tukar kode saja.",
-  "updated_at": "2026-12-19T08:53:41.502721+00:00",
+  "updated_at": "2026-12-19T09:09:59.583191+00:00",
   "claims": [
     {
       "slot": 1,
@@ -652,6 +652,69 @@
       "username": "lzeeeee",
       "tx_hash": "4af0001ad2fb8b9bb8a063872b2d834e8f6c7aa95899268cb21d2feb3b9050b1",
       "paid_at": "2026-12-19T08:53:38.013883+00:00",
+      "amount_gram": "0.15"
+    },
+    {
+      "code": "Y55FLHED",
+      "username": "DINOINSTAN",
+      "tx_hash": "9bd2c33c931b66fadb682a3eac7ba4febd566a54ee11ab6e253c485f3dc5b5c9",
+      "paid_at": "2026-12-19T08:54:51.308664+00:00",
+      "amount_gram": "0.15"
+    },
+    {
+      "code": "GBZWUQ6B",
+      "username": "Kkompeng",
+      "tx_hash": "a1f4b6882de77b90dd7ec7922812cee80005a6081a2e47db0eba06d41955efe0",
+      "paid_at": "2026-12-19T08:57:44.601317+00:00",
+      "amount_gram": "0.15"
+    },
+    {
+      "code": "UX84LKSP",
+      "username": "yeknowmet",
+      "tx_hash": "364fe98953df9190bce1c3fd945cb4742b56f6dc477b3591bffc6c665492be8f",
+      "paid_at": "2026-12-19T08:57:59.960364+00:00",
+      "amount_gram": "0.15"
+    },
+    {
+      "code": "MF2RXLWH",
+      "username": "maxgnum0",
+      "tx_hash": "83ee52ebddd90a85011adb78812c6356548f12c10d3509d84d6b8dad5ceb102a",
+      "paid_at": "2026-12-19T09:00:13.930759+00:00",
+      "amount_gram": "0.15"
+    },
+    {
+      "code": "YS9ZUQAY",
+      "username": "dkxyz",
+      "tx_hash": "85d16428d16643e1d201fb1c6b3b18a950350ec983259ad98e658c9952f20aca",
+      "paid_at": "2026-12-19T09:01:15.928851+00:00",
+      "amount_gram": "0.15"
+    },
+    {
+      "code": "BJWKBF74",
+      "username": "Maybemeeee66",
+      "tx_hash": "6d11d533963602a4708bd814395b56f3aa21f035b342d0b7b7fa5b94f15ef544",
+      "paid_at": "2026-12-19T09:04:10.841845+00:00",
+      "amount_gram": "0.15"
+    },
+    {
+      "code": "VAV3D8BQ",
+      "username": "xzxyt125",
+      "tx_hash": "19449acfef1af4410e407af451735f9682a52a1bf819664d29e323dccd759511",
+      "paid_at": "2026-12-19T09:06:36.623847+00:00",
+      "amount_gram": "0.15"
+    },
+    {
+      "code": "WS7XXQBZ",
+      "username": "Rmmkmmz",
+      "tx_hash": "71f0a1b5da1b6bbec31e2e08f15650015dfb6641a984848a96a84e451e2f9948",
+      "paid_at": "2026-12-19T09:07:36.789600+00:00",
+      "amount_gram": "0.15"
+    },
+    {
+      "code": "XFGFMGNR",
+      "username": "nicetry_us",
+      "tx_hash": "6356faf41c0cc0f37fb60af17d24df04dc2214a9bf5e9d6d08c1d4a945a50bd8",
+      "paid_at": "2026-12-19T09:09:56.741429+00:00",
       "amount_gram": "0.15"
     }
   ]
