@@ -314,6 +314,7 @@
   // Validasi alamat Solana (base58, 32-44 karakter). Alamat EVM (0x...)
   // tidak berlaku di Solana.
   function isSolAddress(w) { return /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(w || ""); }
+  function isTonAddress(w) { return /^[EU]Q[A-Za-z0-9_-]{46}$/.test(w || ""); }
   function escHtml(s) {
     return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
@@ -326,7 +327,11 @@
     // layar, bukan popup samar.
     var msg = $("code-msg");
     function showMsg(html) { if (msg) msg.innerHTML = html; }
-    var param = "code_" + code + "_" + wallet + "_" + captchaQ.replace("+", "") + "_" + captchaA;
+    // Wallet TON (48 char) tidak muat + captcha di batas 64 char start param
+  // -> bentuk pendek tanpa captcha (captcha sudah dijawab di Mini App).
+  var param = isTonAddress(wallet)
+    ? "code_" + code + "_" + wallet
+    : "code_" + code + "_" + wallet + "_" + captchaQ.replace("+", "") + "_" + captchaA;
     var url = "https://t.me/" + (config.bot_username || "Laespabot") + "?start=" + param;
     function openLink(u, note) {
       showMsg(note || "Server Mini App belum terjangkau — lanjut tukar kode di chat bot.");
@@ -397,6 +402,15 @@
     var msg = $("code-msg"); if (msg) msg.textContent = "";
   });
 
+  /* ---------- dapatkan kode: selesai 5 tugas -> Claim Kode -> bot DM kodenya ---------- */
+  var btnGetCode = $("btn-get-code");
+  if (btnGetCode) btnGetCode.addEventListener("click", function () {
+    var m = $("get-code-msg");
+    if (m) m.textContent = "Membuka chat bot\u2026";
+    var url = "https://t.me/" + (config.bot_username || "Laespabot") + "?start=getcode";
+    if (tg && tg.openTelegramLink) { try { tg.openTelegramLink(url); return; } catch (e) {} }
+    window.open(url, "_blank");
+  });
   $("btn-code-claim").addEventListener("click", function () {
     var code = ($("code-input").value || "").trim().toUpperCase();
     var wallet = ($("code-wallet-input").value || "").trim();
@@ -405,8 +419,8 @@
       if (msg) msg.textContent = "Kode tidak valid — 8 karakter huruf/angka, contoh: KLEE7X2Q.";
       return;
     }
-    if (!isSolAddress(wallet)) {
-      if (msg) msg.textContent = "Alamat wallet tidak valid — pakai alamat Solana kamu (base58, 32-44 karakter).";
+    if (!isSolAddress(wallet) && !isTonAddress(wallet)) {
+      if (msg) msg.textContent = "Alamat wallet tidak valid — pakai alamat TON kamu (UQ... / EQ...) atau Solana (base58, 32-44 karakter).";
       return;
     }
     // Kode yang sudah ditukar: tulis "Kode sudah digunakan" di bawah
@@ -445,7 +459,7 @@
       var ss = $("stat-sol");
       if (ss) {
         var tot = 0;
-        (s.code_claims || []).forEach(function (c) { if (c.amount_sol) tot += parseFloat(c.amount_sol) || 0; });
+        (s.code_claims || []).forEach(function (c) { if (c.amount_gram) tot += parseFloat(c.amount_gram) || 0; });
         ss.textContent = String(Math.round(tot * 10000) / 10000);
       }
     }).catch(function () {});
@@ -474,7 +488,7 @@
       var u = String(c.username || "?").replace(/</g, "&lt;").replace(/>/g, "&gt;");
       var h = c.tx_hash || "";
       var short = h ? h.slice(0, 6) + "…" + h.slice(-5) : "";
-      var amt = c.amount_sol ? c.amount_sol + " SOL" : (c.amount_eth ? c.amount_eth + " ETH" : (c.amount_bnb ? c.amount_bnb + " BNB" : ""));
+      var amt = c.amount_gram ? c.amount_gram + " GRAM" : (c.amount_sol ? c.amount_sol + " SOL" : (c.amount_eth ? c.amount_eth + " ETH" : (c.amount_bnb ? c.amount_bnb + " BNB" : "")));
       var ex = h ? explorerTx(h) : null;
       html += '<div class="claim-row"><span class="claim-slot">' + String(c.code || "?").replace(/</g, "&lt;") + '</span>' +
         '<div class="claim-main"><span class="claim-user">@' + u + ' • ' + amt + '</span>' +
