@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=32">
+<link rel="stylesheet" href="style.css?v=33">
 </head>
 <body>
 <div id="app">
@@ -144,6 +144,14 @@
       </div>
     </div>
 
+<div class="section-label" style="margin-top:16px">Connect Wallet</div>
+    <div class="card">
+      <p class="muted small" style="margin:0 0 8px">Hubungkan wallet TON kamu (Tonkeeper, Telegram Wallet, dll) &mdash; alamat terisi otomatis di kolom wallet bawah, tidak perlu ketik manual.</p>
+      <button class="btn" id="btn-ton-connect" type="button">[ Connect Wallet ]</button>
+      <button class="btn btn-ghost btn-sm" id="btn-ton-disconnect" type="button" style="display:none;margin-top:8px">[ Putus ]</button>
+      <p class="muted small" id="ton-connect-status" style="text-align:center;margin:8px 0 0"></p>
+    </div>
+
 <div class="section-label" style="margin-top:16px">KLAIM KODE</div>
     <div class="card">
       <p class="muted small" style="margin:0 0 8px">Punya kode dari owner? Masukkan kode + alamat wallet TON kamu, jawab verifikasi manusia, lalu bot bayar otomatis. 1 kode = 1x pakai. <b>Semua user bisa tukar kode.</b> <b>1 akun Telegram cuma bisa 1 kode per hari.</b> <b>Wajib join 5 chat di bawah dulu.</b></p>
@@ -228,6 +236,7 @@
   <button data-tab="bantuan"><span class="pill"><span class="ic"><img class="chibi" src="https://media.tenor.com/YyOf8gaBiGUAAAAd/ety-qiqi.gif" alt="Qiqi"></span>Bantuan</span></button>
 </div></nav>
 
-<script src="app.js?v=32"></script>
+<script src="tonconnect-ui.min.js"></script>
+<script src="app.js?v=33"></script>
 </body>
 </html>

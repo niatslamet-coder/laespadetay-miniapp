@@ -411,6 +411,57 @@
     if (tg && tg.openTelegramLink) { try { tg.openTelegramLink(url); return; } catch (e) {} }
     window.open(url, "_blank");
   });
+  /* ---------- TonConnect: hubungkan wallet TON, alamat terisi otomatis ---------- */
+  var tonConnectUI = null;
+  function tonFriendly(addr) {
+    try {
+      if (window.TON_CONNECT_UI && window.TON_CONNECT_UI.toUserFriendlyAddress) {
+        return window.TON_CONNECT_UI.toUserFriendlyAddress(addr);
+      }
+    } catch (e) {}
+    return addr || "";
+  }
+  function renderTonStatus(wallet) {
+    var st = $("ton-connect-status"), dc = $("btn-ton-disconnect"), cb = $("btn-ton-connect");
+    if (!st) return;
+    var acc = (wallet && wallet.account) || (tonConnectUI && tonConnectUI.account);
+    if (acc && acc.address) {
+      var f = tonFriendly(acc.address);
+      st.textContent = "Terhubung: " + f.slice(0, 6) + "\u2026" + f.slice(-6);
+      if (dc) dc.style.display = "";
+      if (cb) cb.textContent = "[ Ganti Wallet ]";
+      var w = $("code-wallet-input");
+      if (w) w.value = f;
+    } else {
+      st.textContent = "Belum terhubung \u2014 bisa isi alamat manual di bawah.";
+      if (dc) dc.style.display = "none";
+      if (cb) cb.textContent = "[ Connect Wallet ]";
+    }
+  }
+  function initTonConnect() {
+    var btn = $("btn-ton-connect");
+    if (!btn) return;
+    if (!window.TON_CONNECT_UI) {
+      btn.textContent = "[ TonConnect Gagal Dimuat ]";
+      var st = $("ton-connect-status");
+      if (st) st.textContent = "TonConnect tidak bisa dimuat \u2014 cek koneksi, atau isi alamat manual di bawah.";
+      return;
+    }
+    try {
+      tonConnectUI = new window.TON_CONNECT_UI.TonConnectUI({
+        manifestUrl: "https://niatslamet-coder.github.io/laespadetay-miniapp/tonconnect-manifest.json"
+      });
+      btn.addEventListener("click", function () { try { tonConnectUI.openModal(); } catch (e) {} });
+      var dc = $("btn-ton-disconnect");
+      if (dc) dc.addEventListener("click", function () { try { tonConnectUI.disconnect(); } catch (e) {} });
+      tonConnectUI.onStatusChange(function (wallet) { renderTonStatus(wallet); });
+      renderTonStatus(null);
+    } catch (e) {
+      var st2 = $("ton-connect-status");
+      if (st2) st2.textContent = "TonConnect gagal start \u2014 isi alamat manual di bawah.";
+    }
+  }
+  initTonConnect();
   $("btn-code-claim").addEventListener("click", function () {
     var code = ($("code-input").value || "").trim().toUpperCase();
     var wallet = ($("code-wallet-input").value || "").trim();
