@@ -803,14 +803,31 @@
       else window.open(inviteUrl, "_blank");
     });
     if (me) {
+      // API server tidak terjangkau dari HP (dan fetch tanpa timeout bisa
+      // gantung selamanya di koneksi lambat) — jangan biarkan "Memuat…"
+      // nyangkut: maks 8 detik, lalu tampilkan fallback + tombol coba lagi.
+      var statDone = false;
+      var showStatFallback = function () {
+        if (statDone) return;
+        statDone = true;
+        var el = $("ref-stat");
+        if (el) el.innerHTML = "<span class='muted'>Statistik tidak bisa dimuat dari HP — cek di chat bot ya.</span><br><button class='btn' id='btn-retry-stat' style='margin-top:10px'>[ COBA LAGI ]</button>";
+        var rb = $("btn-retry-stat");
+        if (rb) rb.addEventListener("click", function () { openUndang(); });
+      };
+      setTimeout(showStatFallback, 8000);
       api("/api/me?user_id=" + me).then(function (d) {
+        if (statDone) return;
+        statDone = true;
         var el = $("ref-stat");
         if (el && d && d.ok) {
           el.innerHTML = "👥 Referral kamu: <b>" + (d.referrals || 0) + "</b> • 🏆 Poin: <b>" + (d.points || 0) + "</b>";
           var ie = $("invite-stat");
           if (ie) ie.innerHTML = "📊 Invite grup berhasil: <b>" + (d.invites_earned || 0) + "</b> • 🎟️ Kredit klaim tambahan: <b>" + (d.invite_credits || 0) + "</b>";
+        } else {
+          showStatFallback();
         }
-      }).catch(function () {});
+      }).catch(showStatFallback);
     }
   }
   function openTeraktif() {
