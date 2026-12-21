@@ -62,6 +62,9 @@ button:active { transform: scale(.985); }
 .live-dot { color: var(--green); font-size: 13px; letter-spacing: .08em; }
 .live-dot::before { content: "[ "; }
 .live-dot::after { content: " ]"; }
+.paused-dot { color: var(--amber, #d97706); font-size: 13px; letter-spacing: .08em; }
+.paused-dot::before { content: "[ "; }
+.paused-dot::after { content: " ]"; }
 
 /* kartu: putih, garis hitam 1px, sudut siku */
 .card {
